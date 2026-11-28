@@ -39,8 +39,8 @@ main > section.reveal-visible {
 }
 
 .footer .brand-logo {
-  width: 45px;
-  max-height: 13.5px;
+  width: 90px;
+  max-height: none;
 }
 
 .mobile-nav-head .brand-logo {
@@ -1550,8 +1550,8 @@ main > section.reveal-visible {
   }
 
   .nav-inner .brand-logo {
-    width: 73px;
-    max-height: 22px;
+    width: 131.4px;
+    max-height: none;
   }
 
   .mobile-nav-head .brand-logo {
@@ -1650,8 +1650,8 @@ main > section.reveal-visible {
   }
 
   .nav-inner .brand-logo {
-    width: 66px;
-    max-height: 20px;
+    width: 118.8px;
+    max-height: none;
   }
 
   .mobile-nav-head .brand-logo {
@@ -1660,8 +1660,8 @@ main > section.reveal-visible {
   }
 
   .footer .brand-logo {
-    width: 40px;
-    max-height: 12px;
+    width: 80px;
+    max-height: none;
   }
 
   .page-hero-copy h1,
