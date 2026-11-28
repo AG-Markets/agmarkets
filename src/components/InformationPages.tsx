@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Mail, MessageCircleQuestion } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { applicationConfig } from '../config/application'
 import type { LegalPage as LegalPageContent } from '../data/sitePages'
@@ -128,7 +128,7 @@ export function FaqPage() {
         intro="These answers explain the public website, the product previews, and what to expect as the separate application is developed."
       />
       <section className="container faq-layout">
-        <aside className="faq-aside"><MessageCircleQuestion size={25} /><h2>Start with the product pages</h2><p>Each product page explains its intended purpose, sample workflow, and what remains illustrative.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
+        <aside className="faq-aside"><h2>Start with the product pages</h2><p>Each product page explains its intended purpose, sample workflow, and what remains illustrative.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
         <div className="faq-list">
           {faqItems.map((item, index) => (
             <details className="faq-item" key={item.question} open={index === 0}>
@@ -153,7 +153,6 @@ export function ContactPage() {
       />
       <section className="container contact-layout">
         <div className="contact-card">
-          <span className="contact-icon"><Mail size={21} /></span>
           <div className="eyebrow"><span></span>General enquiries</div>
           <h2>Official channel not yet available</h2>
           <p>Contact details will be published after the business confirms a monitored channel.</p>

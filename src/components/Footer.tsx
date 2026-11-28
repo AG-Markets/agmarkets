@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Brand />
-          <p>Combining artificial intelligence, financial research, education, and risk awareness in a planned platform.</p>
+          <p>AG Markets is developing a financial-intelligence platform. This website provides product information and general education; the application is separate.</p>
         </div>
         <div>
           <h3>Platform</h3>

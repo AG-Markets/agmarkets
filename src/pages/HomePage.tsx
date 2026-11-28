@@ -1,19 +1,17 @@
-import { ArrowRight, BarChart3, BookOpen, Bot, Compass, LineChart, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Hero } from '../components/Hero'
-import { DashboardPreview } from '../components/DashboardPreview'
 import { AGTradingAnimation } from '../components/AGTradingAnimation'
-import { productNavigation } from '../data/sitePages'
 
 const productSummaries = [
-  { path: '/ai-intelligence', icon: Sparkles, title: 'AI Intelligence', focus: 'Organise research questions, market context, and assumptions for review.', complements: 'A broad research concept that frames the analyst and market-monitoring areas.' },
-  { path: '/ai-analyst', icon: Bot, title: 'AG AI Analyst', focus: 'Explore technical, fundamental, and scenario-based analysis concepts.', complements: 'Would help examine a market question raised during monitoring; output still needs human judgement.' },
-  { path: '/market-radar', icon: Compass, title: 'AG Market Radar', focus: 'Review selected markets, volatility, trends, and events that may warrant attention.', complements: 'Monitoring can prompt further analysis; movement alone is not a trade signal.' },
-  { path: '/risk-intelligence', icon: ShieldCheck, title: 'AG Risk Intelligence', focus: 'Understand position assumptions, possible loss, and portfolio exposure.', complements: 'Risk assessment belongs alongside research, not after a decision.' },
-  { path: '/trading-tools', icon: BarChart3, title: 'Trading Tools', focus: 'Plan calculations and structured review, such as risk/reward and journaling.', complements: 'Practical planning concepts can support risk review and performance reflection.' },
-  { path: '/investor-intelligence', icon: LineChart, title: 'Investor Intelligence', focus: 'Examine allocation, concentration, time horizon, and diversification.', complements: 'A portfolio perspective broadens single-market research into investment context.' },
-  { path: '/performance-analytics', icon: BarChart3, title: 'Performance Analytics', focus: 'Understand historical outcomes, expectancy, and drawdown measures.', complements: 'Reviewing a sample of past activity can inform a process without predicting returns.' },
-  { path: '/academy', icon: BookOpen, title: 'AG Academy', focus: 'Learn market terminology, analysis, risk, psychology, and investing principles.', complements: 'Education provides foundations for interpreting every other product concept.' },
+  { path: '/ai-intelligence', title: 'AI Intelligence', focus: 'Organise research questions, market context, and assumptions for review.' },
+  { path: '/ai-analyst', title: 'AG AI Analyst', focus: 'Study technical, fundamental, and scenario-based analysis concepts.' },
+  { path: '/market-radar', title: 'AG Market Radar', focus: 'Monitor volatility, trends, and events across selected markets.' },
+  { path: '/risk-intelligence', title: 'AG Risk Intelligence', focus: 'Examine position assumptions, potential loss, and portfolio exposure.' },
+  { path: '/trading-tools', title: 'Trading Tools', focus: 'Learn about planning calculations, risk/reward, and trade journals.' },
+  { path: '/investor-intelligence', title: 'Investor Intelligence', focus: 'Consider allocation, concentration, time horizon, and diversification.' },
+  { path: '/performance-analytics', title: 'Performance Analytics', focus: 'Understand expectancy, historical outcomes, and drawdown measures.' },
+  { path: '/academy', title: 'AG Academy', focus: 'Learn market terminology, analysis, risk, psychology, and investing.' },
 ]
 
 const methodology = [
@@ -29,14 +27,8 @@ export function HomePage() {
       <Hero><AGTradingAnimation variant="home" size="large" /></Hero>
       <section className="home-positioning">
         <div className="container home-positioning-grid">
-          <div><div className="eyebrow"><span></span>A public introduction to AG Markets</div><h2>Understand the platform before you enter it.</h2></div>
-          <p>AG Markets aims to make market research easier to understand by connecting context, analysis, risk awareness, and financial education. Markets generate more headlines, charts, and data than most people can assess at once; fragmented information can hide assumptions and exposure. This website explains the product vision and teaches foundational concepts, including limited browser-based educational demonstrations. Those demonstrations are not connected to markets or brokerage accounts; operational application services remain separate.</p>
-        </div>
-      </section>
-      <section className="home-dashboard">
-        <div className="container home-dashboard-grid">
-          <DashboardPreview />
-          <div><div className="eyebrow"><span></span>Platform preview</div><h2>Explore the proposed workspace.</h2><p>This static preview illustrates how market context, research, and portfolio information could be organised. It is not a working dashboard and does not connect to live markets.</p><Link className="text-link" to="/ai-intelligence">See how the products fit together <ArrowRight size={15} /></Link></div>
+          <div><div className="eyebrow"><span></span>About the project</div><h2>Market context, analysis, and risk in one clear view.</h2></div>
+          <p>AG Markets is a planned financial-intelligence platform for people who want to examine markets with more context. Its vision is to bring research, risk awareness, investing concepts, and education into one coherent experience. This public website explains that vision; its examples are educational and hypothetical, not connected to live markets or brokerage accounts.</p>
         </div>
       </section>
       <section className="home-methodology" aria-labelledby="home-methodology-heading">
@@ -51,7 +43,6 @@ export function HomePage() {
                 <span className="methodology-index">0{index + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
-                {index < methodology.length - 1 && <ArrowRight className="methodology-arrow" size={18} aria-hidden="true" />}
               </li>
             ))}
           </ol>
@@ -61,15 +52,13 @@ export function HomePage() {
       <section className="home-products">
         <div className="container">
           <div className="home-section-heading"><div><div className="eyebrow"><span></span>Product ecosystem comparison</div><h2>Distinct roles, designed to complement one another.</h2></div><p>These are planned product concepts. Their relationships are conceptual; no integrations or application functionality are currently available.</p></div>
-          <div className="home-product-grid">
-            {productSummaries.map(({ path, icon: Icon, title, focus, complements }, index) => (
-              <article className="home-product-card" key={path}>
+          <div className="home-product-list">
+            {productSummaries.map(({ path, title, focus }, index) => (
+              <Link className="home-product-item" to={path} key={path}>
                 <span className="home-product-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="home-product-icon"><Icon size={20} /></span>
-                <h3>{title}</h3><p className="home-product-focus">{focus}</p>
-                <p className="home-product-complement"><strong>How it fits:</strong> {complements}</p>
-                <Link to={path}>Explore product <ArrowRight size={15} /></Link>
-              </article>
+                <span className="home-product-copy"><strong>{title}</strong><span>{focus}</span></span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             ))}
           </div>
         </div>
@@ -85,10 +74,7 @@ export function HomePage() {
         </div>
       </section>
       <section className="home-membership">
-        <div className="container home-membership-inner"><div><div className="eyebrow"><span></span>Published pricing · Availability not yet configured</div><h2>Review the Explorer, Pro, and Elite prices.</h2><p>Prices are published, but entitlements, registration, and subscription checkout are not configured. No plan can currently be purchased through this website.</p></div><Link className="button button-outline" to="/pricing">View pricing <ArrowRight size={15} /></Link></div>
-      </section>
-      <section className="home-related">
-        <div className="container"><div className="eyebrow"><span></span>Learn more</div><div className="home-quick-links">{productNavigation.slice(0, 4).map((item) => <Link key={item.path} to={item.path}>{item.label}<ArrowRight size={14} /></Link>)}<Link to="/faq">Frequently asked questions<ArrowRight size={14} /></Link></div></div>
+        <div className="container home-membership-inner"><div><div className="eyebrow"><span></span>Published pricing</div><h2>See the confirmed plan prices.</h2><p>Plan entitlements, registration, and subscription checkout are not configured. No plan can currently be purchased through this website.</p></div><Link className="button button-outline" to="/pricing">View pricing <ArrowRight size={15} /></Link></div>
       </section>
     </main>
   )

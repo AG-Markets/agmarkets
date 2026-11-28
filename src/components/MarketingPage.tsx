@@ -1,12 +1,14 @@
-import { ArrowRight, Check, Compass, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AGTradingAnimation } from './AGTradingAnimation'
 import { FinancialDemonstrations } from './FinancialDemonstrations'
 import type { MarketingPage as MarketingPageContent } from '../data/sitePages'
-import { productNavigation } from '../data/sitePages'
 
 export function MarketingPage({ page }: { page: MarketingPageContent }) {
-  const related = productNavigation.filter((item) => item.path !== page.path).slice(0, 3)
+  const isAbout = page.path === '/about'
+  const nextPath = page.path === '/academy' ? '/investor-intelligence' : '/academy'
+  const nextLabel = page.path === '/academy' ? 'Explore Investor Intelligence' : 'Study the AG Academy lessons'
+  const approachLabel = page.path === '/academy' ? 'Explore the learning approach' : 'Explore the intended approach'
 
   return (
     <main className={`marketing-page marketing-page-${page.variant}`} id="main-content" tabIndex={-1}>
@@ -21,29 +23,31 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
             <p className="page-intro">{page.intro}</p>
             {page.intendedAudience && <p className="page-audience"><strong>Intended for:</strong> {page.intendedAudience}</p>}
             <div className="page-actions">
-              <a className="button" href="#page-process">How it is intended to work <ArrowRight size={16} /></a>
-              <Link className="button button-outline" to="/pricing">View pricing</Link>
+              <a className="button" href="#page-process">{approachLabel} <ArrowRight size={16} /></a>
             </div>
             <p className="preview-notice">This product is a planned application concept. Previews are illustrative; interactive educational examples on this website are limited and are not application services.</p>
           </div>
-          <aside className="page-preview" aria-label={`${page.label} illustrative preview`}>
-            <div className="preview-topline">
-              <span className="preview-mark"><Compass size={17} /></span>
-              <div><small>AG MARKETS / PREVIEW</small><strong>{page.label}</strong></div>
-              <span className="preview-status">SAMPLE</span>
-            </div>
-            <div className="preview-message">
-              <ShieldCheck size={18} />
-              <div><strong>{page.exampleTitle}</strong><p>{page.example}</p></div>
-            </div>
-            <div className="preview-metrics">
-              {page.metrics.map((metric) => (
-                <div key={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong></div>
-              ))}
-            </div>
-            {page.path === '/ai-analyst' && <AGTradingAnimation variant="analyst" size="compact" />}
-            <div className="preview-footnote">Illustrative scenario · No live data or application functionality</div>
-          </aside>
+          {isAbout ? (
+            <aside className="about-summary" aria-label="The roles of the website and future application">
+              <div><span>THIS WEBSITE</span><strong>Product information, educational material, and illustrative examples.</strong></div>
+              <div><span>SEPARATE APPLICATION</span><strong>Planned operational features; not available through this project.</strong></div>
+            </aside>
+          ) : (
+            <aside className="page-preview" aria-label={`${page.label} illustrative overview`}>
+              <div className="preview-topline">
+                <div><small>ILLUSTRATIVE EXAMPLE</small><strong>{page.exampleTitle}</strong></div>
+                <span className="preview-status">HYPOTHETICAL</span>
+              </div>
+              <p className="preview-copy">{page.example}</p>
+              <dl className="preview-metrics">
+                {page.metrics.map((metric) => (
+                  <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+                ))}
+              </dl>
+              {page.path === '/ai-analyst' && <AGTradingAnimation variant="analyst" size="compact" />}
+              <p className="preview-footnote">No live market data or application functionality.</p>
+            </aside>
+          )}
         </div>
       </section>
 
@@ -64,15 +68,14 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
             <h2>{page.approachTitle}</h2>
             <p>{page.approach}</p>
           </div>
-          <div className="process-grid">
+          <ol className="process-list">
             {page.steps.map((step, index) => (
-              <article className="process-card" key={step.title}>
+              <li key={step.title}>
                 <span className="process-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
-              </article>
+                <div><h3>{step.title}</h3><p>{step.copy}</p></div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -80,21 +83,20 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
         <div className="container">
           <div className="page-section-heading">
             <div className="eyebrow"><span></span>Designed for real questions</div>
-            <h2>What this product is being built to help with.</h2>
+            <h2>{isAbout ? 'Principles guiding the product vision.' : 'Questions this product concept is intended to help explore.'}</h2>
           </div>
-          <div className="page-feature-grid">
+          <ul className="page-capability-list">
             {page.features.map((feature) => (
-              <article className="page-feature-card" key={feature.title}>
-                <span className="feature-check"><Check size={15} /></span>
+              <li key={feature.title}>
                 <h3>{feature.title}</h3>
                 <p>{feature.copy}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {page.education && (
+      {page.education && !isAbout && (
         <section className="page-section page-education">
           <div className="container">
             <div className="page-section-heading">
@@ -116,37 +118,11 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
 
       <FinancialDemonstrations path={page.path} />
 
-      <section className="page-section page-value">
-        <div className="container page-value-grid">
-          <div>
-            <div className="eyebrow"><span></span>Why it matters</div>
-            <h2>A more considered approach to {page.label}.</h2>
-            <p className="page-body-copy">AG Markets is designed to explain useful context and support better questions—not to promise outcomes or remove the need for independent judgement.</p>
-          </div>
-          <ul className="benefit-list">
-            {page.benefits.map((benefit) => <li key={benefit}><Check size={17} />{benefit}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="page-related">
+      <section className="page-next-steps">
         <div className="container">
-          <div className="related-heading"><div><div className="eyebrow"><span></span>Explore the platform</div><h2>Related product areas</h2></div></div>
-          <div className="related-links">
-            {related.map((item) => <Link key={item.path} to={item.path}>{item.label}<ArrowRight size={15} /></Link>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-cta">
-        <div className="container page-cta-inner">
-          <div><div className="eyebrow"><span></span>Continue exploring</div><h2>Build your understanding before the application is available.</h2><p>The public website explains product concepts and offers limited educational demonstrations. Operational application services are not available here.</p></div>
-          <div className="page-actions">
-            {page.path === '/academy'
-              ? <Link className="button" to="/ai-analyst">Explore the AI Analyst <ArrowRight size={16} /></Link>
-              : <Link className="button" to="/academy">Visit the Academy <ArrowRight size={16} /></Link>}
-            <Link className="button button-outline" to="/pricing">View pricing</Link>
-          </div>
+          <p>Continue exploring</p>
+          <Link to={nextPath}>{nextLabel}<ArrowRight size={16} /></Link>
+          <Link to="/pricing">View published pricing<ArrowRight size={16} /></Link>
         </div>
       </section>
     </main>

@@ -5,11 +5,10 @@ import { Brand } from './Brand'
 import { applicationConfig } from '../config/application'
 import { companyNavigation, legalNavigation, productNavigation } from '../data/sitePages'
 
-const mobileLinks = [
-  { label: 'Home', path: '/' },
-  ...productNavigation,
-  ...companyNavigation,
-  ...legalNavigation,
+const mobileLinkGroups = [
+  { label: 'Products', links: productNavigation },
+  { label: 'Company', links: companyNavigation },
+  { label: 'Policies', links: legalNavigation },
 ]
 
 export function Navbar() {
@@ -157,17 +156,17 @@ export function Navbar() {
           </button>
         </div>
         <nav className="mobile-nav-links" aria-label="Mobile site pages">
-          {mobileLinks.map(({ label, path }, index) => (
-            <Link to={path} onClick={closeMenu} key={path}>
-              <span className="mobile-link-index">{String(index + 1).padStart(2, '0')}</span>
-              <span>{label}</span>
-            </Link>
+          <Link className="mobile-home-link" to="/" onClick={closeMenu}>Home</Link>
+          {mobileLinkGroups.map(({ label, links }) => (
+            <section className="mobile-nav-group" key={label} aria-label={label}>
+              <h2>{label}</h2>
+              {links.map(({ label: linkLabel, path }) => (
+                <Link to={path} onClick={closeMenu} key={path}>{linkLabel}</Link>
+              ))}
+            </section>
           ))}
           {applicationConfig.loginUrl && (
-            <a href={applicationConfig.loginUrl} onClick={closeMenu}>
-              <span className="mobile-link-index">{String(mobileLinks.length + 1).padStart(2, '0')}</span>
-              <span>Login</span>
-            </a>
+            <a className="mobile-login-link" href={applicationConfig.loginUrl} onClick={closeMenu}>Login</a>
           )}
         </nav>
         {applicationConfig.registrationUrl
