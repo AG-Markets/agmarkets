@@ -86,6 +86,7 @@ try {
   const routeRedirects = publicRoutes
     .filter(({ path }) => path !== '/')
     .map(({ path }) => `${path} ${path}.html 200`)
+  routeRedirects.push('/* /index.html 200')
 
   if (publicRoutes.length !== 18) {
     throw new Error(`Expected 18 public routes, found ${publicRoutes.length}.`)
