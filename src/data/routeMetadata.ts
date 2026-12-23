@@ -13,22 +13,22 @@ const fixedRoutes: RouteMetadata[] = [
   {
     path: '/',
     title: 'AG Markets — AI Financial Intelligence',
-    description: 'Explore AG Markets, a planned financial intelligence platform for market research, risk awareness, trading tools, investing context, and education.',
+    description: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa.',
   },
   {
     path: '/pricing',
     title: 'AG Markets Pricing — Explorer, Pro and Elite',
-    description: 'Explorer is free. Pro is $3.99 monthly and Elite is $9.99 monthly, with a 30% annual-billing discount. Plan entitlements and checkout are not configured.',
+    description: 'Explorer is free, Pro is $15 monthly or $126 annually, and Elite is $25 monthly or $210 annually. Annual billing is 30% below twelve monthly payments.',
   },
   {
     path: '/faq',
     title: 'Frequently Asked Questions | AG Markets',
-    description: 'Answers about the AG Markets public website, illustrative previews, pricing, planned application, and financial risk.',
+    description: 'Answers about the AG Markets public website, terminal availability, pricing, and financial risk.',
   },
   {
     path: '/contact',
     title: 'Contact Information | AG Markets',
-    description: 'AG Markets has not yet configured a monitored contact channel for this public website.',
+    description: 'Contact First Charter Group (Pty) Ltd for general company enquiries and view its registered company details.',
   },
 ]
 

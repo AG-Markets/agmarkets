@@ -84,15 +84,17 @@ export function Navbar() {
       <div className="nav-inner">
         <Brand />
         <div className="mobile-header-actions">
-          {applicationConfig.loginUrl ? (
-            <a className="mobile-account-button" href={applicationConfig.loginUrl} aria-label="Account" title="Account">
-              <CircleUserRound size={20} strokeWidth={1.8} aria-hidden="true" />
-            </a>
-          ) : (
-            <button className="mobile-account-button" type="button" disabled aria-label="Account access is not available yet" title="Account access is not available yet">
-              <CircleUserRound size={20} strokeWidth={1.8} aria-hidden="true" />
-            </button>
-          )}
+          <a
+            className="mobile-account-button"
+            href={applicationConfig.applicationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Access AG Markets Terminal"
+            title="Access AG Markets Terminal"
+            onClick={() => { if (open) closeMenu() }}
+          >
+            <CircleUserRound size={20} strokeWidth={1.8} aria-hidden="true" />
+          </a>
         </div>
         <button
           ref={toggleRef}
@@ -130,10 +132,14 @@ export function Navbar() {
               {legalNavigation.map((item) => <Link key={item.path} to={item.path} onClick={closeDropdown}>{item.label}</Link>)}
             </span>
           </span>
-          {applicationConfig.loginUrl && <a className="nav-login" href={applicationConfig.loginUrl}>Login</a>}
-          {applicationConfig.registrationUrl
-            ? <a className="button button-small" href={applicationConfig.registrationUrl}>Get Started</a>
-            : <Link className="button button-small" to="/pricing">View Pricing</Link>}
+          <a
+            className="nav-login"
+            href={applicationConfig.applicationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Access AG Markets Terminal"
+          >Access Terminal</a>
+          <Link className="button button-small" to="/pricing">View Pricing</Link>
         </nav>
       </div>
       <aside
@@ -165,13 +171,16 @@ export function Navbar() {
               ))}
             </section>
           ))}
-          {applicationConfig.loginUrl && (
-            <a className="mobile-login-link" href={applicationConfig.loginUrl} onClick={closeMenu}>Login</a>
-          )}
+          <a
+            className="mobile-login-link"
+            href={applicationConfig.applicationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Access AG Markets Terminal"
+            onClick={closeMenu}
+          >Access Terminal</a>
         </nav>
-        {applicationConfig.registrationUrl
-          ? <a className="mobile-nav-cta" href={applicationConfig.registrationUrl} onClick={closeMenu}>Get Started<span aria-hidden="true">→</span></a>
-          : <Link className="mobile-nav-cta" to="/pricing" onClick={closeMenu}>View Pricing<span aria-hidden="true">→</span></Link>}
+        <Link className="mobile-nav-cta" to="/pricing" onClick={closeMenu}>View Pricing<span aria-hidden="true">→</span></Link>
       </aside>
     </header>
   )

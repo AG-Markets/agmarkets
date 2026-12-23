@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { applicationConfig } from '../config/application'
+import { companyDetails } from '../config/company'
 import type { LegalPage as LegalPageContent } from '../data/sitePages'
 import { faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
 
@@ -32,7 +33,7 @@ export function PricingPage() {
       <PageIntro
         label="Membership"
         heading="Published prices for Explorer, Pro, and Elite."
-        intro="Explorer is free. Pro is $3.99 per month and Elite is $9.99 per month, with a 30% discount for annual billing. Plan entitlements, registration, and subscription checkout are not configured."
+        intro="Explorer is free. Pro is $15 per month or $126 per year, and Elite is $25 per month or $210 per year. Annual billing is 30% below twelve monthly payments. Terminal configuration currently grants the same feature entitlements across plans; module availability varies."
       />
       <div className="container pricing-billing">
         <div className="pricing-billing-copy">
@@ -90,11 +91,15 @@ export function PricingPage() {
               ) : (
                 <p className="pricing-price-detail">Monthly subscription, billed monthly.</p>
               )}
-              <p className="pricing-entitlements">Plan features and entitlements will be confirmed before launch.</p>
+              <p className="pricing-entitlements">Terminal configuration currently grants the same feature entitlements across plans; availability varies by module.</p>
               <div className="pricing-card-footer">
-                {applicationConfig.registrationUrl
-                  ? <a className={plan.name === 'Pro' ? 'button' : 'button button-outline'} href={applicationConfig.registrationUrl}>Get Started <ArrowRight size={15} /></a>
-                  : <button className={plan.name === 'Pro' ? 'button' : 'button button-outline'} type="button" disabled>Registration not available</button>}
+                <a
+                  className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
+                  href={applicationConfig.applicationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Access AG Markets Terminal for ${plan.name}`}
+                >Access Terminal <ArrowRight size={15} /></a>
               </div>
             </article>
           )
@@ -104,14 +109,14 @@ export function PricingPage() {
         <div className="container pricing-note-inner">
           <div>
             <h2>Billing and availability</h2>
-            <p>Prices do not imply that registration or subscription checkout is operational.</p>
+            <p>These are terminal list prices, not confirmation of live checkout.</p>
           </div>
           <ul className="pricing-billing-details">
             <li>Explorer is free.</li>
-            <li>Monthly subscriptions are billed monthly.</li>
-            <li>Annual subscriptions are billed upfront for 12 months and save 30% compared with paying monthly for 12 months.</li>
-            <li>Registration and subscription checkout are not available through this website. A plan button will only link to a verified application destination when one is configured.</li>
-            <li>Refund, cancellation, tax, and payment details must be configured and reviewed before launch.</li>
+            <li>Terminal billing supports monthly and annual intervals; annual prices are 30% below twelve monthly payments.</li>
+            <li>The terminal contains account billing and checkout interfaces, but live checkout availability and payment-provider readiness have not been verified.</li>
+            <li>Renewal may be recurring or prepaid with manual renewal depending on provider and account configuration. Confirm the billing mode, cancellation, tax, and payment terms in the terminal before purchase.</li>
+            <li>This public website does not process payments. The same configured feature entitlements apply to Explorer, Pro, and Elite; module availability varies independently of plan.</li>
           </ul>
         </div>
       </section>
@@ -125,10 +130,10 @@ export function FaqPage() {
       <PageIntro
         label="Help & information"
         heading="Questions about AG Markets?"
-        intro="These answers explain the public website, the product previews, and what to expect as the separate application is developed."
+        intro="These answers explain the public website, the AG Markets terminal, current module availability, and published prices."
       />
       <section className="container faq-layout">
-        <aside className="faq-aside"><h2>Start with the product pages</h2><p>Each product page explains its intended purpose, sample workflow, and what remains illustrative.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
+        <aside className="faq-aside"><h2>Start with the product pages</h2><p>Each product page explains its terminal status and distinguishes implemented experiences from illustrative concepts.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
         <div className="faq-list">
           {faqItems.map((item, index) => (
             <details className="faq-item" key={item.question} open={index === 0}>
@@ -138,7 +143,7 @@ export function FaqPage() {
           ))}
         </div>
       </section>
-      <section className="faq-contact"><div className="container"><h2>Still looking for an answer?</h2><p>A monitored support channel has not yet been configured. The Contact page explains the current status.</p><Link className="button button-outline" to="/contact">Contact information</Link></div></section>
+      <section className="faq-contact"><div className="container"><h2>Still looking for an answer?</h2><p>First Charter Group (Pty) Ltd operates AG Markets. Use the official company email on the Contact page for general enquiries.</p><Link className="button button-outline" to="/contact">Contact information</Link></div></section>
     </main>
   )
 }
@@ -148,23 +153,23 @@ export function ContactPage() {
     <main className="information-page contact-page" id="main-content" tabIndex={-1}>
       <PageIntro
         label="Contact"
-        heading="Contact information is being prepared."
-        intro="A monitored AG Markets support channel has not yet been configured for this public website. No contact form or account-support system is implemented here."
+        heading="Contact First Charter Group."
+        intro="First Charter Group (Pty) Ltd is the South African parent company and operator of AG Markets. Use the official company email below for general enquiries."
       />
       <section className="container contact-layout">
         <div className="contact-card">
           <div className="eyebrow"><span></span>General enquiries</div>
-          <h2>Official channel not yet available</h2>
-          <p>Contact details will be published after the business confirms a monitored channel.</p>
-          {applicationConfig.supportUrl
-            ? <a className="button" href={applicationConfig.supportUrl}>Open support channel <ArrowRight size={16} /></a>
-            : <p className="contact-unavailable" role="status">No support destination is configured.</p>}
+          <h2>{companyDetails.legalName}</h2>
+          <p><strong>CIPC Registration No.</strong><br />{companyDetails.registrationNumber}</p>
+          <p><strong>Registered business address</strong><br />{companyDetails.registeredAddress}</p>
+          <p><strong>General company enquiries</strong><br /><a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
+          <p className="contact-unavailable">This general enquiries address has not been confirmed as the Information Officer's email.</p>
         </div>
         <div className="contact-details">
           <h2>What this page can help with</h2>
-          <div><strong>Product questions</strong><p>Ask about the plans and demonstrations described on this public website.</p></div>
-          <div><strong>Website feedback</strong><p>Share accessibility, content, or navigation issues with the team.</p></div>
-          <div><strong>Application access</strong><p>Login and registration are not available through this public website. Verified links will only be added after the separate application is ready.</p></div>
+          <div><strong>AG Markets</strong><p>AG Markets is a financial intelligence product operated by {companyDetails.legalName}.</p></div>
+          <div><strong>Website feedback</strong><p>Use the general company enquiries email for product questions or website feedback.</p></div>
+          <div><strong>Terminal access</strong><p>Access the separate AG Markets terminal for account services. This public website does not provide login, account support, or password recovery.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
           <p className="contact-boundary">Do not send passwords, payment details, or sensitive financial information through an unverified channel.</p>
         </div>
       </section>
@@ -184,6 +189,14 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
           <div className="draft-banner" role="note">
             <strong>Draft policy — not approved or adopted</strong>
             <span>This page is not ready for publication as a final policy. Confirm the items below and obtain qualified legal review before relying on it.</span>
+          </div>
+          <p><strong>Operator:</strong> AG Markets is a financial intelligence product operated by {companyDetails.legalName} in South Africa.</p>
+          <div className="legal-operator-details">
+            <p><strong>Legal company name:</strong> {companyDetails.legalName}</p>
+            <p><strong>CIPC Registration No.:</strong> {companyDetails.registrationNumber}</p>
+            <p><strong>Registered business address:</strong> {companyDetails.registeredAddress}</p>
+            <p><strong>General company enquiries:</strong> <a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
+            <p>The general enquiries email is not represented as the Information Officer's email.</p>
           </div>
           <dl className="legal-metadata">
             <div><dt>Version</dt><dd>{page.version}</dd></div>

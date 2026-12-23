@@ -1,6 +1,6 @@
 # AG Markets Public Website
 
-The AG Markets public website introduces the platform, explains planned products, and provides educational and company information. Practical financial tools, monitoring, and account functionality belong in a separately developed AG Markets application.
+The AG Markets public website provides product information and educational and company information. AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. Account access and product workspaces are in the separate terminal at `https://terminal.agmarkets.co.za`; module availability varies.
 
 ## Routes
 
@@ -10,16 +10,9 @@ For Cloudflare Pages, use `npm run build` with `dist` as the output directory. T
 
 ## Application integration
 
-Application destinations are centralized in [`src/config/application.ts`](src/config/application.ts) and are optional build-time settings:
+The verified terminal destination is centralized in [`src/config/application.ts`](src/config/application.ts). The public website links to the terminal for account access but does not implement authentication, registration, support, or payment processing.
 
-- `VITE_APPLICATION_URL`
-- `VITE_APPLICATION_LOGIN_URL`
-- `VITE_APPLICATION_REGISTRATION_URL`
-- `VITE_SUPPORT_URL`
-
-Set only verified absolute HTTPS destinations when the separate application and monitored support channel are ready. Without them, the website omits external links, uses its public pricing page where appropriate, and clearly indicates unavailable actions. These values are public client-side URLs, not a place for secrets.
-
-The canonical domain and sitemap are prepared for `https://agmarkets.co.za`; this repository cannot confirm domain ownership, DNS, TLS, deployment, or search indexing. Policy pages are drafts and require business details and professional legal review before publication.
+The canonical domain and sitemap are prepared for `https://agmarkets.co.za`; this repository cannot confirm domain ownership, DNS, TLS, deployment, or search indexing. Policy pages remain drafts and require verified operational processing details, Information Officer/privacy contact arrangements, and professional legal review before adoption.
 
 ## Development
 

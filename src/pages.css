@@ -445,6 +445,21 @@ main > section.reveal-visible {
   line-height: 1.55;
 }
 
+.about-summary .company-detail {
+  color: #53656f;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+.about-summary a {
+  width: fit-content;
+  color: var(--ag-green-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .marketing-page-editorial .page-hero {
   background: #fff;
 }
@@ -1058,6 +1073,13 @@ main > section.reveal-visible {
   line-height: 1.75;
 }
 
+.contact-card a,
+.contact-details a {
+  color: var(--ag-green-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .contact-card .button {
   margin-top: 15px;
 }
@@ -1211,6 +1233,23 @@ main > section.reveal-visible {
   color: #596a62;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.legal-operator-details {
+  margin: 16px 0 28px;
+  padding: 14px 16px;
+  border: 1px solid #e0e7e3;
+  background: #f8faf9;
+}
+
+.legal-operator-details p {
+  margin: 4px 0;
+}
+
+.legal-operator-details a {
+  color: var(--ag-green-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .legal-content section p:last-child {
