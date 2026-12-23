@@ -186,35 +186,23 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
           <nav className="legal-nav" aria-label="Website policies"><strong>Website policies</strong>{legalNavigation.map((item) => <Link key={item.path} to={item.path} className={item.path === page.path ? 'legal-current' : ''}>{item.label}</Link>)}</nav>
         </aside>
         <article className="legal-content">
-          <div className="draft-banner" role="note">
-            <strong>Draft policy — not approved or adopted</strong>
-            <span>This page is not ready for publication as a final policy. Confirm the items below and obtain qualified legal review before relying on it.</span>
-          </div>
           <p><strong>Operator:</strong> AG Markets is a financial intelligence product operated by {companyDetails.legalName} in South Africa.</p>
           <div className="legal-operator-details">
             <p><strong>Legal company name:</strong> {companyDetails.legalName}</p>
             <p><strong>CIPC Registration No.:</strong> {companyDetails.registrationNumber}</p>
             <p><strong>Registered business address:</strong> {companyDetails.registeredAddress}</p>
             <p><strong>General company enquiries:</strong> <a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
-            <p>The general enquiries email is not represented as the Information Officer's email.</p>
+            <p><strong>Public website:</strong> <a href="https://agmarkets.co.za">agmarkets.co.za</a></p>
+            <p><strong>AG Markets Terminal:</strong> <a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">terminal.agmarkets.co.za</a></p>
           </div>
-          <dl className="legal-metadata">
-            <div><dt>Version</dt><dd>{page.version}</dd></div>
-            <div><dt>Prepared</dt><dd>{page.prepared}</dd></div>
-            <div><dt>Effective date</dt><dd>{page.effectiveDate}</dd></div>
-          </dl>
           {page.sections.map((section) => (
             <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
           ))}
-          <section className="legal-blockers" aria-labelledby="legal-blockers-heading">
-            <h2 id="legal-blockers-heading">Items to resolve before adoption</h2>
-            <ul>{page.publicationBlockers.map((blocker) => <li key={blocker}>{blocker}</li>)}</ul>
-          </section>
           <section className="legal-sources" aria-labelledby="legal-sources-heading">
-            <h2 id="legal-sources-heading">Official sources and guidance</h2>
+            <h2 id="legal-sources-heading">Related legislation and guidance</h2>
             <ul>{page.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
           </section>
-          <p className="legal-last-updated">{page.version} · Prepared {page.prepared} · Effective date not set</p>
+          <p className="legal-last-updated">Last updated: {page.lastUpdated}</p>
         </article>
       </div>
     </main>

@@ -1165,55 +1165,6 @@ main > section.reveal-visible {
   background: #fff;
 }
 
-.draft-banner {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 32px;
-  padding: 14px 16px;
-  border-left: 3px solid #d29d45;
-  background: #fff8eb;
-  color: #6a583b;
-}
-
-.draft-banner strong {
-  font-size: 11px;
-}
-
-.draft-banner span {
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-.legal-metadata {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 30px;
-  padding: 14px;
-  border: 1px solid #e0e7e3;
-  background: #f8faf9;
-}
-
-.legal-metadata > div {
-  min-width: 0;
-}
-
-.legal-metadata dt {
-  margin-bottom: 5px;
-  color: #78877f;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.legal-metadata dd {
-  margin: 0;
-  color: var(--ag-navy);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
 .legal-content section {
   padding: 0 0 22px;
   border-bottom: 1px solid #e9eeeb;
@@ -1256,7 +1207,6 @@ main > section.reveal-visible {
   margin-bottom: 0;
 }
 
-.legal-content .legal-blockers ul,
 .legal-content .legal-sources ul {
   display: grid;
   gap: 9px;
@@ -1801,10 +1751,6 @@ main > section.reveal-visible {
 
   .legal-nav strong {
     grid-column: auto;
-  }
-
-  .legal-metadata {
-    grid-template-columns: 1fr;
   }
 
   .not-found-content {

@@ -410,19 +410,12 @@ export interface LegalPage {
   eyebrow: string
   heading: string
   intro: string
-  version: string
-  prepared: string
-  effectiveDate: string
-  publicationBlockers: string[]
+  lastUpdated: string
   sections: { title: string; paragraphs: string[] }[]
   sources: { label: string; href: string }[]
 }
 
-const legalDraftMetadata = {
-  version: 'Draft v0.1',
-  prepared: '28 November 2026',
-  effectiveDate: 'Not set; effective only after review and adoption',
-}
+const legalPolicyUpdatedOn = '23 December 2026'
 
 const legalSources = {
   popia: {
@@ -468,61 +461,52 @@ export const legalPages: LegalPage[] = [
     path: '/privacy-policy',
     label: 'Privacy Policy',
     title: 'Privacy Policy | AG Markets',
-    description: 'Draft privacy notice for the AG Markets public website operated by First Charter Group (Pty) Ltd; production practices require verification.',
+    description: 'How First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general enquiries.',
     eyebrow: 'Privacy',
     heading: 'Privacy Policy',
-    intro: 'This draft concerns only the AG Markets public information and education website. First Charter Group (Pty) Ltd operates AG Markets; the separate terminal has its own account and product services and requires a privacy notice based on its actual data flows. This draft is not an adopted policy.',
-    ...legalDraftMetadata,
-    publicationBlockers: [
-      'Confirm the company’s role under POPIA, the registered Information Officer, and a monitored privacy contact. The general enquiries email is not assumed to be the Information Officer’s email.',
-      'Confirm the production host, CDN, access/security logs, retention periods, processors, processing locations, and any cross-border transfers.',
-      'Complete a production data-flow and cookie scan, then establish a monitored process for data-subject requests, complaints, and security incidents.',
-      'Confirm the current law and Gazette position, including the scope of any relevant notices, with South African privacy counsel before adoption.',
-    ],
+    intro: 'This policy explains how First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general company enquiries. The separate AG Markets Terminal has account-based services and is outside the scope of this website policy.',
+    lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Scope and what the website does',
+        title: 'Scope and operator',
         paragraphs: [
-          'This website introduces AG Markets and provides general financial education. The separate AG Markets terminal is also operated by First Charter Group (Pty) Ltd, but its account and product services are outside this notice and require a separate notice based on verified data flows.',
-          'A review of this public website repository found no on-site contact form, account registration, sign-in, payment checkout, analytics tag, cookie-writing code, browser storage API, embedded third-party content, or server/API submission from educational demonstrations. It links to the separate terminal. The calculators use temporary in-page state for hypothetical inputs. This review does not inspect production hosts, infrastructure, or server-side logs.',
+          'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. This policy applies to the public information and education website at agmarkets.co.za and to personal information voluntarily sent to the company’s general enquiries email.',
+          'The AG Markets Terminal at terminal.agmarkets.co.za is a separate, account-based application. This policy does not describe the terminal’s account, subscription, or product data. Before using those services, review any privacy information presented in the terminal or contact the company for information about the relevant processing.',
         ],
       },
       {
-        title: 'Information, purposes, and recipients',
+        title: 'Information handled and purposes',
         paragraphs: [
-          'A browser request to a deployed website can expose technical information to its hosting, delivery, or security providers. The actual information collected, purposes, recipients, locations, and retention for this website have not been verified. This draft therefore makes no promise that no personal information is processed and does not invent a host, service provider, or retention period.',
-          'No contact form, public-site account system, or monitored support channel is implemented here. The terminal is a separate account destination. Do not send personal, account, payment, or financial information through a contact channel that has not been verified.',
-          'Before adoption, the operator must document the actual purposes and lawful grounds for each processing activity, any operators or other recipients, applicable safeguards, and any transfer of information outside South Africa. Only verified practices should be described.',
+          'When you visit a website, technical information such as your IP address, requested pages, request time, browser, and device details is exchanged to deliver the pages. Website delivery, hosting, or security services may handle this information as part of providing and protecting access to the site.',
+          'The public website does not provide visitor account registration, sign-in, a contact form, or payment checkout. Its educational calculators use hypothetical values entered by the visitor and calculate results in the browser; those demonstrations do not submit the inputs to a trading account or order service.',
+          'If you email the company, it will receive the sender address, message, and any information you choose to include. This information is used to understand and respond to the enquiry, route it appropriately, and meet applicable legal obligations. Please do not email passwords, payment credentials, or sensitive financial information.',
         ],
       },
       {
-        title: 'Data-subject requests and complaints',
+        title: 'Service providers and disclosures',
         paragraphs: [
-          'POPIA provides rights and remedies that may include requesting access to personal information, asking for correction or deletion where applicable, objecting to certain processing, and complaining to the Information Regulator. The availability and limits of each right depend on the Act and the circumstances.',
-          'No monitored AG Markets privacy contact or request-handling process is configured in this project. It must be provided before this notice is adopted. The Information Regulator publishes POPIA information and guidance at the source linked below.',
+          'Information may be handled by service providers involved in website delivery, security, or email communications, and may be disclosed where required by law or to establish, exercise, or defend legal rights. Providers may process technical information in locations outside South Africa; any cross-border processing must be handled in accordance with applicable data-protection law.',
+          'The public website does not include analytics or advertising features in its application. The Cookie Policy describes the website’s cookie and browser-storage practices. This policy does not cover information handled by third-party sites or the separate terminal.',
         ],
       },
       {
-        title: 'Security, retention, and incidents',
+        title: 'Lawful processing, retention, and security',
         paragraphs: [
-          'The site operator must confirm its reasonable technical and organisational safeguards, retention schedule, deletion process, and incident-response procedure. This repository does not establish how the production host handles request logs or security events, so no security certification, storage location, retention duration, or breach-response promise is made here.',
-          'Where POPIA section 22 applies, the responsible party and operator must follow the Act’s security-compromise notification requirements. The actual responsible party and operational contact path remain to be confirmed.',
+          'Personal information must be processed for a lawful, specific purpose and handled in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) and other applicable law. The applicable justification depends on the information and circumstances and may include consent, compliance with a legal obligation, protection of a legitimate interest, or another justification recognised by law.',
+          'Information is retained only for as long as reasonably necessary for its purpose or as required by law. Retention periods may differ between email communications and technical records held by service providers. The operator applies appropriate safeguards required by applicable law, but no internet transmission or storage method can be guaranteed completely secure.',
         ],
       },
       {
-        title: 'Children, special information, and direct marketing',
+        title: 'Your rights and privacy requests',
         paragraphs: [
-          'The reviewed website code does not request identity, health, biometric, criminal-behaviour, or other special personal information, and it has no email or SMS marketing sign-up. The intended audience, any age restrictions, and how the production environment handles such information have not been verified.',
-          'The Information Regulator’s Notice 8199 in Government Gazette 55756 (20 November 2026) grants specified exemptions and authorisations to the Southern African Fraud Prevention Service. It is a named-party notice, not a general exemption for AG Markets or other websites.',
-          'The Information Regulator also noted that CPA Amendment Regulations were gazetted on 15 April 2026 and that POPIA direct-marketing rules remain relevant. The exact commencement clause and any obligations applicable to AG Markets must be checked against the Gazette before any marketing feature is introduced; this draft does not claim an effective date.',
+          'Subject to the requirements and exceptions in applicable law, you may have rights to request access to personal information, request correction or deletion, object to or restrict certain processing, and withdraw consent where processing is based on consent. You may also lodge a complaint with the Information Regulator.',
+          'For a privacy question or request, contact firstchartergroup@gmail.com and describe the information and action requested. This is the company’s general enquiries address; it is not identified in this policy as the contact details of a registered Information Officer. The company may need to verify your identity before responding.',
         ],
       },
       {
-        title: 'Law and policy status',
+        title: 'Changes to this policy',
         paragraphs: [
-          'POPIA, its regulations, and applicable consumer and electronic-communications laws may govern relevant processing. The official Information Regulator index reviewed lists the 2018 POPIA Regulations. They were amended by Notice 6126 in Government Gazette 52523 on 17 April 2025; that notice states that the amendment is for implementation with immediate effect.',
-          'Government Notice 8199 in Government Gazette 55756 (20 November 2026) is a set of named-party notices for the Southern African Fraud Prevention Service, not a general amendment to the POPIA Regulations or an exemption for AG Markets. No separate general 2026 POPIA Regulations instrument was identified in the official sources reviewed. The operator must recheck the current Gazette and confirm applicability with South African counsel before adoption.',
-          'This page is Draft v0.1 only. Its effective date is not set, and publication is blocked until actual processing, contacts, operational procedures, and legal review are complete.',
+          'This policy may be updated to reflect changes to the website, relevant services, or applicable law. The current version and its last-updated date will be published on this page.',
         ],
       },
     ],
@@ -532,50 +516,45 @@ export const legalPages: LegalPage[] = [
     path: '/terms',
     label: 'Terms and Conditions',
     title: 'Terms and Conditions | AG Markets',
-    description: 'Draft terms for the AG Markets public website operated by First Charter Group (Pty) Ltd, separate from terminal services.',
+    description: 'Terms for accessing and using the AG Markets public website, including its financial education and illustrative tools.',
     eyebrow: 'Terms',
     heading: 'Terms and Conditions',
-    intro: 'These draft terms describe the public website operated by First Charter Group (Pty) Ltd only. The governing law, final service terms, and consumer disclosures must be confirmed by qualified South African counsel before adoption.',
-    ...legalDraftMetadata,
-    publicationBlockers: [
-      'Confirm governing law and the appropriate contact route for legal notices and complaints.',
-      'Review published plan prices and consumer-facing claims for CPA and ECTA requirements; terminal checkout availability, taxes, cancellation, and payment terms require confirmation.',
-      'Confirm intellectual-property permissions and draft appropriate service, acceptable-use, dispute, and liability provisions without limiting mandatory consumer rights.',
-      'Review the separate terminal and its AI, market-analysis, or financial-service functionality separately, including its regulatory classification.',
-    ],
+    intro: 'These terms apply to the AG Markets public website operated by First Charter Group (Pty) Ltd. The website provides product information and general education; the separate AG Markets Terminal has account-based services and is outside the scope of these website terms.',
+    lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'What these terms cover',
+        title: 'Using the website',
         paragraphs: [
-          'These draft terms concern browsing the AG Markets public website, which presents product information and general education. The separate AG Markets terminal is also operated by First Charter Group (Pty) Ltd but is not covered by these draft terms.',
-          'The website contains illustrative charts and browser-based educational calculators. Calculator results are based on hypothetical inputs and simplified assumptions; they do not connect to a brokerage account, market feed, or order system.',
+          'By accessing or using agmarkets.co.za, you agree to use the website in accordance with these terms and applicable law. If you do not agree, do not use the website.',
+          'You must not interfere with the website’s operation, attempt unauthorised access, introduce malicious code, or use the website in a way that infringes another person’s rights or violates applicable law. The operator may restrict access where reasonably necessary to protect the website, its users, or its systems.',
         ],
       },
       {
-        title: 'Availability, accounts, and subscriptions',
+        title: 'Website content and financial information',
         paragraphs: [
-          'This public website has no account creation, sign-in, checkout, payment processing, or subscription-management service. The separate terminal has account and billing interfaces, but production checkout availability has not been verified. The Explorer, Pro, and Elite prices shown here are terminal list prices and are not a purchase offer; payment, tax, cancellation, and renewal terms require confirmation.',
-          'Before any paid service is offered, the operator must publish clear pre-contract information and terms appropriate to the actual service and applicable consumer and electronic-transaction laws. This draft establishes no payment, tax, cancellation, refund, or renewal guarantee.',
+          'Website content is provided for general information and education. It is not tailored to your objectives, financial circumstances, needs, or experience, and is not personal financial, investment, tax, legal, or other professional advice. No content is an instruction to buy, sell, hold, or otherwise transact in a financial product.',
+          'Examples, charts, scenarios, and calculator results are illustrative and may use hypothetical inputs or simplified assumptions. They are not live prices, account statements, trading records, or guaranteed outcomes. You are responsible for independently checking information and obtaining professional advice appropriate to your circumstances.',
         ],
       },
       {
-        title: 'Use of website material',
+        title: 'Product availability, terminal, and pricing',
         paragraphs: [
-          'Visitors may use the website to read its information and education material. Do not attempt to disrupt the website, bypass access controls, or use it in a way that violates applicable law or another person’s rights. The final operator should review and specify any additional acceptable-use rules.',
-          'Names, logos, text, illustrations, and other material may be protected by intellectual-property rights. The legal owner and permitted reuse conditions have not been verified for this draft. Do not assume that a mark or asset is available for reuse without permission.',
+          'The public website does not provide account registration, sign-in, payment processing, or order execution. The AG Markets Terminal is a separate application for account access and product workspaces. Availability varies by module: some workspaces are previews, the Market Radar research sections do not have connected live market-data providers, and the AG AI Analyst workspace does not have a connected live AI provider. Four AG Academy beginner courses are available in the terminal.',
+          'Published plan prices are informational: Explorer is free, Pro is USD 15 per month or USD 126 per year, and Elite is USD 25 per month or USD 210 per year. Annual prices are 30% below twelve monthly payments. The public website does not process a purchase. Any paid service, billing interval, payment, renewal, cancellation, tax, or refund terms must be reviewed in the terminal before committing to a transaction; this page does not itself establish those arrangements.',
         ],
       },
       {
-        title: 'Financial content and statutory rights',
+        title: 'Intellectual property and third-party links',
         paragraphs: [
-          'Website material is general information and education, not a personalised recommendation or instruction to transact. This statement describes the current site; it does not determine the regulatory status of a future service. See the Risk Disclosure and Financial Disclaimer pages for further context.',
-          'Nothing in these draft terms is intended to exclude or limit a right that cannot lawfully be excluded or limited. Any final warranty, liability, dispute, and consumer-rights language requires review against the actual entity and service.',
+          'The website’s name, branding, design, text, and other materials may be protected by intellectual-property laws. These terms do not transfer ownership or grant a general right to reproduce or commercially use website content. Third-party names and marks remain the property of their respective owners.',
+          'Links to third-party websites, including the AG Markets Terminal, are provided for convenience. A link does not mean that the operator controls or endorses the linked service or its content. Third-party services may have separate terms and privacy practices.',
         ],
       },
       {
-        title: 'Changes and legal review',
+        title: 'Availability, changes, and legal rights',
         paragraphs: [
-          'Applicable law, effective date, complaint route, and process for notifying users of material changes are not established in this project. These terms remain Draft v0.1 and are not an adopted agreement.',
+          'The operator may update website content or these terms. The latest version will be published on this page with its revision date. The website is provided subject to availability; uninterrupted access and error-free content cannot be guaranteed.',
+          'Nothing in these terms excludes or limits a consumer right, remedy, or protection that applicable law does not allow to be excluded or limited. These terms do not replace any additional terms that may apply to a separate terminal service. For general company enquiries, use the contact details provided on this website.',
         ],
       },
     ],
@@ -585,49 +564,49 @@ export const legalPages: LegalPage[] = [
     path: '/risk-disclosure',
     label: 'Risk Disclosure',
     title: 'Risk Disclosure | AG Markets',
-    description: 'General financial-market risk information and the limitations of AG Markets website demonstrations.',
+    description: 'Important risks of financial markets and the limitations of AG Markets educational content, calculators, and previews.',
     eyebrow: 'Risk Disclosure',
     heading: 'Financial markets involve risk.',
-    intro: 'This general education disclosure describes material risks and the current limits of this public website. It is not a complete warning for any particular product, account, or jurisdiction.',
-    ...legalDraftMetadata,
-    publicationBlockers: [
-      'Have South African financial-services counsel assess the actual website, marketing, and any future AI, Radar, or Investor functionality under FAIS and other applicable laws.',
-      'Confirm the operator’s regulatory status; this draft makes no claim that AG Markets or First Charter Group (Pty) Ltd is licensed or authorised.',
-      'Review product-specific risks against the instruments, jurisdictions, leverage, execution conditions, and services actually offered before launch.',
-    ],
+    intro: 'Financial products and markets involve risk, and losses can be substantial. This disclosure gives general information only and cannot describe every risk of every instrument, strategy, or market.',
+    lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Loss, leverage, and product risk',
+        title: 'Loss of capital and leverage',
         paragraphs: [
-          'The value of investments and financial instruments can fall as well as rise. You can lose some or all of the amount invested. Some leveraged or derivative products can magnify losses and, depending on the instrument and contract, losses may exceed the amount initially committed.',
-          'Foreign exchange involves exchange-rate and counterparty risks; shares and indices can react to company, sector, and broad-market events; commodities can be affected by supply, demand, weather, and policy; and crypto-assets can be highly volatile and may have distinct custody, liquidity, and legal risks. This list is not exhaustive and does not imply that AG Markets offers these products.',
+          'The value of investments and financial instruments can rise or fall. You may lose some or all of the capital invested. Leverage can magnify both gains and losses; depending on the product and contract, losses may exceed the amount initially committed.',
+          'Different instruments carry different risks. Foreign exchange may involve exchange-rate and counterparty risk; shares and indices may respond to company, sector, and market events; commodities may be affected by supply, demand, weather, and policy; and crypto-assets may be highly volatile and subject to distinct liquidity, custody, and legal risks. These examples do not mean that AG Markets offers or recommends those instruments.',
         ],
       },
       {
-        title: 'Price, execution, and uncertainty',
+        title: 'Market, liquidity, and execution risks',
         paragraphs: [
-          'Prices can gap or move rapidly after economic releases, policy decisions, company announcements, geopolitical events, or changes in liquidity. Spreads, financing costs, slippage, trading hours, and execution conditions can change. An illustrative chart or level is not an executable quote, guaranteed barrier, or prediction.',
-          'Past performance and historical patterns do not reliably predict future results. A strategy may behave differently across instruments, time periods, market regimes, and costs.',
+          'Prices can move rapidly or gap after economic releases, policy decisions, company announcements, geopolitical events, or changes in liquidity. A market may become difficult or impossible to trade at a desired time or price. Spreads, financing charges, slippage, trading hours, and execution conditions can change.',
+          'Past performance, historical patterns, estimates, and projections are not reliable indicators of future results. An illustrative chart, level, or scenario is not an executable quote, guaranteed barrier, or prediction.',
         ],
       },
       {
-        title: 'Risk calculations on this website',
+        title: 'AG Markets content and demonstrations',
         paragraphs: [
-          'The risk-sizing and risk/reward demonstrations accept hypothetical values and calculate illustrative outputs in the browser. The simplified position-size example assumes each unit gains or loses USD 1 for each USD 1 price move and excludes fees and slippage. Real contract specifications, pip values, currency conversion, margin rules, execution, and costs may change the result materially.',
-          'The performance demonstration uses sample assumptions and an illustrative path; it is not an account statement or actual trading record. No value is sent to a brokerage or used to place an order by this website.',
+          'The public website provides product information, general education, and limited browser-based calculators. Calculator outputs use visitor-entered hypothetical values and simplified assumptions. For example, a simplified position-size calculation may not account for contract specifications, pip values, currency conversion, margin requirements, fees, or slippage. Outputs are illustrations, not personal recommendations or trade instructions.',
+          'The public website does not provide live market prices, brokerage connectivity, or order execution. In the separate terminal, Market Radar research sections do not have connected live market-data providers; the AG AI Analyst workspace does not have a connected live AI provider and does not generate live AI analysis. Other module availability varies, and previews should not be treated as operational services.',
         ],
       },
       {
-        title: 'No personal suitability assessment',
+        title: 'No assessment of suitability',
         paragraphs: [
-          'This website does not assess a visitor’s objectives, financial position, experience, or risk tolerance. Its material and demonstrations are general education, not a personal recommendation or instruction to trade or invest. Consider independent professional advice where appropriate.',
+          'AG Markets website information does not assess your objectives, financial position, knowledge, experience, or risk tolerance. Consider whether a financial decision is appropriate for you and seek independent advice from a suitably qualified professional where needed.',
         ],
       },
       {
-        title: 'Current service and regulatory review',
+        title: 'Regulatory status',
         paragraphs: [
-          'The public website has no live market feed, brokerage connection, or order execution. The separate terminal provides account access, but module availability varies: AI and market-data providers are not connected, and several listed modules remain placeholders. No live market analysis or trading service is claimed here.',
-          'The FAIS Act regulates certain financial advisory and intermediary services. A disclaimer alone does not determine whether an activity is regulated. The operator must obtain specialist South African review of any actual or planned personalised analysis, recommendations, solicitation, or intermediation before launch.',
+          'Company registration does not establish that AG Markets or First Charter Group (Pty) Ltd holds a financial-services licence or regulatory authorisation. No such licence or authorisation is represented by this website. The regulatory treatment of a service depends on what it actually does and the applicable law.',
+        ],
+      },
+      {
+        title: 'No guarantee or limitation of statutory rights',
+        paragraphs: [
+          'Information and demonstrations are provided for general educational purposes and may be incomplete or change over time. Nothing in this disclosure guarantees any result or excludes a right or remedy that applicable law does not permit to be excluded.',
         ],
       },
     ],
@@ -637,49 +616,50 @@ export const legalPages: LegalPage[] = [
     path: '/financial-disclaimer',
     label: 'Financial Disclaimer',
     title: 'Financial Disclaimer | AG Markets',
-    description: 'Draft disclaimer for financial education, illustrative calculations, and current AG Markets terminal limitations.',
+    description: 'Important limits on AG Markets financial information, educational examples, calculators, and terminal previews.',
     eyebrow: 'Financial Disclaimer',
     heading: 'Information, not individual advice.',
-    intro: 'This draft explains what the AG Markets public website currently does and does not provide. It is not a substitute for legal review of the website or any future financial service.',
-    ...legalDraftMetadata,
-    publicationBlockers: [
-      'Obtain specialist review of all financial claims, AI demonstrations, product marketing, and future app functionality under the FAIS Act and applicable laws.',
-      'Confirm regulatory status, financial products or services actually offered, and any required authorisation before publication.',
-      'Check all public data, sample calculations, source dates, and disclaimers against the production experience and preserve any non-excludable statutory rights.',
-    ],
+    intro: 'AG Markets content is provided for general information and education. It is not individual financial advice, a recommendation, or an instruction to trade or invest.',
+    lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'General education, not personal advice',
+        title: 'No personal financial advice',
         paragraphs: [
-          'The current public website provides product information and general financial education. Its content does not take account of a visitor’s objectives, financial circumstances, knowledge, or experience and should not be relied on as a personal recommendation or instruction to transact.',
-          'This wording describes the current website; it is not a claim that every future service is outside financial-services regulation. Whether conduct constitutes advice or an intermediary service depends on the actual activity and applicable law.',
+          'Information on the public website is not tailored to your objectives, financial circumstances, needs, knowledge, or experience. It does not constitute personal financial, investment, tax, legal, or other professional advice and should not be relied on as a personal recommendation or instruction to transact.',
+          'You are responsible for assessing whether any financial decision is appropriate for you. Consider obtaining advice from an appropriately qualified independent professional before making a decision.',
         ],
       },
       {
-        title: 'Illustrative examples and working demonstrations',
+        title: 'Illustrations, calculators, and examples',
         paragraphs: [
-          'Charts, market paths, interface previews, asset allocations, performance figures, and sample accounts are hypothetical illustrations, not live prices, customer outcomes, or AG Markets trading performance.',
-          'Some educational website demonstrations do calculate values from visitor-entered hypothetical inputs using stated simplified assumptions. Those calculations run in the browser and are not a live-data service, investment research product, trade signal, brokerage connection, or order-execution tool.',
+          'Charts, scenarios, interface previews, allocations, performance figures, and sample accounts are hypothetical illustrations. They are not live prices, customer results, an account statement, or AG Markets trading performance.',
+          'Educational calculators process hypothetical values entered by the visitor and use simplified assumptions. Results may omit contract specifications, fees, taxes, financing charges, slippage, liquidity, currency conversion, and other relevant factors. They are not a live-data service, research product, trade signal, brokerage connection, or order-execution tool.',
         ],
       },
       {
-        title: 'AI, accuracy, and uncertainty',
+        title: 'Terminal features and information quality',
         paragraphs: [
-          'The separate terminal contains an AG AI Analyst conversation workspace, but no live AI provider is connected and no AI analysis is generated. Any future AI-assisted output may be incomplete, incorrect, outdated, or based on unsuitable inputs. AI cannot guarantee accuracy, predict market outcomes, or remove financial risk.',
-          'Check important facts against current, authoritative sources and use independent judgement. Do not treat an illustrative example, automated explanation, or historical pattern as a guarantee of future performance.',
+          'The separate AG Markets Terminal has account access and product workspaces whose availability varies by module. Its AG AI Analyst conversation workspace has no connected live AI provider and does not generate live AI analysis. Market Radar research sections do not have connected live market-data providers. A feature shown in a preview may not be operational or available to every account.',
+          'Information, calculations, and examples may be incomplete, delayed, or affected by their assumptions and inputs. Verify important facts with current, authoritative sources. No explanation, calculation, estimate, or historical pattern guarantees accuracy or a particular market result.',
         ],
       },
       {
-        title: 'No regulatory or performance claim',
+        title: 'No regulatory or performance representation',
         paragraphs: [
-          'This website makes no representation that AG Markets or First Charter Group (Pty) Ltd holds a financial-services licence, is authorised by a regulator, or has achieved any trading result. Verify the status of any financial-services provider independently with the FSCA where relevant.',
-          'A disclaimer does not replace any licence, approval, disclosure, or other requirement that may apply to an actual service. Future analysis, recommendations, marketing, or intermediation must be assessed by qualified South African regulatory counsel before being offered.',
+          'Registration of First Charter Group (Pty) Ltd as a company is not evidence of a financial-services licence or regulatory approval. This website does not represent that AG Markets or First Charter Group (Pty) Ltd is licensed or authorised by the Financial Sector Conduct Authority or another regulator.',
+          'No past, simulated, or illustrative result is a promise of future performance. Actual results, if any, depend on the instrument, market conditions, costs, and decisions made.',
         ],
       },
       {
-        title: 'No exclusion of mandatory rights',
+        title: 'Liability and statutory rights',
         paragraphs: [
-          'Nothing in this draft is intended to exclude or limit a right or remedy that applicable law does not permit the operator to exclude or limit. Governing law, final liability wording, and effective date remain unconfirmed.',
+          'The operator takes reasonable care in presenting website information, but does not guarantee that all content is complete, current, uninterrupted, or free of error. To the extent permitted by law, AG Markets and the operator are not responsible for decisions made solely in reliance on general website information. Nothing in this disclaimer excludes or limits a right or remedy that applicable law does not permit to be excluded or limited.',
+        ],
+      },
+      {
+        title: 'Changes',
+        paragraphs: [
+          'This disclaimer may be updated when website content or services change. The latest version and its last-updated date will appear on this page.',
         ],
       },
     ],
@@ -689,36 +669,30 @@ export const legalPages: LegalPage[] = [
     path: '/cookie-policy',
     label: 'Cookie Policy',
     title: 'Cookie Policy | AG Markets',
-    description: 'Draft cookie notice based on a repository review, with production scanning and configuration still required.',
+    description: 'How the AG Markets public website uses cookies and similar browser technologies, and how to manage them.',
     eyebrow: 'Cookies',
     heading: 'Cookie Policy',
-    intro: 'This draft reports what was found in the website source code. It does not establish what the production host, CDN, security layer, or linked external sites may store.',
-    ...legalDraftMetadata,
-    publicationBlockers: [
-      'Inspect the deployed website in a clean browser and audit cookies, local/session storage, response headers, network requests, analytics, embedded content, and third-party scripts.',
-      'Confirm each technology’s operator, purpose, duration, access, location, and whether it processes personal information.',
-      'Obtain South African legal review of notice, consent, and preference requirements and implement working controls if required.',
-    ],
+    intro: 'This policy describes cookies and similar technologies in connection with the AG Markets public website operated by First Charter Group (Pty) Ltd. The separate AG Markets Terminal may have different practices.',
+    lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'What the source-code review found',
+        title: 'Cookies and similar technologies',
         paragraphs: [
-          'The reviewed website code contains no cookie-writing API, analytics or advertising tag, embedded third-party content, or browser local/session-storage call. The Inter font is bundled with the website rather than loaded from a remote font service. This describes the repository, not a verified production deployment.',
-          'The production host, CDN, web application firewall, and other infrastructure may set cookies or process technical request data. Their configuration has not been supplied or inspected. For that reason this draft cannot promise that the deployed site sets no cookies or list providers, purposes, or expiry periods.',
+          'Cookies are small text files stored by a website in a browser. Similar technologies can store or retrieve information in a browser or device.',
+          'The AG Markets public website application does not currently set cookies or use browser storage, analytics, or advertising technologies. Website delivery and security services may process technical connection information or use necessary technologies as part of delivering or protecting the site.',
         ],
       },
       {
-        title: 'Preferences and external destinations',
+        title: 'Third-party services and the terminal',
         paragraphs: [
-          'This website does not currently implement a cookie-preference panel or consent controls. Browser settings can provide general cookie controls, but they do not replace any site-level choice or notice that applicable law may require.',
-          'The public website links to the separate AG Markets terminal. Following that link takes visitors to another service with its own cookies and privacy practices; those production practices have not been verified for this draft.',
+          'The public website links to the AG Markets Terminal, a separate account-based application. When you visit the terminal, that service and its infrastructure may use cookies or similar technologies under their own practices. This policy does not describe or control third-party services.',
+          'You can manage or delete cookies through your browser settings. Blocking or deleting cookies may affect the operation of other websites or services you use.',
         ],
       },
       {
-        title: 'Lawful use and future changes',
+        title: 'Changes to this policy',
         paragraphs: [
-          'If production technologies store or access information, or process personal information, the operator must identify what they do, assess the applicable legal requirements, and provide accurate notice and choices where required. No consent category or exemption is assumed by this draft.',
-          'Before adding analytics, advertising, embedded media, or a consent tool, document the provider, data flow, retention, and legal basis and update this page. The production scan and legal review remain launch blockers.',
+          'The technologies used to deliver a website may change. This policy will be updated if the AG Markets public website begins using additional cookies or similar technologies, or if applicable requirements change. The latest version and its last-updated date will appear on this page.',
         ],
       },
     ],
