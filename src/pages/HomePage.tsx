@@ -11,7 +11,7 @@ const productSummaries = [
   { path: '/trading-tools', title: 'Trading Tools', focus: 'The terminal marks this workspace as not yet available; this site has educational calculators.' },
   { path: '/investor-intelligence', title: 'Investor Intelligence', focus: 'The terminal marks this workspace as not yet available.' },
   { path: '/performance-analytics', title: 'Performance Analytics', focus: 'The terminal marks this workspace as not yet available.' },
-  { path: '/academy', title: 'AG Academy', focus: 'Four beginner courses are available, each with six lessons.' },
+  { path: '/academy', title: 'AG Academy', focus: 'Four beginner courses are available in AG Markets Terminal.' },
 ]
 
 const methodology = [
@@ -28,7 +28,7 @@ export function HomePage() {
       <section className="home-positioning">
         <div className="container home-positioning-grid">
           <div><div className="eyebrow"><span></span>About the project</div><h2>Market context, analysis, and risk in one clear view.</h2></div>
-          <p>AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. The separate terminal has a public sign-in page; account-only functionality has not been independently verified. This public website provides product information and education, and its examples are hypothetical rather than connected to live markets or brokerage accounts.</p>
+          <p>AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd in South Africa. This public website provides company and product information and general education. Customers register, verify their email, sign in, manage their account and access available modules in the AG Markets Terminal. Website examples are hypothetical and are not connected to brokerage accounts.</p>
         </div>
       </section>
       <section className="home-methodology" aria-labelledby="home-methodology-heading">
@@ -65,7 +65,7 @@ export function HomePage() {
       </section>
       <section className="home-approach">
         <div className="container home-approach-grid">
-          <div><div className="eyebrow"><span></span>Built around clear boundaries</div><h2>Website explains.<br /><em>Terminal is separate.</em></h2><p>This public website provides product information, education, and limited educational calculators. The separate terminal provides a prototype AI Analyst and Market Intelligence interface, four beginner Academy courses, and product placeholders for modules still in development.</p><Link className="text-link" to="/about">How AG Markets is structured <ArrowRight size={15} /></Link></div>
+          <div><div className="eyebrow"><span></span>Built around clear boundaries</div><h2>Website explains.<br /><em>Terminal serves customers.</em></h2><p>This website explains AG Markets and provides general education and hypothetical calculators. The Terminal is the operational customer environment for accounts and available modules; current previews and unavailable modules are clearly identified.</p><Link className="text-link" to="/about">How AG Markets is structured <ArrowRight size={15} /></Link></div>
           <div className="home-principles">
             <div><span>01</span><div><strong>Understand</strong><p>Learn what each product is intended to do.</p></div></div>
             <div><span>02</span><div><strong>Evaluate</strong><p>Review examples that are explicitly illustrative.</p></div></div>
@@ -74,7 +74,7 @@ export function HomePage() {
         </div>
       </section>
       <section className="home-membership">
-        <div className="container home-membership-inner"><div><div className="eyebrow"><span></span>Published pricing</div><h2>Review the listed plan prices.</h2><p>Terminal billing lists prices in USD: Explorer free, Pro at $15 monthly or $126 annually, and Elite at $25 monthly or $210 annually, with the same current product entitlements across plans. Checkout was unavailable due to a temporary authentication issue when reviewed.</p></div><Link className="button button-outline" to="/pricing">View pricing <ArrowRight size={15} /></Link></div>
+        <div className="container home-membership-inner"><div><div className="eyebrow"><span></span>Plans and access</div><h2>Plan information belongs in the Terminal.</h2><p>Explorer, Pro and Elite appear in the Terminal plan catalogue. Review current availability, price, currency and billing terms in the Terminal before authorizing any payment.</p></div><Link className="button button-outline" to="/pricing">View plan information <ArrowRight size={15} /></Link></div>
       </section>
     </main>
   )

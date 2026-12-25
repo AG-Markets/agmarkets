@@ -39,7 +39,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Brand />
-          <p>AG Markets is a financial intelligence product operated by {companyDetails.legalName}. This public website provides product information and general education; the terminal is a separate application.</p>
+          <p>AG Markets is a financial intelligence platform operated by {companyDetails.legalName}. This public website explains the platform; the AG Markets Terminal is the customer environment for accounts and available modules.</p>
         </div>
         <div>
           <h3>Platform</h3>

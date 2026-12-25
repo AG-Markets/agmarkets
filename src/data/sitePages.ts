@@ -68,10 +68,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/ai-analyst',
     label: 'AG AI Analyst',
     title: 'AG AI Analyst | AG Markets',
-    description: 'The terminal has an AI Analyst conversation interface and local illustrative risk calculator, but no AI model or live market-data provider is connected.',
+    description: 'The Terminal includes an AI Analyst interface and illustrative calculator; its current AI service returns no response.',
     eyebrow: 'AG AI Analyst',
     heading: 'Ask better questions of the markets.',
-    intro: 'The terminal provides an AI Analyst conversation interface and local illustrative risk calculator. It states that no AI model or live market-data provider is connected, so questions do not receive model-generated analysis or market answers.',
+    intro: 'The Terminal includes an AI Analyst conversation interface and local illustrative risk calculator. Its current AI service is unavailable and generates no model response; it does not provide live market answers.',
     intendedAudience: 'Traders and investors who want to study a market question, understand analytical concepts, and compare possible interpretations.',
     variant: 'editorial',
     problemTitle: 'A chart can show movement without explaining its context.',
@@ -321,10 +321,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/academy',
     label: 'AG Academy',
     title: 'AG Academy | AG Markets',
-    description: 'AG Academy currently offers four beginner courses, each with six lessons, covering forex, candlesticks, risk management, and investing.',
+    description: 'AG Academy offers four available beginner courses covering forex, candlesticks, risk management, and investing.',
     eyebrow: 'AG Academy',
     heading: 'Build market knowledge one concept at a time.',
-    intro: 'The terminal currently offers four beginner courses: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Each course has six lessons. AI learning assistance has not been verified.',
+    intro: 'The Terminal offers four available beginner courses: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. AI learning assistance is not currently connected.',
     intendedAudience: 'People building financial-market knowledge, from foundational terminology through analysis, risk, and investing principles.',
     variant: 'editorial',
     problemTitle: 'Scattered tutorials make it difficult to build foundations.',
@@ -364,15 +364,15 @@ export const marketingPages: MarketingPage[] = [
     path: '/about',
     label: 'About',
     title: 'About AG Markets | First Charter Group',
-    description: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa.',
+    description: 'AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd in South Africa.',
     eyebrow: 'About AG Markets',
-    heading: 'A financial intelligence product of First Charter Group.',
-    intro: 'First Charter Group (Pty) Ltd is the South African parent company and legal operator of AG Markets. AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd.',
+    heading: 'A financial intelligence platform of First Charter Group.',
+    intro: 'First Charter Group (Pty) Ltd is the South African company operating AG Markets, the financial intelligence platform. The public website explains the platform; the AG Markets Terminal is its operational customer environment.',
     variant: 'editorial',
     problemTitle: 'Technology should support judgement, not replace it.',
     problem: 'Financial decisions are personal and markets are uncertain. A useful platform should make information easier to examine while remaining clear about what its tools can and cannot do.',
-    approachTitle: 'A public website and terminal with different roles.',
-    approach: 'The public website at agmarkets.co.za provides product information and general education. The separate terminal has a prototype AI Analyst, a Market Intelligence research interface without data or AI services, four available Academy courses, and other workspaces that are not yet available.',
+    approachTitle: 'One platform, with clear customer access.',
+    approach: 'The public website at agmarkets.co.za provides company and product information and general education. Customers register, verify their email, sign in, manage their account and access available modules in the AG Markets Terminal at terminal.agmarkets.co.za.',
     steps: [
       { title: 'Explain the products', copy: 'Use clear public pages to show the intended value and limits of each product area.' },
       { title: 'Demonstrate responsibly', copy: 'Label sample interfaces and scenarios as illustrative rather than live or operational.' },
@@ -381,11 +381,11 @@ export const marketingPages: MarketingPage[] = [
     features: [
       { title: 'Clarity', copy: 'Explain product ideas in accessible language and distinguish previews from working tools.' },
       { title: 'Discipline', copy: 'Keep planning and risk awareness visible across the product story.' },
-      { title: 'Separation', copy: 'Keep the public information website distinct from the account-based AG Markets terminal.' },
-      { title: 'Transparency', copy: 'Describe verified prices and identify module availability, connected services, and limitations clearly.' },
+      { title: 'Clear roles', copy: 'Use the public website for information and the Terminal for account access and available modules.' },
+      { title: 'Transparency', copy: 'Identify module availability, connected services, and limitations clearly.' },
     ],
     exampleTitle: 'How to use this website',
-    example: 'Visitors can review the product information, study financial-market topics, compare published plan prices, and access the separate terminal.',
+    example: 'Visitors can review public product information and education, then use the Terminal to create an account or access available platform modules.',
     metrics: [
       { label: 'Public website', value: 'Explain + educate' },
       { label: 'Terminal', value: 'Account access + modules' },
@@ -395,8 +395,8 @@ export const marketingPages: MarketingPage[] = [
     education: [
       { title: 'Purpose', copy: 'AG Markets’ vision is to make financial-market research and learning more understandable by bringing context, clear explanations, and risk awareness into a coherent product story.' },
       { title: 'The problem it aims to address', copy: 'Market information is dispersed across headlines, charts, data sources, and personal notes. This can make it difficult to compare assumptions, distinguish evidence from interpretation, or see how an idea relates to risk.' },
-      { title: 'How to use this public website', copy: 'The current website introduces AG Markets and provides general educational material, including limited in-browser calculators with hypothetical inputs. Product screens, market figures, and scenarios shown here are illustrative; this site is not a live-data service or operational financial application.' },
-      { title: 'AG Markets terminal', copy: 'The terminal provides four six-lesson Academy courses. AI Analyst and Market Intelligence interfaces are present but lack connected AI or live-data services; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.' },
+      { title: 'How to use this public website', copy: 'The public website introduces AG Markets and provides general educational material, including limited in-browser calculators with hypothetical inputs. Product screens, market figures, and scenarios shown here are illustrative; this site is not the operational customer platform.' },
+      { title: 'AG Markets Terminal', copy: 'The Terminal is the operational environment for accounts and available modules. Four beginner Academy courses are available. AI Analyst currently returns no AI response, Market Intelligence data sources are unavailable, and Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.' },
       { title: 'A guiding boundary', copy: 'Technology can help organise information, but it cannot remove uncertainty or replace informed human judgement. No product description is a promise of performance, guaranteed AI accuracy, or personalised advice.' },
     ],
   },
@@ -415,7 +415,7 @@ export interface LegalPage {
   sources: { label: string; href: string }[]
 }
 
-const legalPolicyUpdatedOn = '25 December 2026'
+const legalPolicyUpdatedOn = '26 December 2026'
 
 const legalSources = {
   popia: {
@@ -426,10 +426,6 @@ const legalSources = {
     label: 'POPIA Regulations amendment, Notice 6126, Government Gazette 52523 (17 April 2025)',
     href: 'https://www.justice.gov.za/legislation/notices/2025/20250417-gg52523gon6126-POPIA-Regulations-Amendment.pdf',
   },
-  popiaNotice2026: {
-    label: 'POPIA Notice 8199, Government Gazette 55756 (20 November 2026; SAFPS-specific)',
-    href: 'https://www.gov.za/documents/notices/protection-personal-information-exemption-personal-information-children-special',
-  },
   regulatorPopia: {
     label: 'Information Regulator: POPIA information and guidance',
     href: 'https://inforegulator.org.za/popia/',
@@ -437,10 +433,6 @@ const legalSources = {
   cpa: {
     label: 'Consumer Protection Act 68 of 2008 — South African Government',
     href: 'https://www.gov.za/documents/consumer-protection-act',
-  },
-  cpaAmendment2026: {
-    label: 'Information Regulator statement on the CPA Amendment Regulations gazetted on 15 April 2026',
-    href: 'https://inforegulator.org.za/wp-content/uploads/2026/04/MEDIA-STATEMENT-REGULATOR-NOTES-PUBLISHED-GAZETTE-OF-THE-CONSUMER-PROTECT-ACT-AMENDMENT-REGULATIONS-2026.pdf',
   },
   ecta: {
     label: 'Electronic Communications and Transactions Act 25 of 2002 — South African Government',
@@ -461,152 +453,185 @@ export const legalPages: LegalPage[] = [
     path: '/privacy-policy',
     label: 'Privacy Policy',
     title: 'Privacy Policy | AG Markets',
-    description: 'How First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general enquiries.',
+    description: 'How First Charter Group (Pty) Ltd handles personal information across agmarkets.co.za and the AG Markets Terminal.',
     eyebrow: 'Privacy',
     heading: 'Privacy Policy',
-    intro: 'This policy explains how First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general company enquiries. The separate AG Markets Terminal has its own public sign-in page and is outside the scope of this website policy.',
+    intro: 'This policy explains how First Charter Group (Pty) Ltd handles personal information on the AG Markets public website and in the AG Markets Terminal customer environment.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Scope and operator',
+        title: 'Responsible party and scope',
         paragraphs: [
-          'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. This policy applies to the public information and education website at agmarkets.co.za and to personal information voluntarily sent to the company’s general enquiries email.',
-          'The AG Markets Terminal at terminal.agmarkets.co.za is a separate application with a public sign-in page. This policy does not describe any account-only data processing. Before using account-only functions, review any privacy information presented in the terminal or contact the company for information about the relevant processing.',
+          'AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd (registration number 2026/022549/07), STAND NO. 20, SASELAMANI, LIMPOPO, 0928, SOUTH AFRICA. The company is responsible for personal information processed for the platform.',
+          'This policy covers both agmarkets.co.za, the corporate, marketing and informational website, and terminal.agmarkets.co.za, the operational customer environment where users register, verify an email address, sign in, manage an account and access platform modules. It also covers enquiries sent to firstchartergroup@gmail.com.',
         ],
       },
       {
-        title: 'Information handled and purposes',
+        title: 'Registration, authentication and profile information',
         paragraphs: [
-          'When you visit a website, technical information such as your IP address, requested pages, request time, browser, and device details is exchanged to deliver the pages. Website delivery, hosting, or security services may handle this information as part of providing and protecting access to the site.',
-          'The public website does not provide visitor account registration, sign-in, a contact form, or payment checkout. Its educational calculators use hypothetical values entered by the visitor and calculate results in the browser; those demonstrations do not submit the inputs to a trading account or order service.',
-          'If you email the company, it will receive the sender address, message, and any information you choose to include. This information is used to understand and respond to the enquiry, route it appropriately, and meet applicable legal obligations. Please do not email passwords, payment credentials, or sensitive financial information.',
+          'The Terminal registration form requests your first name, last name, email address and password. The names are sent as Supabase Auth user metadata. The account profile contains the account identifier, first name, last name, email address, and record-creation and update timestamps. The profile record does not contain a password.',
+          'The password is submitted to Supabase Authentication for account creation and sign-in; AG Markets does not place it in the profile record or its own browser-storage keys. Supabase Auth handles email confirmation, sign-in, session restoration and password-recovery requests. Email verification is required before access to private workspaces. Confirmation and recovery messages use the email-delivery configuration for the service.',
+          'The public website does not provide account registration or sign-in. If you email the company, it receives your sender address, message and any information you choose to include so it can respond and handle the enquiry. Do not email passwords, payment credentials or unnecessary sensitive financial information.',
         ],
       },
       {
-        title: 'Service providers and disclosures',
+        title: 'Browser storage and product activity',
         paragraphs: [
-          'Information may be handled by service providers involved in website delivery, security, or email communications, and may be disclosed where required by law or to establish, exercise, or defend legal rights. Providers may process technical information in locations outside South Africa; any cross-border processing must be handled in accordance with applicable data-protection law.',
-          'The public website does not include analytics or advertising features in its application. The Cookie Policy describes the website’s cookie and browser-storage practices. This policy does not cover information handled by third-party sites or the separate terminal.',
+          'The Terminal uses the Supabase client’s default browser session persistence, which stores authentication session data in local storage. It also uses session storage for a short-lived password-recovery flow marker. These are browser storage mechanisms, not cookies.',
+          'The Terminal saves AG AI Analyst conversation history, including questions and any responses, in user-specific local storage on the device. Academy lesson progress and the collapsed-sidebar preference are also stored locally. Signing out does not automatically clear this content; you can remove it by clearing the site’s browser storage. The public marketing website does not intentionally use browser storage.',
+          'When you submit a question in AI Analyst, the question and recent conversation context are sent to the Terminal API. The current AI service returns unavailable and provides no AI response; questions are not sent to OpenAI. Market Intelligence has no connected live market-data or research provider.',
         ],
       },
       {
-        title: 'Lawful processing, retention, and security',
+        title: 'Billing information and future features',
         paragraphs: [
-          'Personal information must be processed for a lawful, specific purpose and handled in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) and other applicable law. The applicable justification depends on the information and circumstances and may include consent, compliance with a legal obligation, protection of a legitimate interest, or another justification recognised by law.',
-          'Information is retained only for as long as reasonably necessary for its purpose or as required by law. Retention periods may differ between email communications and technical records held by service providers. The operator applies appropriate safeguards required by applicable law, but no internet transmission or storage method can be guaranteed completely secure.',
+          'When paid checkout is enabled and you start a transaction, billing records may include your account identifier, plan, billing interval, payment provider, amount, currency, payment or subscription status, provider references and transaction timestamps. Payment details requested on a hosted checkout are processed by the selected provider under its own privacy terms. AG Markets does not request card numbers in its Terminal profile.',
+          'If additional market-data, AI, analytics, communication or other features are activated, they may process additional information. The company will update this notice before introducing new purposes or material disclosures. The current websites do not use analytics or advertising trackers.',
         ],
       },
       {
-        title: 'Your rights and privacy requests',
+        title: 'Service providers, security and international processing',
         paragraphs: [
-          'Subject to the requirements and exceptions in applicable law, you may have rights to request access to personal information, request correction or deletion, object to or restrict certain processing, and withdraw consent where processing is based on consent. You may also lodge a complaint with the Information Regulator.',
-          'For a privacy question or request, contact firstchartergroup@gmail.com and describe the information and action requested. This is the company’s general enquiries address; it is not identified in this policy as the contact details of a registered Information Officer. The company may need to verify your identity before responding.',
+          'The websites are served through Cloudflare. The Terminal uses Supabase Authentication and a Supabase profile database. PayFast and Ozow are payment providers where offered in Terminal checkout. Profile database access rules are designed to limit each profile to its account owner.',
+          'The account profile does not include visitor IP addresses or browser fingerprints. The Terminal API produces limited operational event/error logs and request identifiers. Cloudflare, Supabase, email and payment providers may separately process connection or transaction information to deliver their services. Provider logging, retention and processing locations depend on their service settings; information may be processed outside South Africa. No specific data-residency location is promised in this policy.',
         ],
       },
       {
-        title: 'Changes to this policy',
+        title: 'Purposes, lawful grounds, retention and deletion',
         paragraphs: [
-          'This policy may be updated to reflect changes to the website, relevant services, or applicable law. The current version and its last-updated date will be published on this page.',
+          'Personal information is used to create and administer accounts, verify email addresses, authenticate users, restore sessions, recover passwords, provide account and learning features, answer enquiries, protect the service, and meet applicable legal obligations. Depending on the purpose and circumstances, processing may be necessary to take steps at your request or perform an account service, comply with law, rely on consent, or pursue a legitimate interest where permitted by POPIA.',
+          'Browser-stored session data, conversations, course progress and preferences remain until cleared through the browser or application. Account and profile information is retained while needed to provide the account and for any applicable legal obligation. There is no self-service account-deletion control; contact the company to request account closure or exercise a privacy right. Records may be retained where lawfully required.',
+          'Profile access rules limit account holders to their own profile records. No security certification or absolute security guarantee is made. Use a private, updated device, protect your password and sign out on shared devices. No online transmission or storage system can be guaranteed completely secure.',
+        ],
+      },
+      {
+        title: 'POPIA rights and Information Officer contact',
+        paragraphs: [
+          'Subject to POPIA and other applicable law, you may request access to your personal information, correction or deletion where legally available, object to certain processing, and withdraw consent where consent is the applicable ground. Requests may be subject to identity checks and lawful exceptions. You may complain to South Africa’s Information Regulator through its official channels linked below.',
+          'For privacy requests or Information Officer enquiries, email firstchartergroup@gmail.com with “Privacy request / Information Officer” in the subject, or write to the company at the registered address above.',
+        ],
+      },
+      {
+        title: 'Children and account eligibility',
+        paragraphs: [
+          'The Terminal registration form does not request a date of birth or check a user’s age. If you believe a child’s personal information has been submitted, contact the company at the address above.',
+        ],
+      },
+      {
+        title: 'Policy updates',
+        paragraphs: [
+          'This policy may be updated when the platform, providers or applicable law change. The current version and its revision date will appear on this page. Material changes should be communicated through an appropriate channel.',
         ],
       },
     ],
-    sources: [legalSources.popia, legalSources.popiaRegulations2025, legalSources.popiaNotice2026, legalSources.regulatorPopia, legalSources.cpaAmendment2026],
+    sources: [legalSources.popia, legalSources.popiaRegulations2025, legalSources.regulatorPopia],
   },
   {
     path: '/terms',
     label: 'Terms and Conditions',
     title: 'Terms and Conditions | AG Markets',
-    description: 'Terms for accessing and using the AG Markets public website, including its financial education and illustrative tools.',
+    description: 'Terms for AG Markets and the operational Terminal customer environment.',
     eyebrow: 'Terms',
     heading: 'Terms and Conditions',
-    intro: 'These terms apply to the AG Markets public website operated by First Charter Group (Pty) Ltd. The website provides product information and general education; the separate AG Markets Terminal has its own public sign-in page and is outside the scope of these website terms.',
+    intro: 'These terms apply to AG Markets and the Terminal customer environment operated by First Charter Group (Pty) Ltd. The public website explains the platform; account registration and platform access take place in the Terminal.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Using the website',
+        title: 'Accounts, eligibility and verification',
         paragraphs: [
-          'By accessing or using agmarkets.co.za, you agree to use the website in accordance with these terms and applicable law. If you do not agree, do not use the website.',
-          'You must not interfere with the website’s operation, attempt unauthorised access, introduce malicious code, or use the website in a way that infringes another person’s rights or violates applicable law. The operator may restrict access where reasonably necessary to protect the website, its users, or its systems.',
+          'AG Markets is the platform; agmarkets.co.za is its corporate, marketing and informational website, and terminal.agmarkets.co.za is the operational customer environment. By creating or using a Terminal account, you agree to these terms and the Privacy Policy. If you do not agree, do not create or use an account.',
+          'Provide accurate first name, last name and email details, keep them current, choose a password that meets the displayed requirements, and verify your email address. Email verification confirms control of that email address; it is not identity-document or financial-services verification. The registration form does not check age. You must be legally able to enter an agreement; contact the company if you are uncertain about account eligibility.',
+          'Keep your password and active sessions secure, do not share access, and notify the company promptly if you suspect unauthorized use. The Terminal supports password recovery and sign-out. You remain responsible for activity through your account except where applicable law provides otherwise.',
         ],
       },
       {
-        title: 'Website content and financial information',
+        title: 'Terminal access, modules and acceptable use',
         paragraphs: [
-          'Website content is provided for general information and education. It is not tailored to your objectives, financial circumstances, needs, or experience, and is not personal financial, investment, tax, legal, or other professional advice. No content is an instruction to buy, sell, hold, or otherwise transact in a financial product.',
-          'Examples, charts, scenarios, and calculator results are illustrative and may use hypothetical inputs or simplified assumptions. They are not live prices, account statements, trading records, or guaranteed outcomes. You are responsible for independently checking information and obtaining professional advice appropriate to your circumstances.',
+          'The Terminal provides account access and available platform modules. Four Academy courses are available: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. AI Analyst currently returns no AI response; Market Intelligence data and research sources are unavailable. Risk Intelligence, Trading Tools, Investor Intelligence and Performance Analytics are in development. A module link or plan entitlement does not mean an unavailable service is operational.',
+          'Use the platform only lawfully and do not interfere with its operation, attempt unauthorized access, introduce malicious code, misuse another user’s information, or infringe intellectual-property or other rights. Do not use any output as a substitute for independent verification, professional judgement or advice. The Terminal does not connect to a brokerage or execute trades.',
         ],
       },
       {
-        title: 'Product availability, terminal, and pricing',
+        title: 'Plans, subscriptions and payments',
         paragraphs: [
-          'The public website does not provide account registration, sign-in, payment processing, or order execution. The separate terminal provides an AI Analyst prototype without an AI model or live market-data provider, and a Market Intelligence research interface that reports data and AI unavailable. Four Academy courses are available; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.',
-          'Terminal billing lists Explorer as free, Pro at USD 15 per month or USD 126 per year, and Elite at USD 25 per month or USD 210 per year. All three plans currently have the same product entitlements, and annual prices are 30% below twelve monthly payments. At the time of review, checkout was unavailable because authentication was temporarily unavailable. The public website does not process a purchase; confirm current payment, renewal, cancellation, tax, and refund terms in the terminal before committing to a transaction.',
+          'The Terminal plan catalogue lists Explorer as free and Pro and Elite as paid plans. Whether paid checkout is available depends on the Terminal configuration. Plan access flags are currently the same across all three plans; those flags do not make preview or development modules operational.',
+          'The Terminal offers payment or subscription functionality only when checkout is enabled for your account. PayFast and Ozow are the payment integrations used for checkout where offered. The public website does not accept payment. Before authorizing a Terminal checkout, review the exact plan, amount, currency, billing period, payment provider, whether payment is prepaid or recurring, and the renewal and cancellation terms displayed for that transaction.',
+          'Payment details entered on a hosted checkout are processed by the selected provider under its terms. Terminal billing records may include account, plan, interval, provider, amount, currency, payment/subscription status, provider references and timestamps. Any applicable refund terms must be displayed with the offer; these terms do not promise a refund or exclude statutory rights.',
         ],
       },
       {
-        title: 'Intellectual property and third-party links',
+        title: 'Intellectual property and third-party services',
         paragraphs: [
-          'The website’s name, branding, design, text, and other materials may be protected by intellectual-property laws. These terms do not transfer ownership or grant a general right to reproduce or commercially use website content. Third-party names and marks remain the property of their respective owners.',
-          'Links to third-party websites, including the AG Markets Terminal, are provided for convenience. A link does not mean that the operator controls or endorses the linked service or its content. Third-party services may have separate terms and privacy practices.',
+          'AG Markets names, marks, software, design, educational content and other materials are owned by or licensed to the relevant rights holder. These terms grant only the limited right to access the platform for its intended use and do not transfer intellectual-property ownership. Third-party names and marks remain with their owners.',
+          'The Terminal relies on third-party services for authentication and database functionality and may, when enabled, direct you to a payment provider. Those services have their own terms and privacy policies. The operator does not control third-party services and is not responsible for their independent acts, subject to rights that applicable law preserves.',
         ],
       },
       {
-        title: 'Availability, changes, and legal rights',
+        title: 'Availability, suspension and termination',
         paragraphs: [
-          'The operator may update website content or these terms. The latest version will be published on this page with its revision date. The website is provided subject to availability; uninterrupted access and error-free content cannot be guaranteed.',
-          'Nothing in these terms excludes or limits a consumer right, remedy, or protection that applicable law does not allow to be excluded or limited. These terms do not replace any additional terms that may apply to a separate terminal service. For general company enquiries, use the contact details provided on this website.',
+          'Access may be interrupted for maintenance, security, provider outages or other operational reasons. The operator may suspend or restrict an account where reasonably necessary to protect users, comply with law, investigate misuse or address a material breach. Where appropriate and lawful, the user will be notified.',
+          'You may stop using the service and request account closure through the company; the Terminal does not currently provide a self-service account-deletion control. The operator may update these terms and will publish the revised version and date here. Material changes to account or paid-service terms should be presented through an appropriate channel before they take effect.',
+        ],
+      },
+      {
+        title: 'Disclaimers, liability and disputes',
+        paragraphs: [
+          'The platform provides financial intelligence, research and educational technology, not personal financial advice, portfolio management, brokerage, custody, dealing or trade execution. General information and educational outputs may be incomplete or incorrect and are not guaranteed to be current or suitable for you.',
+          'To the extent permitted by law, the operator is not liable for indirect loss or decisions made solely in reliance on general information. Nothing in these terms excludes liability, a consumer right or a remedy that applicable law does not permit to be excluded or limited.',
+          'These terms are governed by the laws of South Africa, subject to mandatory legal protections and applicable jurisdictional rules. First raise a dispute with the company at firstchartergroup@gmail.com so the parties can attempt to resolve it; this does not prevent either party from using a lawful complaint or dispute-resolution process.',
         ],
       },
     ],
-    sources: [legalSources.cpa, legalSources.ecta, legalSources.fais, legalSources.cpaAmendment2026],
+    sources: [legalSources.cpa, legalSources.ecta, legalSources.fais],
   },
   {
     path: '/risk-disclosure',
     label: 'Risk Disclosure',
     title: 'Risk Disclosure | AG Markets',
-    description: 'Important risks of financial markets and the limitations of AG Markets educational content, calculators, and previews.',
+    description: 'Risks of financial markets and using AG Markets research and educational technology.',
     eyebrow: 'Risk Disclosure',
     heading: 'Financial markets involve risk.',
-    intro: 'Financial products and markets involve risk, and losses can be substantial. This disclosure gives general information only and cannot describe every risk of every instrument, strategy, or market.',
+    intro: 'Using AG Markets Terminal for financial research does not remove market, information, technology or decision-making risk. This disclosure is general and cannot describe every risk of every instrument or strategy.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Loss of capital and leverage',
+        title: 'Market volatility, instruments and leverage',
         paragraphs: [
-          'The value of investments and financial instruments can rise or fall. You may lose some or all of the capital invested. Leverage can magnify both gains and losses; depending on the product and contract, losses may exceed the amount initially committed.',
-          'Different instruments carry different risks. Foreign exchange may involve exchange-rate and counterparty risk; shares and indices may respond to company, sector, and market events; commodities may be affected by supply, demand, weather, and policy; and crypto-assets may be highly volatile and subject to distinct liquidity, custody, and legal risks. These examples do not mean that AG Markets offers or recommends those instruments.',
+          'Financial markets can move sharply, gap or become illiquid. Foreign exchange, contracts for difference (CFDs), equities, indices, commodities and other instruments each have distinct market, issuer, counterparty and liquidity risks. Their mention does not mean AG Markets offers, arranges or recommends them.',
+          'Leverage magnifies exposure and can magnify losses. Depending on the instrument and contract, you may lose some or all of the capital committed and, in some cases, more than the amount initially deposited. Understand the terms and risks of any instrument with its provider before acting.',
         ],
       },
       {
-        title: 'Market, liquidity, and execution risks',
+        title: 'Data, research and information risks',
         paragraphs: [
-          'Prices can move rapidly or gap after economic releases, policy decisions, company announcements, geopolitical events, or changes in liquidity. A market may become difficult or impossible to trade at a desired time or price. Spreads, financing charges, slippage, trading hours, and execution conditions can change.',
-          'Past performance, historical patterns, estimates, and projections are not reliable indicators of future results. An illustrative chart, level, or scenario is not an executable quote, guaranteed barrier, or prediction.',
+          'Information can be incomplete, inaccurate, stale, delayed or unavailable. The current Market Intelligence workspace reports that its data and research sources are unavailable, and the Terminal does not currently provide a connected live market-data feed. If data or research sources are later connected, their coverage, timing, methodology and third-party dependencies may affect completeness and accuracy.',
+          'Past performance, historical patterns, estimates and projections are not reliable indicators of future results. Charts, example prices and scenarios on the public website may be hypothetical and are not executable quotes, guaranteed levels or predictions.',
         ],
       },
       {
-        title: 'AG Markets content and demonstrations',
+        title: 'Technology, third-party and automated-output risks',
         paragraphs: [
-          'The public website provides product information, general education, and limited browser-based calculators. Calculator outputs use visitor-entered hypothetical values and simplified assumptions. For example, a simplified position-size calculation may not account for contract specifications, pip values, currency conversion, margin requirements, fees, or slippage. Outputs are illustrations, not personal recommendations or trade instructions.',
-          'The public website does not provide live market prices, brokerage connectivity, or order execution. The terminal states that no AI model or live market-data provider is connected to AI Analyst, and Market Intelligence reports no approved data or AI sources, verified insights, alerts, or news. Four Academy courses are available; other listed modules remain unavailable or in development. Previews should not be treated as operational services.',
+          'Internet, device, hosting, authentication or provider failures can interrupt access, delay or corrupt information, or prevent an action from completing. A display or request confirmation is not proof that a third party completed a transaction. The Terminal does not connect to a brokerage or execute trades.',
+          'The AI Analyst currently returns no AI-generated answer because its service provider is unavailable. If AI features are enabled later, generated text may be inaccurate, incomplete, biased or unrelated to current conditions; it may not be independently verified and must not be treated as a signal, recommendation or trade instruction. No automated or algorithmic trading output is currently provided. Any future automated output would carry additional model, data, execution and control risks.',
+          'If third-party market or research data is added, outages, licensing limits, errors, changes in coverage and delays at those providers may affect Terminal information. Users should independently confirm important information with current authoritative sources.',
         ],
       },
       {
-        title: 'No assessment of suitability',
+        title: 'No suitability assessment or performance promise',
         paragraphs: [
-          'AG Markets website information does not assess your objectives, financial position, knowledge, experience, or risk tolerance. Consider whether a financial decision is appropriate for you and seek independent advice from a suitably qualified professional where needed.',
+          'AG Markets information does not assess your objectives, financial position, knowledge, experience or risk tolerance. No performance, accuracy, profitability or investment result is guaranteed. Consider whether any financial decision is appropriate for you and seek independent professional advice where needed.',
         ],
       },
       {
-        title: 'Regulatory status',
+        title: 'No order execution or regulatory representation',
         paragraphs: [
-          'Company registration does not establish that AG Markets or First Charter Group (Pty) Ltd holds a financial-services licence or regulatory authorisation. No such licence or authorisation is represented by this website. The regulatory treatment of a service depends on what it actually does and the applicable law.',
+          'The Terminal does not provide brokerage connectivity or execute trades. Company registration does not establish that AG Markets or First Charter Group (Pty) Ltd holds a financial-services licence or regulatory authorisation. No such licence or authorisation is represented by this website or Terminal.',
         ],
       },
       {
-        title: 'No guarantee or limitation of statutory rights',
+        title: 'Important limitation',
         paragraphs: [
-          'Information and demonstrations are provided for general educational purposes and may be incomplete or change over time. Nothing in this disclosure guarantees any result or excludes a right or remedy that applicable law does not permit to be excluded.',
+          'This disclosure is not exhaustive and does not replace the terms of a product or independent professional advice. Nothing in it excludes a right or remedy that applicable law does not permit to be excluded.',
         ],
       },
     ],
@@ -616,50 +641,49 @@ export const legalPages: LegalPage[] = [
     path: '/financial-disclaimer',
     label: 'Financial Disclaimer',
     title: 'Financial Disclaimer | AG Markets',
-    description: 'Important limits on AG Markets financial information, educational examples, calculators, and terminal previews.',
+    description: 'AG Markets provides financial intelligence, research and education, not personalised advice or brokerage services.',
     eyebrow: 'Financial Disclaimer',
     heading: 'Information, not individual advice.',
-    intro: 'AG Markets content is provided for general information and education. It is not individual financial advice, a recommendation, or an instruction to trade or invest.',
+    intro: 'AG Markets is a financial intelligence platform providing research and educational technology. Information in the public website and Terminal is general and does not replace individual professional advice.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'No personal financial advice',
+        title: 'Research and education, not personal financial advice',
         paragraphs: [
-          'Information on the public website is not tailored to your objectives, financial circumstances, needs, knowledge, or experience. It does not constitute personal financial, investment, tax, legal, or other professional advice and should not be relied on as a personal recommendation or instruction to transact.',
-          'You are responsible for assessing whether any financial decision is appropriate for you. Consider obtaining advice from an appropriately qualified independent professional before making a decision.',
+          'AG Markets provides financial intelligence, research and educational technology. Information on agmarkets.co.za and in AG Markets Terminal is not tailored to your objectives, financial circumstances, needs, knowledge or experience and is not personal financial, investment, tax, legal or other professional advice.',
+          'Nothing is a recommendation or instruction to buy, sell, hold or transact. You are responsible for assessing decisions and should obtain advice from an appropriately qualified independent professional where needed.',
         ],
       },
       {
-        title: 'Illustrations, calculators, and examples',
+        title: 'No portfolio management, brokerage or trade execution',
         paragraphs: [
-          'Charts, scenarios, interface previews, allocations, performance figures, and sample accounts are hypothetical illustrations. They are not live prices, customer results, an account statement, or AG Markets trading performance.',
-          'Educational calculators process hypothetical values entered by the visitor and use simplified assumptions. Results may omit contract specifications, fees, taxes, financing charges, slippage, liquidity, currency conversion, and other relevant factors. They are not a live-data service, research product, trade signal, brokerage connection, or order-execution tool.',
+          'AG Markets does not provide discretionary portfolio management, hold or safeguard client assets, act as a broker, connect to brokerage accounts or execute orders through the Terminal. The Terminal’s account profile is not an investment portfolio or brokerage account.',
+          'Company registration is not evidence of a financial-services licence or regulatory approval. This policy does not represent that AG Markets or First Charter Group (Pty) Ltd is licensed or authorised by the Financial Sector Conduct Authority or another regulator. Whether a future service is regulated depends on its actual activity and applicable law.',
         ],
       },
       {
-        title: 'Terminal features and information quality',
+        title: 'Examples, calculators and information quality',
         paragraphs: [
-          'The AG AI Analyst prototype reports that no AI model or live market-data provider is connected. The Market Intelligence interface reports data and AI unavailable and shows no verified market insights. Four Academy courses are available; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available. Product status may change, and a feature shown in a preview is not necessarily operational.',
-          'Information, calculations, and examples may be incomplete, delayed, or affected by their assumptions and inputs. Verify important facts with current, authoritative sources. No explanation, calculation, estimate, or historical pattern guarantees accuracy or a particular market result.',
+          'Public-site calculators use hypothetical visitor inputs and simplified formulas. Their results may omit contract specifications, fees, taxes, financing charges, slippage, liquidity, currency conversion and other material factors. They are educational illustrations, not personalised recommendations or instructions.',
+          'Four Academy courses are currently available in the Terminal. AI Analyst does not currently generate responses, Market Intelligence data sources are unavailable, and several other modules are placeholders or in development. Information and calculations may be incomplete, delayed or wrong. Verify important facts independently; no output guarantees accuracy or a market result.',
         ],
       },
       {
-        title: 'No regulatory or performance representation',
+        title: 'No performance promise',
         paragraphs: [
-          'Registration of First Charter Group (Pty) Ltd as a company is not evidence of a financial-services licence or regulatory approval. This website does not represent that AG Markets or First Charter Group (Pty) Ltd is licensed or authorised by the Financial Sector Conduct Authority or another regulator.',
-          'No past, simulated, or illustrative result is a promise of future performance. Actual results, if any, depend on the instrument, market conditions, costs, and decisions made.',
+          'Past, simulated, hypothetical or illustrative results are not a promise of future performance or profitability. Financial markets involve risk and losses can occur.',
         ],
       },
       {
         title: 'Liability and statutory rights',
         paragraphs: [
-          'The operator takes reasonable care in presenting website information, but does not guarantee that all content is complete, current, uninterrupted, or free of error. To the extent permitted by law, AG Markets and the operator are not responsible for decisions made solely in reliance on general website information. Nothing in this disclaimer excludes or limits a right or remedy that applicable law does not permit to be excluded or limited.',
+          'The operator does not guarantee that information is complete, current, uninterrupted or error-free. To the extent permitted by law, the operator is not responsible for decisions made solely in reliance on general information. Nothing in this disclaimer excludes or limits a right or remedy that applicable law does not permit to be excluded or limited.',
         ],
       },
       {
         title: 'Changes',
         paragraphs: [
-          'This disclaimer may be updated when website content or services change. The latest version and its last-updated date will appear on this page.',
+          'This disclaimer may be updated when the platform or services change. The latest version and its last-updated date will appear on this page.',
         ],
       },
     ],
@@ -669,63 +693,72 @@ export const legalPages: LegalPage[] = [
     path: '/cookie-policy',
     label: 'Cookie Policy',
     title: 'Cookie Policy | AG Markets',
-    description: 'How the AG Markets public website uses cookies and similar browser technologies, and how to manage them.',
+    description: 'Cookies and browser storage used by agmarkets.co.za and the AG Markets Terminal.',
     eyebrow: 'Cookies',
     heading: 'Cookie Policy',
-    intro: 'This policy describes cookies and similar technologies in connection with the AG Markets public website operated by First Charter Group (Pty) Ltd. The separate AG Markets Terminal may have different practices.',
+    intro: 'This policy explains the difference between cookies and browser storage used by the AG Markets public website and the Terminal customer environment.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
-        title: 'Cookies and similar technologies',
+        title: 'Public website cookies and tracking',
         paragraphs: [
           'Cookies are small text files stored by a website in a browser. Similar technologies can store or retrieve information in a browser or device.',
-          'The AG Markets public website application does not currently set cookies or use browser storage, analytics, or advertising technologies. Website delivery and security services may process technical connection information or use necessary technologies as part of delivering or protecting the site.',
+          'The agmarkets.co.za website does not intentionally set or read cookies, use browser storage, or include analytics or advertising trackers. Hosting and security providers may process connection data to deliver the site; provider-side settings are separate from website cookies.',
         ],
       },
       {
-        title: 'Third-party services and the terminal',
+        title: 'Terminal authentication and essential storage',
         paragraphs: [
-          'The public website links to the AG Markets Terminal, a separate application with a public sign-in page. If you use account-only functions, that service and its infrastructure may use cookies or similar technologies under their own practices. This policy does not describe or control those practices.',
-          'You can manage or delete cookies through your browser settings. Blocking or deleting cookies may affect the operation of other websites or services you use.',
+          'The Terminal does not intentionally set or read browser cookies. Supabase Authentication session data is persisted in browser local storage so a sign-in can survive page reloads and be restored. A temporary password-recovery marker is kept in session storage. These are storage entries, not cookies.',
+          'The Terminal also stores the sidebar preference, Academy lesson progress and AI Analyst conversation history in local storage on your device. Conversation entries can include questions and responses. These are functional, user-specific records, not analytics or advertising trackers. The application does not automatically clear this information on sign-out.',
+          'You can inspect or remove these entries using your browser’s site-data controls. Removing authentication storage signs you out; removing progress, preferences or conversation history deletes those local records. Storage behavior may vary by browser and device.',
+        ],
+      },
+      {
+        title: 'Third-party services',
+        paragraphs: [
+          'The Terminal uses Supabase Authentication. If you follow a hosted checkout link, PayFast or Ozow may apply its own cookies and storage on its own service. Those third-party practices are governed by the provider’s notices and are not AG Markets cookies. The current Terminal AI service does not connect to OpenAI, and the Terminal does not use analytics or marketing tracking.',
         ],
       },
       {
         title: 'Changes to this policy',
         paragraphs: [
-          'The technologies used to deliver a website may change. This policy will be updated if the AG Markets public website begins using additional cookies or similar technologies, or if applicable requirements change. The latest version and its last-updated date will appear on this page.',
+          'Storage and cookie behavior may change when the platform or its providers change. This policy will be updated if AG Markets begins using additional cookies, analytics or advertising technologies, or if applicable requirements change.',
         ],
       },
     ],
-    sources: [legalSources.popia, legalSources.popiaRegulations2025, legalSources.ecta, legalSources.regulatorPopia],
+    sources: [legalSources.popia, legalSources.ecta, legalSources.regulatorPopia],
   },
 ]
 
 export const faqItems = [
-  { question: 'What is AG Markets?', answer: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. The public website provides product information and education. The separate terminal has an AI Analyst prototype and Market Intelligence research interface without connected live services, four available Academy courses, and other modules that are not yet available.' },
-  { question: 'Is the AG Markets terminal available?', answer: 'The terminal workspace is publicly reachable. Its AI Analyst prototype has no connected AI model or live market-data provider; Market Intelligence reports data and AI unavailable. Four beginner Academy courses are available. Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.' },
-  { question: 'Are the product previews live tools or live market data?', answer: 'No live market feed or trade execution is available on this public website. The terminal AI Analyst reports no connected AI model or live market-data provider, and Market Intelligence reports no approved data or AI sources or verified market insights. Public educational demonstrations use hypothetical inputs and do not access market data, connect to a brokerage, or place trades.' },
-  { question: 'Can AI analysis guarantee an accurate forecast?', answer: 'No. AI-assisted analysis can omit context, use outdated or incorrect inputs, or produce a plausible but mistaken explanation. It cannot guarantee accuracy or market outcomes; verify source information and use independent human judgement.' },
-  { question: 'Does AG Markets provide personal investment or trading advice?', answer: 'No. Website material is general education and product information, not advice tailored to your finances, objectives, or experience. Consider independent qualified advice where you need guidance for your circumstances.' },
+  { question: 'What is AG Markets?', answer: 'AG Markets is a financial intelligence platform operated by First Charter Group (Pty) Ltd. This public website explains the platform. Customers register, verify their email, sign in and access available modules in the AG Markets Terminal.' },
+  { question: 'What can I do in the Terminal?', answer: 'The Terminal supports account registration, email verification, sign-in, password recovery and account sessions. Four Academy courses are available. AI Analyst currently returns no AI response, Market Intelligence data sources are unavailable, and Risk Intelligence, Trading Tools, Investor Intelligence and Performance Analytics remain in development.' },
+  { question: 'Does the Terminal provide live market data or execute trades?', answer: 'No connected live market-data provider or brokerage integration was found in the reviewed Terminal implementation. It does not execute trades. Public website examples use hypothetical inputs and are not live prices or trading results.' },
+  { question: 'Can AI analysis guarantee an accurate forecast?', answer: 'No. The current Terminal AI endpoint is connected to an unavailable provider and does not generate an answer. If AI features are enabled later, generated text may be inaccurate or incomplete and cannot guarantee market outcomes.' },
+  { question: 'Does AG Markets provide personal investment or trading advice?', answer: 'No. AG Markets provides financial intelligence, research and educational technology, not advice tailored to your finances, objectives or experience, portfolio management, brokerage or order execution. Consider independent qualified advice for your circumstances.' },
   { question: 'Are the examples or trading results real?', answer: 'No. Financial figures, instruments, charts, account values, and outcomes in previews are hypothetical illustrations, not live data, customer results, or AG Markets trading performance.' },
-  { question: 'How much does AG Markets cost?', answer: 'Terminal billing lists prices in USD: Explorer is free, Pro is $15 monthly or $126 annually, and Elite is $25 monthly or $210 annually. All three plans currently have the same product entitlements; annual prices are 30% below twelve monthly payments. At the time of review, checkout was unavailable because authentication was temporarily unavailable. The public website does not process payments.' },
-  { question: 'How can I contact AG Markets?', answer: 'First Charter Group (Pty) Ltd operates AG Markets. Use firstchartergroup@gmail.com for general company enquiries; this address has not been confirmed as the Information Officer’s email.' },
+  { question: 'How much does AG Markets cost?', answer: 'Explorer is listed as free in the Terminal plan catalogue. Pro and Elite are paid plan names. Current paid prices, currency, availability and checkout terms are presented in the Terminal if a checkout option is enabled.' },
+  { question: 'How is my account information stored?', answer: 'Terminal authentication sessions, Academy progress, sidebar preference and AI Analyst conversation history use browser local storage; a password-recovery flow marker uses session storage. These are not cookies. The public website does not intentionally use browser storage or analytics trackers.' },
+  { question: 'How can I make a privacy request?', answer: 'Email firstchartergroup@gmail.com with “Privacy request / Information Officer” in the subject, or write to First Charter Group at its registered business address.' },
+  { question: 'How can I contact AG Markets?', answer: 'First Charter Group (Pty) Ltd operates AG Markets. Use firstchartergroup@gmail.com for general company enquiries.' },
 ]
 
 export const pricingPlans = [
   {
     name: 'Explorer',
-    audience: 'Free plan.',
-    monthlyPrice: 0,
+    priceLabel: 'Free',
+    audience: 'Listed as free in the Terminal plan catalogue.',
   },
   {
     name: 'Pro',
-    audience: 'Subscription plan.',
-    monthlyPrice: 15,
+    priceLabel: 'Paid plan',
+    audience: 'Check the Terminal for availability and final checkout terms.',
   },
   {
     name: 'Elite',
-    audience: 'Subscription plan.',
-    monthlyPrice: 25,
+    priceLabel: 'Paid plan',
+    audience: 'Check the Terminal for availability and final checkout terms.',
   },
 ] as const
 

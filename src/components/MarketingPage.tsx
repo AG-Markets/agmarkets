@@ -8,13 +8,13 @@ import { companyDetails } from '../config/company'
 
 const productAvailability: Record<string, string> = {
   '/ai-intelligence': 'The terminal labels its AI Analyst and Market Intelligence areas as prototypes. The AI Analyst has no connected model or live market-data provider; Market Intelligence reports that data and AI are unavailable.',
-  '/ai-analyst': 'The terminal provides a conversation interface and local illustrative risk calculator, but reports no AI model or live market-data provider; submitted questions receive no model response.',
+  '/ai-analyst': 'The Terminal includes a conversation interface and local illustrative risk calculator; its current AI service is unavailable and returns no model response.',
   '/market-radar': 'The research interface loads, but the terminal reports data and AI unavailable, with no verified market insights, alerts, news, or sentiment data.',
   '/risk-intelligence': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
   '/trading-tools': 'The terminal explicitly says this workspace is not available yet. This public website has limited educational calculators, not production trading tools.',
   '/investor-intelligence': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
   '/performance-analytics': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
-  '/academy': 'Four beginner courses are available: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Each course has six lessons.',
+  '/academy': 'Four beginner courses are available in the Terminal: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing.',
 }
 
 export function MarketingPage({ page }: { page: MarketingPageContent }) {
@@ -39,9 +39,9 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
               <a className="button" href="#page-process">{approachLabel} <ArrowRight size={16} /></a>
             </div>
             {isAbout ? (
-              <p className="preview-notice">AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa.</p>
+              <p className="preview-notice">AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd in South Africa. This public website explains the platform; customer accounts and available modules are accessed in AG Markets Terminal.</p>
             ) : (
-              <p className="preview-notice" role="status">{productAvailability[page.path]} Product examples on this public website are hypothetical and are not terminal services.</p>
+              <p className="preview-notice" role="status">{productAvailability[page.path]} This website explains AG Markets; account access and available modules are in the Terminal. Public examples are hypothetical.</p>
             )}
           </div>
           {isAbout ? (
@@ -53,7 +53,7 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
               </div>
               <div>
                 <span>AG MARKETS TERMINAL</span>
-                <strong>Separate application with a public sign-in page; account-only functionality has not been independently verified.</strong>
+                <strong>Operational customer environment for registration, email verification, sign-in, account management and available modules.</strong>
                 <a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">https://terminal.agmarkets.co.za</a>
               </div>
               <div>
@@ -150,7 +150,7 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
         <div className="container">
           <p>Continue exploring</p>
           <Link to={nextPath}>{nextLabel}<ArrowRight size={16} /></Link>
-          <Link to="/pricing">View published pricing<ArrowRight size={16} /></Link>
+          <Link to="/pricing">View plan information<ArrowRight size={16} /></Link>
         </div>
       </section>
     </main>

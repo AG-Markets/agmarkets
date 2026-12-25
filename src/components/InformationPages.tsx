@@ -1,18 +1,9 @@
-import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 import type { LegalPage as LegalPageContent } from '../data/sitePages'
 import { faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
-
-type BillingPeriod = 'monthly' | 'annual'
-
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-
-function roundToCents(value: number) {
-  return Math.round((value + Number.EPSILON) * 100) / 100
-}
 
 function PageIntro({ label, heading, intro }: { label: string; heading: string; intro: string }) {
   return (
@@ -26,49 +17,15 @@ function PageIntro({ label, heading, intro }: { label: string; heading: string; 
 }
 
 export function PricingPage() {
-  const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('monthly')
-
   return (
     <main className="information-page pricing-page" id="main-content" tabIndex={-1}>
       <PageIntro
-        label="Membership"
-        heading="Published prices for Explorer, Pro, and Elite."
-        intro="Terminal billing lists prices in USD: Explorer is free, Pro is $15 per month or $126 per year, and Elite is $25 per month or $210 per year. All three plans currently have the same product entitlements. At the time of review, checkout was unavailable because authentication was temporarily unavailable."
+        label="Plans"
+        heading="Plan options in AG Markets Terminal."
+        intro="AG Markets is the financial intelligence platform. Its Terminal is the customer environment for account access, available modules and any enabled billing. This public website does not process payments."
       />
-      <div className="container pricing-billing">
-        <div className="pricing-billing-copy">
-          <strong>Compare monthly and annual prices</strong>
-          <p>Save 30% when you choose annual billing.</p>
-        </div>
-        <div className="pricing-period-switch" role="group" aria-label="Select billing period">
-          <button
-            type="button"
-            className={billingPeriod === 'monthly' ? 'pricing-period-active' : ''}
-            aria-pressed={billingPeriod === 'monthly'}
-            onClick={() => setBillingPeriod('monthly')}
-          >
-            Monthly
-          </button>
-          <button
-            type="button"
-            className={billingPeriod === 'annual' ? 'pricing-period-active' : ''}
-            aria-pressed={billingPeriod === 'annual'}
-            onClick={() => setBillingPeriod('annual')}
-          >
-            Annually <span>Save 30%</span>
-          </button>
-        </div>
-      </div>
       <section className="container pricing-detail-grid" aria-label="AG Markets subscription plans">
         {pricingPlans.map((plan, index) => {
-          const isFree = plan.monthlyPrice === 0
-          const annualPrice = roundToCents(plan.monthlyPrice * 12 * 0.7)
-          const annualSavings = roundToCents(plan.monthlyPrice * 12 - annualPrice)
-          const effectiveMonthlyPrice = roundToCents(annualPrice / 12)
-          const displayedPrice = isFree
-            ? 'Free'
-            : usd.format(billingPeriod === 'annual' ? annualPrice : plan.monthlyPrice)
-
           return (
             <article
               className={`pricing-detail-card${plan.name === 'Pro' ? ' pricing-detail-featured' : ''}${plan.name === 'Elite' ? ' pricing-detail-elite' : ''}`}
@@ -78,20 +35,10 @@ export function PricingPage() {
               <h2 id={`pricing-plan-${plan.name.toLowerCase()}`}>{plan.name}</h2>
               <p className="pricing-audience">{plan.audience}</p>
               <div className="pricing-price">
-                <span className="pricing-price-amount">{displayedPrice}</span>
-                {!isFree && <span className="pricing-price-frequency">{billingPeriod === 'annual' ? 'billed annually' : '/ month'}</span>}
+                <span className="pricing-price-amount">{plan.priceLabel}</span>
               </div>
-              {isFree ? (
-                <p className="pricing-price-detail">No subscription payment required.</p>
-              ) : billingPeriod === 'annual' ? (
-                <div className="pricing-annual-details">
-                  <p>{usd.format(effectiveMonthlyPrice)}/month effective</p>
-                  <strong>Save {usd.format(annualSavings)} per year</strong>
-                </div>
-              ) : (
-                <p className="pricing-price-detail">Monthly subscription, billed monthly.</p>
-              )}
-              <p className="pricing-entitlements">The terminal currently lists the same product entitlements across all plans. Product modules in development are not made available by upgrading.</p>
+              <p className="pricing-price-detail">Plan availability and terms are confirmed in the Terminal.</p>
+              <p className="pricing-entitlements">Current plan entries do not provide different module access. No plan makes preview or development modules operational.</p>
               <div className="pricing-card-footer">
                 <a
                   className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
@@ -108,15 +55,14 @@ export function PricingPage() {
       <section className="pricing-note">
         <div className="container pricing-note-inner">
           <div>
-            <h2>Billing and availability</h2>
-            <p>Prices are shown in USD. The terminal reported checkout unavailable at the time of review.</p>
+            <h2>Review terms before payment</h2>
+            <p>Paid checkout, where enabled, is handled in AG Markets Terminal.</p>
           </div>
           <ul className="pricing-billing-details">
-            <li>Explorer is free.</li>
-            <li>Annual prices are 30% below twelve monthly payments: Pro is $126/year and Elite is $210/year.</li>
-            <li>The terminal billing page currently lists the same product entitlements across Explorer, Pro, and Elite.</li>
-            <li>At the time of review, the terminal displayed “Checkout is unavailable” and reported authentication temporarily unavailable. This status may change.</li>
-            <li>This public website does not process payments. Confirm current checkout, renewal, cancellation, tax, and payment terms in the terminal before purchase.</li>
+            <li>Explorer is listed as free in the Terminal plan catalogue.</li>
+            <li>Before authorizing payment, confirm the amount, currency, interval, provider, renewal and cancellation terms in the Terminal checkout.</li>
+            <li>The current plan entries do not unlock modules marked as previews or in development.</li>
+            <li>This informational website does not accept payment or create a Terminal subscription.</li>
           </ul>
         </div>
       </section>
@@ -130,7 +76,7 @@ export function FaqPage() {
       <PageIntro
         label="Help & information"
         heading="Questions about AG Markets?"
-        intro="These answers explain the public website, the AG Markets terminal, current module availability, and published prices."
+        intro="These answers explain the public website, the AG Markets Terminal, current module availability and plan information."
       />
       <section className="container faq-layout">
         <aside className="faq-aside"><h2>Start with the product pages</h2><p>Each product page explains its terminal status and distinguishes implemented experiences from illustrative concepts.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
@@ -154,7 +100,7 @@ export function ContactPage() {
       <PageIntro
         label="Contact"
         heading="Contact First Charter Group."
-        intro="First Charter Group (Pty) Ltd is the South African parent company and operator of AG Markets. Use the official company email below for general enquiries."
+        intro="First Charter Group (Pty) Ltd is the South African company operating AG Markets. Use the official company email below for general enquiries."
       />
       <section className="container contact-layout">
         <div className="contact-card">
@@ -163,13 +109,13 @@ export function ContactPage() {
           <p><strong>CIPC Registration No.</strong><br />{companyDetails.registrationNumber}</p>
           <p><strong>Registered business address</strong><br />{companyDetails.registeredAddress}</p>
           <p><strong>General company enquiries</strong><br /><a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
-          <p className="contact-unavailable">This general enquiries address has not been confirmed as the Information Officer's email.</p>
+          <p className="contact-unavailable">For privacy matters or Information Officer enquiries, mark your email “Privacy request / Information Officer.”</p>
         </div>
         <div className="contact-details">
           <h2>What this page can help with</h2>
-          <div><strong>AG Markets</strong><p>AG Markets is a financial intelligence product operated by {companyDetails.legalName}.</p></div>
+          <div><strong>AG Markets</strong><p>AG Markets is the financial intelligence platform operated by {companyDetails.legalName}. This website explains the platform; customer accounts and available modules are in AG Markets Terminal.</p></div>
           <div><strong>Website feedback</strong><p>Use the general company enquiries email for product questions or website feedback.</p></div>
-          <div><strong>Terminal access</strong><p>The separate terminal has a public sign-in page; account-only functions have not been independently verified. This public website does not provide login, account support, or password recovery.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
+          <div><strong>Terminal access</strong><p>Register, verify your email, sign in, recover your password and access available modules in the AG Markets Terminal. This public website is for company, product and educational information.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
           <p className="contact-boundary">Do not send passwords, payment details, or sensitive financial information through an unverified channel.</p>
         </div>
       </section>
@@ -183,10 +129,10 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
       <PageIntro label={page.eyebrow} heading={page.heading} intro={page.intro} />
       <div className="container legal-layout">
         <aside className="legal-aside-stack">
-          <nav className="legal-nav" aria-label="Website policies"><strong>Website policies</strong>{legalNavigation.map((item) => <Link key={item.path} to={item.path} className={item.path === page.path ? 'legal-current' : ''}>{item.label}</Link>)}</nav>
+          <nav className="legal-nav" aria-label="AG Markets policies"><strong>AG Markets policies</strong>{legalNavigation.map((item) => <Link key={item.path} to={item.path} className={item.path === page.path ? 'legal-current' : ''}>{item.label}</Link>)}</nav>
         </aside>
         <article className="legal-content">
-          <p><strong>Operator:</strong> AG Markets is a financial intelligence product operated by {companyDetails.legalName} in South Africa.</p>
+          <p><strong>Operator:</strong> AG Markets is the financial intelligence platform operated by {companyDetails.legalName} in South Africa. This website provides information; AG Markets Terminal is the customer environment.</p>
           <div className="legal-operator-details">
             <p><strong>Legal company name:</strong> {companyDetails.legalName}</p>
             <p><strong>CIPC Registration No.:</strong> {companyDetails.registrationNumber}</p>

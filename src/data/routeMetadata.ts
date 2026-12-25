@@ -13,12 +13,12 @@ const fixedRoutes: RouteMetadata[] = [
   {
     path: '/',
     title: 'AG Markets | Financial Intelligence',
-    description: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa.',
+    description: 'AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd. The Terminal is its customer environment.',
   },
   {
     path: '/pricing',
-    title: 'AG Markets Pricing — Explorer, Pro and Elite',
-    description: 'Terminal billing lists USD prices for Explorer, Pro, and Elite with the same current entitlements; checkout was unavailable at the time of review.',
+    title: 'AG Markets Plans and Access',
+    description: 'Review Explorer, Pro and Elite plan information and use AG Markets Terminal for current availability and checkout terms.',
   },
   {
     path: '/faq',
