@@ -8,7 +8,6 @@ const outputDirectory = resolve(projectRoot, 'dist')
 const sitemapPath = resolve(outputDirectory, 'sitemap.xml')
 const robotsPath = resolve(outputDirectory, 'robots.txt')
 const templatePath = resolve(outputDirectory, 'index.html')
-const redirectsPath = resolve(outputDirectory, '_redirects')
 
 function escapeAttribute(value) {
   return value
@@ -83,10 +82,6 @@ try {
     readFile(robotsPath, 'utf8'),
   ])
   const expectedUrls = publicRoutes.map(({ path }) => `${SITE_ORIGIN}${path}`)
-  const routeRedirects = publicRoutes
-    .filter(({ path }) => path !== '/')
-    .map(({ path }) => `${path} ${path}.html 200`)
-  routeRedirects.push('/* /index.html 200')
 
   if (publicRoutes.length !== 18) {
     throw new Error(`Expected 18 public routes, found ${publicRoutes.length}.`)
@@ -96,7 +91,6 @@ try {
   if (!robots.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`)) {
     throw new Error('robots.txt does not reference the production sitemap.')
   }
-  await writeFile(redirectsPath, `${routeRedirects.join('\n')}\n`)
 
   for (const metadata of publicRoutes) {
     const markup = renderPage(metadata.path)
@@ -106,6 +100,12 @@ try {
 
     const html = applyPageMetadata(template, metadata, SITE_ORIGIN, OPEN_GRAPH_IMAGE_URL)
     const pageHtml = replaceExactlyOnce(html, /<div id="root"><\/div>/, `<div id="root">${markup}</div>`, 'root element')
+    const canonicalUrl = `${SITE_ORIGIN}${metadata.path}`
+    if (!pageHtml.includes(`<link rel="canonical" href="${canonicalUrl}" />`)
+      || !pageHtml.includes(`<meta property="og:url" content="${canonicalUrl}" />`)) {
+      throw new Error(`Pre-rendered route ${metadata.path} has inconsistent canonical metadata.`)
+    }
+
     const relativeOutputs = metadata.path === '/'
       ? ['index.html']
       : [`${metadata.path.slice(1)}.html`, `${metadata.path.slice(1)}/index.html`]

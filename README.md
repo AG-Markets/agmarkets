@@ -1,20 +1,20 @@
 # AG Markets Public Website
 
-The AG Markets public website provides product information and educational and company information. AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. Account access and product workspaces are in the separate terminal at `https://terminal.agmarkets.co.za`; module availability varies.
+The AG Markets public website provides product information and education. AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. The separate terminal has an AI Analyst prototype without a connected AI model or live market-data provider, a Market Intelligence interface reporting data and AI unavailable, four available Academy courses, and other modules that are not yet available. Its billing page lists plan prices and shared current entitlements, but checkout was unavailable at the time reviewed.
 
 ## Routes
 
-The site uses React Router for its independent public pages. `npm run build` type-checks and builds the client app, then statically renders all 18 public routes into `dist/` with route-specific page content, title, description, canonical URL, and Open Graph metadata. The browser hydrates those pages to preserve client-side navigation. Unknown paths use the single-page-app fallback and show a custom not-found page.
+The site uses React Router for its independent public pages. `npm run build` type-checks and builds the client app, then statically renders all 18 public routes into `dist/` with route-specific page content, title, description, canonical URL, and Open Graph metadata. Each non-root route is emitted as both a root-level `.html` file and a directory `index.html`; Cloudflare Pages serves these as clean URLs and applies its native extensionless URL behavior. The browser hydrates those pages to preserve client-side navigation.
 
-For Netlify, use `npm run build` as the build command and `dist` as the publish directory. No environment variables are required. The build emits route-specific `.html` and `path/index.html` files and generates `dist/_redirects` with explicit rewrites for all public routes, followed by an SPA fallback for unmatched paths. The fallback is last so it cannot take precedence over a prerendered route or existing asset.
+For Cloudflare Pages, use `npm run build` as the build command and `dist` as the publish directory. No environment variables are required. The build intentionally does not generate `dist/_redirects`: Pages serves the prerendered `.html` and `index.html` files directly, and its own clean-URL handling avoids conflicting rewrites and preserves route-specific metadata. Do not add a rewrite from a clean route to its `.html` file or a redirect between slashless and trailing-slash variants; Pages already normalizes its HTML paths.
 
-For Cloudflare Pages, use the same build command and output directory. The generated `dist/_redirects` file contains route-specific rewrites followed by the SPA fallback. Other static hosts need equivalent support for these redirects and fallback behavior.
+The preferred public URL format is slashless: for example, `/about` is canonical. The sitemap and prerendered canonicals use that same format. The directory `index.html` copy also serves `/about/` with the same slashless canonical URL. Other static hosts must support clean URLs for root-level `.html` pages and directory index files.
 
 ## Application integration
 
 The verified terminal destination is centralized in [`src/config/application.ts`](src/config/application.ts). The public website links to the terminal for account access but does not implement authentication, registration, support, or payment processing.
 
-The canonical domain and sitemap are prepared for `https://agmarkets.co.za`; this repository cannot confirm domain ownership, DNS, TLS, deployment, or search indexing. Policy pages remain drafts and require verified operational processing details, Information Officer/privacy contact arrangements, and professional legal review before adoption.
+The canonical domain and sitemap are prepared for `https://agmarkets.co.za`; this repository cannot confirm domain ownership, DNS, TLS, deployment, or search indexing. Legal policies describe the public website and do not replace qualified review or service-specific terms for the separate terminal.
 
 ## Development
 

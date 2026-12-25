@@ -450,93 +450,6 @@ function PortfolioAllocationDemo() {
   )
 }
 
-function PerformanceAnalyticsDemo() {
-  const [tradeCount, setTradeCount] = useState('20')
-  const [winRate, setWinRate] = useState('55')
-  const [averageWin, setAverageWin] = useState('150')
-  const [averageLoss, setAverageLoss] = useState('100')
-  const values = [tradeCount, winRate, averageWin, averageLoss].map((value) => value.trim() === '' ? Number.NaN : Number(value))
-  const [trades, winProbability, winAmount, lossAmount] = values
-  const error = !values.every(Number.isFinite)
-    ? 'Enter a number in every field.'
-    : !Number.isInteger(trades) || trades < 1 || trades > 20
-      ? 'Sample trades must be a whole number from 1 to 20.'
-      : winProbability < 0 || winProbability > 100
-        ? 'Win rate must be between 0 and 100%.'
-        : winAmount <= 0 || winAmount > 5000
-          ? 'Average win must be greater than 0 and no more than $5,000.'
-          : lossAmount <= 0 || lossAmount > 500
-            ? 'Average loss must be greater than 0 and no more than $500.'
-            : ''
-
-  let wins = 0
-  let losses = 0
-  let profitFactor = 0
-  let expectedValue = 0
-  let maximumDrawdown = 0
-  let curve: number[] = []
-  if (!error) {
-    wins = Math.round(trades * winProbability / 100)
-    losses = trades - wins
-    const grossWins = wins * winAmount
-    const grossLosses = losses * lossAmount
-    profitFactor = grossLosses === 0 ? Number.POSITIVE_INFINITY : grossWins / grossLosses
-    expectedValue = winProbability / 100 * winAmount - (1 - winProbability / 100) * lossAmount
-    curve = [10000]
-    let equity = 10000
-    let peak = equity
-    for (let index = 0; index < trades; index += 1) {
-      const isWin = Math.floor((index + 1) * wins / trades) > Math.floor(index * wins / trades)
-      equity += isWin ? winAmount : -lossAmount
-      curve.push(equity)
-      peak = Math.max(peak, equity)
-      maximumDrawdown = Math.max(maximumDrawdown, peak === 0 ? 0 : (peak - equity) / peak * 100)
-    }
-  }
-  const minEquity = curve.length ? Math.min(...curve) : 0
-  const maxEquity = curve.length ? Math.max(...curve) : 1
-  const range = Math.max(1, maxEquity - minEquity)
-  const points = curve.map((value, index) => `${20 + index * 560 / Math.max(1, curve.length - 1)},${130 - (value - minEquity) * 100 / range}`).join(' ')
-
-  return (
-    <div className="demo-panel performance-demo">
-      <div className="demo-panel-heading">
-        <div><span className="panel-kicker">PERFORMANCE REVIEW · SAMPLE DATA</span><h3>See how assumptions change the measures</h3></div>
-        <span className="illustrative-tag">Interactive</span>
-      </div>
-      <p className="calculator-intro">A hypothetical 20-trade maximum sample starts at USD 10,000. Wins are evenly distributed for the illustrative equity path; the path is not a forecast.</p>
-      <div className="performance-layout">
-        <div className="calculator-fields performance-fields">
-          <NumberField id="performance-trades" label="Sample trades" value={tradeCount} onChange={setTradeCount} min={1} max={20} step={1} />
-          <NumberField id="performance-win-rate" label="Assumed win rate" value={winRate} onChange={setWinRate} min={0} max={100} suffix="%" />
-          <NumberField id="performance-average-win" label="Average win" value={averageWin} onChange={setAverageWin} min={0} max={5000} suffix="USD" />
-          <NumberField id="performance-average-loss" label="Average loss" value={averageLoss} onChange={setAverageLoss} min={0} max={500} suffix="USD" />
-        </div>
-        <div className="performance-results" aria-live="polite">
-          {error ? <p className="calculator-error" role="alert">{error}</p> : (
-            <>
-              <div className="performance-metrics">
-                <div><span>Rounded sample record</span><strong>{wins}W / {losses}L</strong></div>
-                <div><span>Profit factor</span><strong>{Number.isFinite(profitFactor) ? decimal.format(profitFactor) : 'Not defined'}</strong></div>
-                <div><span>Expected value / trade</span><strong>{usd.format(expectedValue)}</strong></div>
-                <div><span>Max sample drawdown</span><strong>{decimal.format(maximumDrawdown)}%</strong></div>
-              </div>
-              <svg className="financial-chart equity-chart" viewBox="0 0 600 160" role="img" aria-labelledby="equity-title equity-description">
-                <title id="equity-title">Hypothetical sample equity curve</title>
-                <desc id="equity-description">An illustrative curve from a USD 10,000 starting balance over {trades} hypothetical trades. It is not actual performance.</desc>
-                <path className="chart-grid-lines" d="M20 30H580M20 80H580M20 130H580" />
-                <polyline className="equity-line" points={points} />
-              </svg>
-              <div className="chart-legend"><span><i className="legend-green" />Hypothetical equity path · USD</span></div>
-            </>
-          )}
-        </div>
-      </div>
-      <p className="demo-caption">Profit factor uses rounded sample win/loss counts; expected value uses the entered probability. Maximum drawdown is calculated peak-to-trough on this ordered sample path. Fees, slippage, deposits and open positions are excluded.</p>
-    </div>
-  )
-}
-
 function AcademyProgress() {
   const lessons = [
     ['01', 'Risk foundations', 'Position size and possible loss'],
@@ -583,9 +496,6 @@ function ProductVisual({ path }: DemonstrationProps) {
   }
   if (path === '/investor-intelligence') {
     return <DemonstrationFrame eyebrow="Portfolio education" title="Explore how asset weights make up a hypothetical portfolio." description="Adjust the sample allocation to see its composition. The display is not a recommended or suitable portfolio for any individual."><PortfolioAllocationDemo /></DemonstrationFrame>
-  }
-  if (path === '/performance-analytics') {
-    return <DemonstrationFrame eyebrow="Performance education" title="Read multiple measures together—not a single headline." description="Adjust hypothetical trade assumptions and compare sample win/loss counts, profit factor, expectancy and peak-to-trough drawdown."><PerformanceAnalyticsDemo /></DemonstrationFrame>
   }
   if (path === '/academy') {
     return <DemonstrationFrame eyebrow="Learning path" title="Connect foundational concepts step by step." description="A sample sequence begins with risk, then introduces technical and fundamental analysis and investing principles."><AcademyProgress /></DemonstrationFrame>

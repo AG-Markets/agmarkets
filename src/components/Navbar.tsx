@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, CircleUserRound } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Brand } from './Brand'
 import { applicationConfig } from '../config/application'
@@ -85,7 +85,7 @@ export function Navbar() {
         <Brand />
         <div className="mobile-header-actions">
           <a
-            className="mobile-account-button"
+            className="mobile-terminal-button"
             href={applicationConfig.applicationUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -93,7 +93,9 @@ export function Navbar() {
             title="Access AG Markets Terminal"
             onClick={() => { if (open) closeMenu() }}
           >
-            <CircleUserRound size={20} strokeWidth={1.8} aria-hidden="true" />
+            <span className="mobile-terminal-full">Access Terminal</span>
+            <span className="mobile-terminal-compact">Terminal</span>
+            <ArrowRight size={14} strokeWidth={1.9} aria-hidden="true" />
           </a>
         </div>
         <button

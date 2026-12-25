@@ -7,18 +7,18 @@ export interface RouteMetadata {
 }
 
 export const SITE_ORIGIN = 'https://agmarkets.co.za'
-export const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/ag-markets-logo.png`
+export const OPEN_GRAPH_IMAGE_URL = `${SITE_ORIGIN}/ag-markets-logo-navy.png`
 
 const fixedRoutes: RouteMetadata[] = [
   {
     path: '/',
-    title: 'AG Markets — AI Financial Intelligence',
+    title: 'AG Markets | Financial Intelligence',
     description: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa.',
   },
   {
     path: '/pricing',
     title: 'AG Markets Pricing — Explorer, Pro and Elite',
-    description: 'Explorer is free, Pro is $15 monthly or $126 annually, and Elite is $25 monthly or $210 annually. Annual billing is 30% below twelve monthly payments.',
+    description: 'Terminal billing lists USD prices for Explorer, Pro, and Elite with the same current entitlements; checkout was unavailable at the time of review.',
   },
   {
     path: '/faq',

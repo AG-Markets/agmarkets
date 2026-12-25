@@ -7,14 +7,14 @@ import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 
 const productAvailability: Record<string, string> = {
-  '/ai-intelligence': 'The terminal research sections are implemented as a preview. Market data, approved research/news sources, calendar data, and AI services are not connected.',
-  '/ai-analyst': 'The terminal includes a conversation workspace and local illustrative risk calculator; no live AI provider is connected, so it does not generate AI analysis.',
-  '/market-radar': 'The terminal research sections are present, but live market data, approved news/calendar sources, opportunity scanning, and AI analysis are unavailable.',
-  '/risk-intelligence': 'The terminal route is a product placeholder in development; this workspace is not yet available.',
-  '/trading-tools': 'The terminal route is a product placeholder in development. This public website has limited educational calculators, not production trading tools.',
-  '/investor-intelligence': 'The terminal route is a product placeholder in development; this workspace is not yet available.',
-  '/performance-analytics': 'The terminal route is a product placeholder in development; this workspace is not yet available.',
-  '/academy': 'Four completed beginner courses are available in the terminal: Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Additional courses are coming soon; AI learning assistance is not available.',
+  '/ai-intelligence': 'The terminal labels its AI Analyst and Market Intelligence areas as prototypes. The AI Analyst has no connected model or live market-data provider; Market Intelligence reports that data and AI are unavailable.',
+  '/ai-analyst': 'The terminal provides a conversation interface and local illustrative risk calculator, but reports no AI model or live market-data provider; submitted questions receive no model response.',
+  '/market-radar': 'The research interface loads, but the terminal reports data and AI unavailable, with no verified market insights, alerts, news, or sentiment data.',
+  '/risk-intelligence': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
+  '/trading-tools': 'The terminal explicitly says this workspace is not available yet. This public website has limited educational calculators, not production trading tools.',
+  '/investor-intelligence': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
+  '/performance-analytics': 'The terminal explicitly says this workspace is not available yet; its page is a product placeholder with no live services or financial data.',
+  '/academy': 'Four beginner courses are available: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Each course has six lessons.',
 }
 
 export function MarketingPage({ page }: { page: MarketingPageContent }) {
@@ -53,7 +53,7 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
               </div>
               <div>
                 <span>AG MARKETS TERMINAL</span>
-                <strong>Separate account-based application; product availability varies by module.</strong>
+                <strong>Separate application with a public sign-in page; account-only functionality has not been independently verified.</strong>
                 <a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">https://terminal.agmarkets.co.za</a>
               </div>
               <div>
@@ -71,11 +71,6 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
                 <span className="preview-status">HYPOTHETICAL</span>
               </div>
               <p className="preview-copy">{page.example}</p>
-              <dl className="preview-metrics">
-                {page.metrics.map((metric) => (
-                  <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
-                ))}
-              </dl>
               {page.path === '/ai-analyst' && <AGTradingAnimation variant="analyst" size="compact" />}
               <p className="preview-footnote">Hypothetical example only; it does not show live market data or terminal functionality.</p>
             </aside>

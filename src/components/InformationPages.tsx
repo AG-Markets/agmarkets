@@ -33,11 +33,11 @@ export function PricingPage() {
       <PageIntro
         label="Membership"
         heading="Published prices for Explorer, Pro, and Elite."
-        intro="Explorer is free. Pro is $15 per month or $126 per year, and Elite is $25 per month or $210 per year. Annual billing is 30% below twelve monthly payments. Terminal configuration currently grants the same feature entitlements across plans; module availability varies."
+        intro="Terminal billing lists prices in USD: Explorer is free, Pro is $15 per month or $126 per year, and Elite is $25 per month or $210 per year. All three plans currently have the same product entitlements. At the time of review, checkout was unavailable because authentication was temporarily unavailable."
       />
       <div className="container pricing-billing">
         <div className="pricing-billing-copy">
-          <strong>Choose your billing period</strong>
+          <strong>Compare monthly and annual prices</strong>
           <p>Save 30% when you choose annual billing.</p>
         </div>
         <div className="pricing-period-switch" role="group" aria-label="Select billing period">
@@ -91,14 +91,14 @@ export function PricingPage() {
               ) : (
                 <p className="pricing-price-detail">Monthly subscription, billed monthly.</p>
               )}
-              <p className="pricing-entitlements">Terminal configuration currently grants the same feature entitlements across plans; availability varies by module.</p>
+              <p className="pricing-entitlements">The terminal currently lists the same product entitlements across all plans. Product modules in development are not made available by upgrading.</p>
               <div className="pricing-card-footer">
                 <a
                   className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
                   href={applicationConfig.applicationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Access AG Markets Terminal for ${plan.name}`}
+                  aria-label="Access AG Markets Terminal"
                 >Access Terminal <ArrowRight size={15} /></a>
               </div>
             </article>
@@ -109,14 +109,14 @@ export function PricingPage() {
         <div className="container pricing-note-inner">
           <div>
             <h2>Billing and availability</h2>
-            <p>These are terminal list prices, not confirmation of live checkout.</p>
+            <p>Prices are shown in USD. The terminal reported checkout unavailable at the time of review.</p>
           </div>
           <ul className="pricing-billing-details">
             <li>Explorer is free.</li>
-            <li>Terminal billing supports monthly and annual intervals; annual prices are 30% below twelve monthly payments.</li>
-            <li>The terminal contains account billing and checkout interfaces, but live checkout availability and payment-provider readiness have not been verified.</li>
-            <li>Renewal may be recurring or prepaid with manual renewal depending on provider and account configuration. Confirm the billing mode, cancellation, tax, and payment terms in the terminal before purchase.</li>
-            <li>This public website does not process payments. The same configured feature entitlements apply to Explorer, Pro, and Elite; module availability varies independently of plan.</li>
+            <li>Annual prices are 30% below twelve monthly payments: Pro is $126/year and Elite is $210/year.</li>
+            <li>The terminal billing page currently lists the same product entitlements across Explorer, Pro, and Elite.</li>
+            <li>At the time of review, the terminal displayed “Checkout is unavailable” and reported authentication temporarily unavailable. This status may change.</li>
+            <li>This public website does not process payments. Confirm current checkout, renewal, cancellation, tax, and payment terms in the terminal before purchase.</li>
           </ul>
         </div>
       </section>
@@ -169,7 +169,7 @@ export function ContactPage() {
           <h2>What this page can help with</h2>
           <div><strong>AG Markets</strong><p>AG Markets is a financial intelligence product operated by {companyDetails.legalName}.</p></div>
           <div><strong>Website feedback</strong><p>Use the general company enquiries email for product questions or website feedback.</p></div>
-          <div><strong>Terminal access</strong><p>Access the separate AG Markets terminal for account services. This public website does not provide login, account support, or password recovery.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
+          <div><strong>Terminal access</strong><p>The separate terminal has a public sign-in page; account-only functions have not been independently verified. This public website does not provide login, account support, or password recovery.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
           <p className="contact-boundary">Do not send passwords, payment details, or sensitive financial information through an unverified channel.</p>
         </div>
       </section>

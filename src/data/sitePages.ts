@@ -28,10 +28,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/ai-intelligence',
     label: 'AI Intelligence',
     title: 'AI Intelligence | AG Markets',
-    description: 'Explore AG Markets terminal research interfaces and their current availability; connected market-data and AI services are not available.',
+    description: 'The terminal AI Analyst is a prototype without a connected AI model or live data; Market Intelligence reports data and AI unavailable.',
     eyebrow: 'AG Intelligence',
     heading: 'More context for every market decision.',
-    intro: 'The AG Markets terminal includes research workspaces for market context and analysis. These are currently previews: market data, approved research/news sources, economic-calendar data, and AI services are not connected.',
+    intro: 'The terminal exposes an AI Analyst conversation prototype and a Market Intelligence research interface. The AI Analyst reports that no AI model or live market-data provider is connected; Market Intelligence reports that data and AI are unavailable and shows no verified insights.',
     intendedAudience: 'People who research markets across multiple sources and want to organise questions, assumptions, and alternative explanations.',
     variant: 'split',
     problemTitle: 'Information is abundant. Useful context is harder to find.',
@@ -68,10 +68,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/ai-analyst',
     label: 'AG AI Analyst',
     title: 'AG AI Analyst | AG Markets',
-    description: 'Review the AG AI Analyst terminal preview, including its conversation workspace and current lack of a connected AI provider.',
+    description: 'The terminal has an AI Analyst conversation interface and local illustrative risk calculator, but no AI model or live market-data provider is connected.',
     eyebrow: 'AG AI Analyst',
     heading: 'Ask better questions of the markets.',
-    intro: 'The terminal includes an AG AI Analyst conversation workspace and a local illustrative risk calculator. No live AI provider is connected, so the workspace does not generate AI analysis or market answers.',
+    intro: 'The terminal provides an AI Analyst conversation interface and local illustrative risk calculator. It states that no AI model or live market-data provider is connected, so questions do not receive model-generated analysis or market answers.',
     intendedAudience: 'Traders and investors who want to study a market question, understand analytical concepts, and compare possible interpretations.',
     variant: 'editorial',
     problemTitle: 'A chart can show movement without explaining its context.',
@@ -111,10 +111,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/market-radar',
     label: 'AG Market Radar',
     title: 'AG Market Radar | AG Markets',
-    description: 'Explore the AG Market Radar research interface; live market data, news, calendar sources, and AI analysis are not connected.',
+    description: 'The Market Intelligence research interface reports data and AI unavailable, with no verified live insights, alerts, news, or sentiment data.',
     eyebrow: 'AG Market Radar',
     heading: 'A clearer view of what is changing.',
-    intro: 'The terminal includes Market Radar research sections, but live market-data providers, approved news and calendar sources, opportunity scanning, and AI analysis are not connected. No live prices, events, or generated market analysis are shown.',
+    intro: 'The terminal research interface loads, but it reports data and AI unavailable. Its current workspace shows no verified market insights, alerts, news, sentiment classifications, or price and sentiment history.',
     intendedAudience: 'People who monitor selected markets and want to distinguish a change worth reviewing from ordinary movement.',
     variant: 'dark',
     problemTitle: 'Too many alerts can hide the few that matter.',
@@ -153,10 +153,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/risk-intelligence',
     label: 'Risk Intelligence',
     title: 'AG Risk Intelligence | AG Markets',
-    description: 'AG Risk Intelligence is a terminal module in development; the current route is a product placeholder.',
+    description: 'The terminal marks AG Risk Intelligence as not yet available; its current page is a placeholder without live services or financial data.',
     eyebrow: 'AG Risk Intelligence',
     heading: 'Put the downside into the plan.',
-    intro: 'AG Risk Intelligence is listed in the terminal, but its current route is a product placeholder in development. It does not provide an operational risk workspace or financial data.',
+    intro: 'The terminal states that AG Risk Intelligence is not available yet. Its page is a product placeholder and does not connect to live services or provide financial data or advice.',
     intendedAudience: 'Traders and investors who want to understand position risk, portfolio exposure, and the assumptions behind a scenario.',
     variant: 'dark',
     problemTitle: 'A promising idea is not a complete risk plan.',
@@ -195,10 +195,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/trading-tools',
     label: 'Trading Tools',
     title: 'Trading Tools | AG Markets',
-    description: 'Trading Tools is a terminal module in development; this public website offers limited educational calculator demonstrations only.',
+    description: 'The terminal marks Trading Tools as not yet available; this public website offers limited educational calculator demonstrations only.',
     eyebrow: 'AG Trading Tools',
     heading: 'Practical utilities for a more deliberate process.',
-    intro: 'Trading Tools is listed in the terminal, but its current route is a product placeholder in development. This public website has limited hypothetical calculator demonstrations; it does not provide production trading tools, brokerage connections, or order placement.',
+    intro: 'The terminal states that AG Trading Tools is not available yet. This public website has limited hypothetical calculator demonstrations; it does not provide production trading tools, brokerage connections, or order placement.',
     intendedAudience: 'Learners and market participants who want to understand calculation inputs, record a process, and check instrument-specific assumptions.',
     variant: 'split',
     problemTitle: 'Small calculation errors can distort a trading plan.',
@@ -237,10 +237,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/investor-intelligence',
     label: 'Investor Intelligence',
     title: 'Investor Intelligence | AG Markets',
-    description: 'Investor Intelligence is a terminal module in development; the current route is a product placeholder.',
+    description: 'The terminal marks Investor Intelligence as not yet available; its current page is a placeholder without live services or financial data.',
     eyebrow: 'AG Investor Intelligence',
     heading: 'See holdings in the context of a portfolio.',
-    intro: 'Investor Intelligence is listed in the terminal, but its current route is a product placeholder in development. It does not provide an operational portfolio or investment research workspace.',
+    intro: 'The terminal states that Investor Intelligence is not available yet. Its page is a product placeholder and does not connect to live services or provide financial data or advice.',
     intendedAudience: 'Investors who want to examine allocation, concentration, and shared risk drivers across a hypothetical or self-organised portfolio.',
     variant: 'editorial',
     problemTitle: 'Individual asset updates do not show the whole portfolio.',
@@ -279,10 +279,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/performance-analytics',
     label: 'Performance Analytics',
     title: 'Performance Analytics | AG Markets',
-    description: 'Performance Analytics is a terminal module in development; the current route is a product placeholder.',
+    description: 'The terminal marks Performance Analytics as not yet available; its current page is a placeholder without live services or financial data.',
     eyebrow: 'Performance Analytics',
     heading: 'Measure the process behind the outcome.',
-    intro: 'Performance Analytics is listed in the terminal, but its current route is a product placeholder in development. It does not connect to trading accounts or provide performance reporting.',
+    intro: 'The terminal states that Performance Analytics is not available yet. Its page is a product placeholder and does not connect to live services or provide performance reporting.',
     intendedAudience: 'Traders reviewing a defined sample of historical activity and looking beyond a single win-rate or profit figure.',
     variant: 'split',
     problemTitle: 'A profitable period does not explain how it happened.',
@@ -321,10 +321,10 @@ export const marketingPages: MarketingPage[] = [
     path: '/academy',
     label: 'AG Academy',
     title: 'AG Academy | AG Markets',
-    description: 'AG Academy has four completed beginner courses available in the terminal; additional courses are coming soon.',
+    description: 'AG Academy currently offers four beginner courses, each with six lessons, covering forex, candlesticks, risk management, and investing.',
     eyebrow: 'AG Academy',
     heading: 'Build market knowledge one concept at a time.',
-    intro: 'AG Academy is available in the terminal with four completed beginner courses: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Other listed courses are marked coming soon, and AI learning assistance is not available.',
+    intro: 'The terminal currently offers four beginner courses: Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Each course has six lessons. AI learning assistance has not been verified.',
     intendedAudience: 'People building financial-market knowledge, from foundational terminology through analysis, risk, and investing principles.',
     variant: 'editorial',
     problemTitle: 'Scattered tutorials make it difficult to build foundations.',
@@ -372,7 +372,7 @@ export const marketingPages: MarketingPage[] = [
     problemTitle: 'Technology should support judgement, not replace it.',
     problem: 'Financial decisions are personal and markets are uncertain. A useful platform should make information easier to examine while remaining clear about what its tools can and cannot do.',
     approachTitle: 'A public website and terminal with different roles.',
-    approach: 'The public website at agmarkets.co.za provides product information and general education. The separate AG Markets terminal at terminal.agmarkets.co.za provides account access and product workspaces, whose availability varies by module.',
+    approach: 'The public website at agmarkets.co.za provides product information and general education. The separate terminal has a prototype AI Analyst, a Market Intelligence research interface without data or AI services, four available Academy courses, and other workspaces that are not yet available.',
     steps: [
       { title: 'Explain the products', copy: 'Use clear public pages to show the intended value and limits of each product area.' },
       { title: 'Demonstrate responsibly', copy: 'Label sample interfaces and scenarios as illustrative rather than live or operational.' },
@@ -396,7 +396,7 @@ export const marketingPages: MarketingPage[] = [
       { title: 'Purpose', copy: 'AG Markets’ vision is to make financial-market research and learning more understandable by bringing context, clear explanations, and risk awareness into a coherent product story.' },
       { title: 'The problem it aims to address', copy: 'Market information is dispersed across headlines, charts, data sources, and personal notes. This can make it difficult to compare assumptions, distinguish evidence from interpretation, or see how an idea relates to risk.' },
       { title: 'How to use this public website', copy: 'The current website introduces AG Markets and provides general educational material, including limited in-browser calculators with hypothetical inputs. Product screens, market figures, and scenarios shown here are illustrative; this site is not a live-data service or operational financial application.' },
-      { title: 'AG Markets terminal', copy: 'The terminal is a separate account-based application. Some workspaces are previews or placeholders, live market-data and AI services are not connected, and four AG Academy beginner courses are available.' },
+      { title: 'AG Markets terminal', copy: 'The terminal provides four six-lesson Academy courses. AI Analyst and Market Intelligence interfaces are present but lack connected AI or live-data services; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.' },
       { title: 'A guiding boundary', copy: 'Technology can help organise information, but it cannot remove uncertainty or replace informed human judgement. No product description is a promise of performance, guaranteed AI accuracy, or personalised advice.' },
     ],
   },
@@ -415,7 +415,7 @@ export interface LegalPage {
   sources: { label: string; href: string }[]
 }
 
-const legalPolicyUpdatedOn = '23 December 2026'
+const legalPolicyUpdatedOn = '25 December 2026'
 
 const legalSources = {
   popia: {
@@ -464,14 +464,14 @@ export const legalPages: LegalPage[] = [
     description: 'How First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general enquiries.',
     eyebrow: 'Privacy',
     heading: 'Privacy Policy',
-    intro: 'This policy explains how First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general company enquiries. The separate AG Markets Terminal has account-based services and is outside the scope of this website policy.',
+    intro: 'This policy explains how First Charter Group (Pty) Ltd handles personal information in connection with the AG Markets public website and general company enquiries. The separate AG Markets Terminal has its own public sign-in page and is outside the scope of this website policy.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
         title: 'Scope and operator',
         paragraphs: [
           'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. This policy applies to the public information and education website at agmarkets.co.za and to personal information voluntarily sent to the company’s general enquiries email.',
-          'The AG Markets Terminal at terminal.agmarkets.co.za is a separate, account-based application. This policy does not describe the terminal’s account, subscription, or product data. Before using those services, review any privacy information presented in the terminal or contact the company for information about the relevant processing.',
+          'The AG Markets Terminal at terminal.agmarkets.co.za is a separate application with a public sign-in page. This policy does not describe any account-only data processing. Before using account-only functions, review any privacy information presented in the terminal or contact the company for information about the relevant processing.',
         ],
       },
       {
@@ -519,7 +519,7 @@ export const legalPages: LegalPage[] = [
     description: 'Terms for accessing and using the AG Markets public website, including its financial education and illustrative tools.',
     eyebrow: 'Terms',
     heading: 'Terms and Conditions',
-    intro: 'These terms apply to the AG Markets public website operated by First Charter Group (Pty) Ltd. The website provides product information and general education; the separate AG Markets Terminal has account-based services and is outside the scope of these website terms.',
+    intro: 'These terms apply to the AG Markets public website operated by First Charter Group (Pty) Ltd. The website provides product information and general education; the separate AG Markets Terminal has its own public sign-in page and is outside the scope of these website terms.',
     lastUpdated: legalPolicyUpdatedOn,
     sections: [
       {
@@ -539,8 +539,8 @@ export const legalPages: LegalPage[] = [
       {
         title: 'Product availability, terminal, and pricing',
         paragraphs: [
-          'The public website does not provide account registration, sign-in, payment processing, or order execution. The AG Markets Terminal is a separate application for account access and product workspaces. Availability varies by module: some workspaces are previews, the Market Radar research sections do not have connected live market-data providers, and the AG AI Analyst workspace does not have a connected live AI provider. Four AG Academy beginner courses are available in the terminal.',
-          'Published plan prices are informational: Explorer is free, Pro is USD 15 per month or USD 126 per year, and Elite is USD 25 per month or USD 210 per year. Annual prices are 30% below twelve monthly payments. The public website does not process a purchase. Any paid service, billing interval, payment, renewal, cancellation, tax, or refund terms must be reviewed in the terminal before committing to a transaction; this page does not itself establish those arrangements.',
+          'The public website does not provide account registration, sign-in, payment processing, or order execution. The separate terminal provides an AI Analyst prototype without an AI model or live market-data provider, and a Market Intelligence research interface that reports data and AI unavailable. Four Academy courses are available; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.',
+          'Terminal billing lists Explorer as free, Pro at USD 15 per month or USD 126 per year, and Elite at USD 25 per month or USD 210 per year. All three plans currently have the same product entitlements, and annual prices are 30% below twelve monthly payments. At the time of review, checkout was unavailable because authentication was temporarily unavailable. The public website does not process a purchase; confirm current payment, renewal, cancellation, tax, and refund terms in the terminal before committing to a transaction.',
         ],
       },
       {
@@ -588,7 +588,7 @@ export const legalPages: LegalPage[] = [
         title: 'AG Markets content and demonstrations',
         paragraphs: [
           'The public website provides product information, general education, and limited browser-based calculators. Calculator outputs use visitor-entered hypothetical values and simplified assumptions. For example, a simplified position-size calculation may not account for contract specifications, pip values, currency conversion, margin requirements, fees, or slippage. Outputs are illustrations, not personal recommendations or trade instructions.',
-          'The public website does not provide live market prices, brokerage connectivity, or order execution. In the separate terminal, Market Radar research sections do not have connected live market-data providers; the AG AI Analyst workspace does not have a connected live AI provider and does not generate live AI analysis. Other module availability varies, and previews should not be treated as operational services.',
+          'The public website does not provide live market prices, brokerage connectivity, or order execution. The terminal states that no AI model or live market-data provider is connected to AI Analyst, and Market Intelligence reports no approved data or AI sources, verified insights, alerts, or news. Four Academy courses are available; other listed modules remain unavailable or in development. Previews should not be treated as operational services.',
         ],
       },
       {
@@ -639,7 +639,7 @@ export const legalPages: LegalPage[] = [
       {
         title: 'Terminal features and information quality',
         paragraphs: [
-          'The separate AG Markets Terminal has account access and product workspaces whose availability varies by module. Its AG AI Analyst conversation workspace has no connected live AI provider and does not generate live AI analysis. Market Radar research sections do not have connected live market-data providers. A feature shown in a preview may not be operational or available to every account.',
+          'The AG AI Analyst prototype reports that no AI model or live market-data provider is connected. The Market Intelligence interface reports data and AI unavailable and shows no verified market insights. Four Academy courses are available; Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available. Product status may change, and a feature shown in a preview is not necessarily operational.',
           'Information, calculations, and examples may be incomplete, delayed, or affected by their assumptions and inputs. Verify important facts with current, authoritative sources. No explanation, calculation, estimate, or historical pattern guarantees accuracy or a particular market result.',
         ],
       },
@@ -685,7 +685,7 @@ export const legalPages: LegalPage[] = [
       {
         title: 'Third-party services and the terminal',
         paragraphs: [
-          'The public website links to the AG Markets Terminal, a separate account-based application. When you visit the terminal, that service and its infrastructure may use cookies or similar technologies under their own practices. This policy does not describe or control third-party services.',
+          'The public website links to the AG Markets Terminal, a separate application with a public sign-in page. If you use account-only functions, that service and its infrastructure may use cookies or similar technologies under their own practices. This policy does not describe or control those practices.',
           'You can manage or delete cookies through your browser settings. Blocking or deleting cookies may affect the operation of other websites or services you use.',
         ],
       },
@@ -701,13 +701,13 @@ export const legalPages: LegalPage[] = [
 ]
 
 export const faqItems = [
-  { question: 'What is AG Markets?', answer: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. The public website provides product information and education; the separate terminal provides account access and product workspaces whose availability varies by module.' },
-  { question: 'Is the AG Markets terminal available?', answer: 'The terminal is available at terminal.agmarkets.co.za for account access. Product availability varies: some modules are previews or placeholders, live market-data and AI services are not connected, and four AG Academy beginner courses are available.' },
-  { question: 'Are the product previews live tools or live market data?', answer: 'No. The public website has no live market feed or trade execution. The terminal includes Market Radar research sections and an AG AI Analyst conversation workspace, but no live market-data or AI provider is connected. Public educational demonstrations use hypothetical inputs and do not access market data, connect to a brokerage, or place trades.' },
+  { question: 'What is AG Markets?', answer: 'AG Markets is a financial intelligence product operated by First Charter Group (Pty) Ltd in South Africa. The public website provides product information and education. The separate terminal has an AI Analyst prototype and Market Intelligence research interface without connected live services, four available Academy courses, and other modules that are not yet available.' },
+  { question: 'Is the AG Markets terminal available?', answer: 'The terminal workspace is publicly reachable. Its AI Analyst prototype has no connected AI model or live market-data provider; Market Intelligence reports data and AI unavailable. Four beginner Academy courses are available. Risk Intelligence, Investor Intelligence, Trading Tools, and Performance Analytics are not yet available.' },
+  { question: 'Are the product previews live tools or live market data?', answer: 'No live market feed or trade execution is available on this public website. The terminal AI Analyst reports no connected AI model or live market-data provider, and Market Intelligence reports no approved data or AI sources or verified market insights. Public educational demonstrations use hypothetical inputs and do not access market data, connect to a brokerage, or place trades.' },
   { question: 'Can AI analysis guarantee an accurate forecast?', answer: 'No. AI-assisted analysis can omit context, use outdated or incorrect inputs, or produce a plausible but mistaken explanation. It cannot guarantee accuracy or market outcomes; verify source information and use independent human judgement.' },
   { question: 'Does AG Markets provide personal investment or trading advice?', answer: 'No. Website material is general education and product information, not advice tailored to your finances, objectives, or experience. Consider independent qualified advice where you need guidance for your circumstances.' },
   { question: 'Are the examples or trading results real?', answer: 'No. Financial figures, instruments, charts, account values, and outcomes in previews are hypothetical illustrations, not live data, customer results, or AG Markets trading performance.' },
-  { question: 'How much does AG Markets cost?', answer: 'Terminal plan configuration lists Explorer as free, Pro at $15 monthly or $126 annually, and Elite at $25 monthly or $210 annually. Annual billing is 30% below twelve monthly payments. Live checkout availability, payment providers, and renewal terms have not been verified; the public website does not process payments.' },
+  { question: 'How much does AG Markets cost?', answer: 'Terminal billing lists prices in USD: Explorer is free, Pro is $15 monthly or $126 annually, and Elite is $25 monthly or $210 annually. All three plans currently have the same product entitlements; annual prices are 30% below twelve monthly payments. At the time of review, checkout was unavailable because authentication was temporarily unavailable. The public website does not process payments.' },
   { question: 'How can I contact AG Markets?', answer: 'First Charter Group (Pty) Ltd operates AG Markets. Use firstchartergroup@gmail.com for general company enquiries; this address has not been confirmed as the Information Officer’s email.' },
 ]
 
