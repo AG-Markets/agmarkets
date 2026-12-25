@@ -1427,6 +1427,10 @@ main > section.reveal-visible {
   background: #fff;
 }
 
+.home-approach.home-terminal {
+  padding: 72px 0;
+}
+
 .home-approach-grid {
   align-items: center;
 }
@@ -1471,9 +1475,34 @@ main > section.reveal-visible {
   line-height: 1.6;
 }
 
+.home-terminal-status {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-height: 170px;
+  padding: 26px;
+  border: 1px solid #dfe7e3;
+  border-radius: 8px;
+  background: #f5f7f6;
+}
+
+.home-terminal-status > div {
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.home-positioning.home-academy {
+  padding: 62px 0;
+}
+
 .home-membership {
   padding: 58px 0;
   background: #f5f7f6;
+}
+
+.home-membership.home-final-cta {
+  padding: 42px 0;
 }
 
 .home-membership-inner {
@@ -1492,6 +1521,14 @@ main > section.reveal-visible {
 
 .home-membership .button {
   white-space: nowrap;
+}
+
+.home-final-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 @media (max-width: 1120px) {
@@ -1763,6 +1800,23 @@ main > section.reveal-visible {
   .home-products,
   .home-approach {
     padding: 66px 0;
+  }
+
+  .home-approach.home-terminal {
+    padding: 54px 0;
+  }
+
+  .home-positioning.home-academy {
+    padding: 50px 0;
+  }
+
+  .home-membership.home-final-cta {
+    padding: 34px 0;
+  }
+
+  .home-terminal-status {
+    min-height: 120px;
+    padding: 20px;
   }
 
   .methodology-flow {
