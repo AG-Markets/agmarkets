@@ -450,34 +450,6 @@ function PortfolioAllocationDemo() {
   )
 }
 
-function AcademyProgress() {
-  const lessons = [
-    ['01', 'Risk foundations', 'Position size and possible loss'],
-    ['02', 'Technical analysis', 'Trends and price zones'],
-    ['03', 'Fundamental context', 'Events and expectations'],
-    ['04', 'Investing principles', 'Horizon and diversification'],
-  ]
-  return (
-    <div className="demo-panel academy-visual">
-      <div className="demo-panel-heading">
-        <div><span className="panel-kicker">LEARNING PATH · EXAMPLE</span><h3>Build knowledge in a useful sequence</h3></div>
-        <span className="illustrative-tag">Illustrative</span>
-      </div>
-      <div className="academy-path">
-        {lessons.map(([index, title, copy], position) => (
-          <article className="academy-path-step" key={index}>
-            <span className="academy-step-index">{index}</span>
-            {position < lessons.length - 1 && <span className="academy-step-connector" aria-hidden="true" />}
-            <div><h4>{title}</h4><p>{copy}</p></div>
-            <span className="academy-step-state">LESSON</span>
-          </article>
-        ))}
-      </div>
-      <p className="demo-caption">A curriculum illustration only; this website does not track learning progress or provide an interactive course application.</p>
-    </div>
-  )
-}
-
 function ProductVisual({ path }: DemonstrationProps) {
   if (path === '/ai-intelligence') {
     return <DemonstrationFrame eyebrow="AI-assisted research" title="Organise evidence without mistaking it for certainty." description="A conceptual workflow for turning a market question into a reviewable set of sources, observations and uncertainties."><IntelligenceMap /></DemonstrationFrame>
@@ -496,9 +468,6 @@ function ProductVisual({ path }: DemonstrationProps) {
   }
   if (path === '/investor-intelligence') {
     return <DemonstrationFrame eyebrow="Portfolio education" title="Explore how asset weights make up a hypothetical portfolio." description="Adjust the sample allocation to see its composition. The display is not a recommended or suitable portfolio for any individual."><PortfolioAllocationDemo /></DemonstrationFrame>
-  }
-  if (path === '/academy') {
-    return <DemonstrationFrame eyebrow="Learning path" title="Connect foundational concepts step by step." description="A sample sequence begins with risk, then introduces technical and fundamental analysis and investing principles."><AcademyProgress /></DemonstrationFrame>
   }
   return null
 }

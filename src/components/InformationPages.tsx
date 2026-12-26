@@ -20,9 +20,9 @@ export function PricingPage() {
   return (
     <main className="information-page pricing-page" id="main-content" tabIndex={-1}>
       <PageIntro
-        label="Plans"
-        heading="Plan options in AG Markets Terminal."
-        intro="AG Markets is the financial intelligence platform. Its Terminal is the customer environment for account access, available modules and any enabled billing. This public website does not process payments."
+        label="Pricing"
+        heading="Plans and payment information."
+        intro="The plan catalogue lists Explorer as free and Pro and Elite as paid. Paid prices and plan differences are not listed here; review the full offer before purchase."
       />
       <section className="container pricing-detail-grid" aria-label="AG Markets subscription plans">
         {pricingPlans.map((plan, index) => {
@@ -37,7 +37,7 @@ export function PricingPage() {
               <div className="pricing-price">
                 <span className="pricing-price-amount">{plan.priceLabel}</span>
               </div>
-              <p className="pricing-price-detail">{plan.name === 'Explorer' ? 'Catalogue listing; production availability is unverified.' : 'Paid amount and currency are not published pending confirmation.'}</p>
+              <p className="pricing-price-detail">{plan.name === 'Explorer' ? 'Listed as a free option.' : 'Confirm the amount and terms before payment.'}</p>
               <div className="pricing-card-footer">
                 <a
                   className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
@@ -54,16 +54,14 @@ export function PricingPage() {
       <section className="pricing-note">
         <div className="container pricing-note-inner">
           <div>
-            <h2>Review terms before payment</h2>
-            <p>Paid checkout, where enabled, is handled in AG Markets Terminal.</p>
+            <h2>Confirm the offer before you pay</h2>
+            <p>Review the complete transaction details in AG Markets Terminal before authorising a payment.</p>
           </div>
           <ul className="pricing-billing-details">
-            <li>Explorer is listed as free in the Terminal plan catalogue.</li>
-            <li>The reviewed Terminal catalogue displays USD-denominated prices, while its checkout configuration expects ZAR amounts. Production settings are unverified; do not proceed if the catalogue and checkout differ.</li>
-            <li>Before authorizing payment, confirm the plan, amount, currency, interval, provider, renewal and cancellation terms in the Terminal checkout.</li>
-            <li>Plan access flags in the reviewed implementation are the same across Explorer, Pro and Elite; unavailable modules are not made operational by a plan.</li>
-            <li>The current plan entries do not unlock modules marked as previews or in development.</li>
-            <li>This informational website does not accept payment or create a Terminal subscription.</li>
+            <li>Confirm the selected plan, amount, currency, billing interval, payment provider, renewal and cancellation terms.</li>
+            <li>Do not proceed if the amount or currency shown in the offer differs from the checkout.</li>
+            <li>Plan-specific features are not outlined on this page; product availability is shown on each product page.</li>
+            <li>Any refund or cancellation terms must be reviewed with the offer before purchase.</li>
           </ul>
         </div>
       </section>
@@ -76,11 +74,11 @@ export function FaqPage() {
     <main className="information-page faq-page" id="main-content" tabIndex={-1}>
       <PageIntro
         label="Help & information"
-        heading="Questions about AG Markets?"
-        intro="These answers explain the public website, the AG Markets Terminal, current module availability and plan information."
+        heading="Answers for your next step."
+        intro="Find out what is available, how to access AG Markets and where to check plan and account details."
       />
       <section className="container faq-layout">
-        <aside className="faq-aside"><h2>Start with the product pages</h2><p>Each product page explains its terminal status and distinguishes implemented experiences from illustrative concepts.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
+        <aside className="faq-aside"><h2>Explore the platform</h2><p>See what each intelligence area is designed to do and check its current availability.</p><Link to="/ai-intelligence">Explore AI Intelligence <ArrowRight size={15} /></Link></aside>
         <div className="faq-list">
           {faqItems.map((item, index) => (
             <details className="faq-item" key={item.question} open={index === 0}>
@@ -90,7 +88,7 @@ export function FaqPage() {
           ))}
         </div>
       </section>
-      <section className="faq-contact"><div className="container"><h2>Still looking for an answer?</h2><p>First Charter Group (Pty) Ltd operates AG Markets. Use the official company email on the Contact page for general enquiries.</p><Link className="button button-outline" to="/contact">Contact information</Link></div></section>
+      <section className="faq-contact"><div className="container"><h2>Need more information?</h2><p>Contact First Charter Group for product, company or privacy enquiries.</p><Link className="button button-outline" to="/contact">Contact First Charter Group</Link></div></section>
     </main>
   )
 }
@@ -101,7 +99,7 @@ export function ContactPage() {
       <PageIntro
         label="Contact"
         heading="Contact First Charter Group."
-        intro="First Charter Group (Pty) Ltd is the South African company operating AG Markets. Use the official company email below for general enquiries."
+        intro="For company, product or privacy enquiries, contact the operator of AG Markets using the details below."
       />
       <section className="container contact-layout">
         <div className="contact-card">
@@ -113,11 +111,11 @@ export function ContactPage() {
           <p className="contact-unavailable">For a privacy request, use “Privacy request” in the subject line.</p>
         </div>
         <div className="contact-details">
-          <h2>What this page can help with</h2>
-          <div><strong>AG Markets</strong><p>AG Markets is the financial intelligence platform operated by {companyDetails.legalName}. This website explains the platform; customer accounts and available modules are in AG Markets Terminal.</p></div>
-          <div><strong>Website feedback</strong><p>Use the general company enquiries email for product questions or website feedback.</p></div>
-          <div><strong>Terminal access</strong><p>Register, verify your email, sign in, recover your password and access available modules in the AG Markets Terminal. This public website is for company, product and educational information.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access AG Markets Terminal <ArrowRight size={15} /></a></div>
-          <p className="contact-boundary">Do not send passwords, payment details, or sensitive financial information through an unverified channel.</p>
+          <h2>How can we help?</h2>
+          <div><strong>Product and company enquiries</strong><p>Send your enquiry to the company email listed here.</p><a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail} <ArrowRight size={15} /></a></div>
+          <div><strong>Privacy requests</strong><p>Use “Privacy request” in the subject line so your message can be directed appropriately.</p></div>
+          <div><strong>Account access</strong><p>For registration, sign-in or password recovery, visit AG Markets Terminal.</p><a href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal <ArrowRight size={15} /></a></div>
+          <p className="contact-boundary">Do not send passwords, payment details or sensitive financial information by email.</p>
         </div>
       </section>
     </main>

@@ -13,22 +13,22 @@ const fixedRoutes: RouteMetadata[] = [
   {
     path: '/',
     title: 'AG Markets | Financial Intelligence',
-    description: 'AG Markets is the financial intelligence platform operated by First Charter Group (Pty) Ltd. The Terminal is its customer environment.',
+    description: 'Explore AG Markets, a financial intelligence platform for traders and investors across research, risk, investment insight and education.',
   },
   {
     path: '/pricing',
-    title: 'AG Markets Plans and Access',
-    description: 'Review AG Markets plan listings, current entitlement limits and pricing details that require confirmation before payment.',
+    title: 'Plans and Pricing | AG Markets',
+    description: 'Review AG Markets plan options and confirm current prices, billing intervals and terms before payment.',
   },
   {
     path: '/faq',
     title: 'Frequently Asked Questions | AG Markets',
-    description: 'Answers about the AG Markets public website, terminal availability, pricing, and financial risk.',
+    description: 'Find answers about AG Markets product availability, Academy courses, accounts, pricing and financial information.',
   },
   {
     path: '/contact',
-    title: 'Contact Information | AG Markets',
-    description: 'Contact First Charter Group (Pty) Ltd for general company enquiries and view its registered company details.',
+    title: 'Contact First Charter Group | AG Markets',
+    description: 'Contact First Charter Group (Pty) Ltd for company, product and privacy enquiries about AG Markets.',
   },
 ]
 

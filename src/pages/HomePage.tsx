@@ -5,19 +5,21 @@ import { AGTradingAnimation } from '../components/AGTradingAnimation'
 import { applicationConfig } from '../config/application'
 
 const productSummaries = [
-  { path: '/ai-analyst', title: 'AG AI Analyst', focus: 'The conversation interface is present, but its AI service returns no response in the reviewed implementation.' },
-  { path: '/market-radar', title: 'AG Market Radar', focus: 'The Market Intelligence workspace has no connected live-data or research provider.' },
-  { path: '/risk-intelligence', title: 'AG Risk Intelligence', focus: 'The Terminal marks this module unavailable; the public page explains risk concepts.' },
-  { path: '/trading-tools', title: 'AG Trading Tools', focus: 'The Terminal marks this module unavailable; public calculators are hypothetical demonstrations.' },
-  { path: '/investor-intelligence', title: 'AG Investor Intelligence', focus: 'The Terminal marks this module unavailable; no portfolio data is connected.' },
-  { path: '/performance-analytics', title: 'AG Performance Analytics', focus: 'The Terminal marks this module unavailable; no performance reporting is provided.' },
+  { path: '/ai-intelligence', title: 'AI Intelligence', focus: 'A research framework for questions, evidence and analytical uncertainty.', status: 'In development' },
+  { path: '/ai-analyst', title: 'AG AI Analyst', focus: 'A conversational research interface; AI responses are not available yet.', status: 'Preview' },
+  { path: '/market-radar', title: 'AG Market Radar', focus: 'Market monitoring and research context; no live feed is connected.', status: 'Preview' },
+  { path: '/risk-intelligence', title: 'Risk Intelligence', focus: 'Position sizing, exposure and downside assumptions.', status: 'In development' },
+  { path: '/trading-tools', title: 'Trading Tools', focus: 'Practical calculations with clear inputs and units.', status: 'In development' },
+  { path: '/investor-intelligence', title: 'Investor Intelligence', focus: 'Investment research through allocation and portfolio context.', status: 'In development' },
+  { path: '/performance-analytics', title: 'Performance Analytics', focus: 'A disciplined view of performance measures and historical outcomes.', status: 'In development' },
+  { path: '/academy', title: 'AG Academy', focus: 'Four introductory courses in forex, candlesticks, risk and investing.', status: 'Available' },
 ]
 
-const methodology = [
-  { title: 'Establish context', copy: 'Define the instrument, timeframe, source and relevant event before interpreting a move.' },
-  { title: 'Separate evidence from inference', copy: 'Distinguish what is observed from the explanation attached to it.' },
-  { title: 'Consider adverse outcomes', copy: 'Account for volatility, leverage, liquidity and what could invalidate an idea.' },
-  { title: 'Retain responsibility', copy: 'Tools can organise questions; suitability and decisions remain personal.' },
+const researchPrinciples = [
+  { title: 'Define the question', copy: 'Set the instrument, timeframe and decision context before interpreting a move.' },
+  { title: 'Check the evidence', copy: 'Identify the source, timestamp and assumptions behind each observation.' },
+  { title: 'Model the downside', copy: 'Consider volatility, leverage, liquidity and what could invalidate an idea.' },
+  { title: 'Keep judgement human', copy: 'Tools can organise analysis; suitability and decisions remain personal.' },
 ]
 
 export function HomePage() {
@@ -25,33 +27,46 @@ export function HomePage() {
     <main className="home-page" id="main-content" tabIndex={-1}>
       <Hero><AGTradingAnimation variant="home" size="large" /></Hero>
 
-      <section className="home-positioning" id="platform" aria-labelledby="home-platform-heading">
-        <div className="container home-positioning-grid">
-          <div>
-            <div className="eyebrow"><span></span>The platform</div>
-            <h2 id="home-platform-heading">A platform with distinct purposes.</h2>
-          </div>
-          <p>First Charter Group (Pty) Ltd operates AG Markets. This website provides company and product information and general financial education; the Terminal provides account access and modules that are currently available.</p>
-        </div>
-      </section>
-
       <section className="home-products" aria-labelledby="home-products-heading">
         <div className="container">
           <div className="home-section-heading">
             <div>
-              <div className="eyebrow"><span></span>Platform capabilities</div>
-              <h2 id="home-products-heading">Distinct roles. Clear availability.</h2>
+              <div className="eyebrow"><span></span>The platform</div>
+              <h2 id="home-products-heading">One intelligence platform. Distinct ways to explore.</h2>
             </div>
-            <p>Explore each area to understand its purpose and current status. An interface or product concept does not mean every service behind it is operational.</p>
+            <p>From conversational research to portfolio context, each product area has a defined role—and a clear indication of what is available.</p>
           </div>
           <div className="home-product-list">
-            {productSummaries.map(({ path, title, focus }, index) => (
+            {productSummaries.map(({ path, title, focus, status }, index) => (
               <Link className="home-product-item" to={path} key={path}>
                 <span className="home-product-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="home-product-copy"><strong>{title}</strong><span>{focus}</span></span>
+                <span className="home-product-copy">
+                  <strong>{title}</strong>
+                  <span>{focus}</span>
+                </span>
+                <span className={`home-product-status${status === 'Available' ? ' is-available' : ''}`}>{status}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-positioning home-academy" aria-labelledby="home-academy-heading">
+        <div className="container home-positioning-grid">
+          <div>
+            <div className="eyebrow"><span></span>AG Academy · Available</div>
+            <h2 id="home-academy-heading">A stronger foundation for every market question.</h2>
+          </div>
+          <div>
+            <p>Four beginner courses take learners through currency markets, candlestick analysis, risk management and investing.</p>
+            <ul className="home-course-list">
+              <li>Introduction to Forex Trading</li>
+              <li>Candlestick Fundamentals</li>
+              <li>Introduction to Risk Management</li>
+              <li>Introduction to Investing</li>
+            </ul>
+            <Link to="/academy">Explore AG Academy <ArrowRight size={14} /></Link>
           </div>
         </div>
       </section>
@@ -61,12 +76,12 @@ export function HomePage() {
           <div className="home-section-heading">
             <div>
               <div className="eyebrow"><span></span>A considered approach</div>
-              <h2 id="home-methodology-heading">Start with evidence, assumptions and downside.</h2>
+              <h2 id="home-methodology-heading">Good analysis makes its assumptions visible.</h2>
             </div>
-            <p>Market research is not a search for certainty. It is a way to test assumptions, understand what remains unknown and make risk visible.</p>
+            <p>Financial intelligence is not certainty. It is a clearer way to examine evidence, competing explanations and possible downside.</p>
           </div>
           <ol className="methodology-flow">
-            {methodology.map((step, index) => (
+            {researchPrinciples.map((step, index) => (
               <li key={step.title}>
                 <span className="methodology-index">0{index + 1}</span>
                 <h3>{step.title}</h3>
@@ -77,38 +92,15 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-approach home-terminal" aria-labelledby="home-terminal-heading">
-        <div className="container home-approach-grid">
-          <div>
-            <div className="eyebrow"><span></span>Customer environment</div>
-            <h2 id="home-terminal-heading">The AG Markets Terminal.</h2>
-            <p>The public website explains AG Markets. The Terminal is a separate customer environment for account access and modules available in the deployed service.</p>
-            <a className="button" href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal <ArrowRight size={15} /></a>
-          </div>
-          <aside className="home-principles home-terminal-status" aria-label="Terminal availability">
-            <div><span>STATUS</span><div><strong>Reviewed Terminal code</strong><p>Several modules are unavailable or in development. Checkout is environment-gated; production availability has not been independently verified.</p></div></div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="home-positioning home-academy" aria-labelledby="home-academy-heading">
-        <div className="container home-positioning-grid">
-          <div>
-            <div className="eyebrow"><span></span>AG Academy</div>
-            <h2 id="home-academy-heading">Four beginner courses are marked available.</h2>
-          </div>
-          <p>The reviewed Terminal implementation lists Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Confirm availability in the deployed Terminal. <Link to="/academy">Review course details <ArrowRight size={14} /></Link></p>
-        </div>
-      </section>
-
       <section className="home-membership home-final-cta" aria-labelledby="home-final-heading">
         <div className="container home-membership-inner">
           <div>
-            <div className="eyebrow"><span></span>Continue exploring</div>
-            <h2 id="home-final-heading">Review the platform and its current status.</h2>
+            <div className="eyebrow"><span></span>AG Markets Terminal</div>
+            <h2 id="home-final-heading">Explore the intelligence platform.</h2>
+            <p>Continue into AG Markets and discover the available tools and learning resources.</p>
           </div>
           <div className="home-final-actions">
-            <Link className="button" to="/about">Explore the Platform <ArrowRight size={15} /></Link>
+            <Link className="button" to="/ai-intelligence">Explore the Platform <ArrowRight size={15} /></Link>
             <a className="button button-outline" href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal</a>
           </div>
         </div>
