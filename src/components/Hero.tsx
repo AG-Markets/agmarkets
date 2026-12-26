@@ -9,8 +9,8 @@ export function Hero({ children }: { children: ReactNode }) {
       <div className="container hero-grid">
         <div className="hero-copy">
           <div className="eyebrow"><span></span>AG Markets · Financial intelligence</div>
-          <h1>Financial intelligence, <em>with context before conviction.</em></h1>
-          <p>For traders and investors seeking market context, risk awareness and a stronger foundation in financial knowledge.</p>
+          <h1>Financial intelligence, <em>with availability in focus.</em></h1>
+          <p>AG Markets presents financial education and distinct product areas for traders and investors. The current status of each Terminal module is stated on its page.</p>
           <div className="hero-actions">
             <Link className="button" to="/about">Explore the Platform <ArrowRight size={17} /></Link>
             <a className="button button-outline" href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal</a>

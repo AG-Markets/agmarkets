@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Brand } from './Brand'
 import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 import { companyNavigation, legalNavigation, productNavigation } from '../data/sitePages'
@@ -38,8 +37,9 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Brand />
-          <p>AG Markets is a financial intelligence platform operated by {companyDetails.legalName}. This public website explains the platform; the AG Markets Terminal is the customer environment for accounts and available modules.</p>
+          <Link className="footer-mark" to="/" aria-label="AG Markets home">
+            <img src="/ag-markets-logo-navy.png" alt="" aria-hidden="true" />
+          </Link>
         </div>
         <div>
           <h3>Platform</h3>
@@ -81,7 +81,7 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© 2026 {companyDetails.legalName}. All rights reserved.</span>
         <span>AG Markets is a product of {companyDetails.legalName}.</span>
-        <span>CIPC Registration No. {companyDetails.registrationNumber}.</span>
+        <span>Company registration number: {companyDetails.registrationNumber}.</span>
         <span>Financial markets involve risk. <Link to="/risk-disclosure">Read the risk disclosure.</Link></span>
       </div>
     </footer>

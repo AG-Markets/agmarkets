@@ -5,12 +5,12 @@ import { AGTradingAnimation } from '../components/AGTradingAnimation'
 import { applicationConfig } from '../config/application'
 
 const productSummaries = [
-  { path: '/ai-analyst', title: 'AG AI Analyst', focus: 'The Terminal interface is available; its AI service is unavailable and currently generates no analysis.' },
-  { path: '/market-radar', title: 'AG Market Radar', focus: 'The research interface is present, but no live-market-data provider is connected.' },
-  { path: '/risk-intelligence', title: 'AG Risk Intelligence', focus: 'In development; the Terminal module is not yet available.' },
-  { path: '/trading-tools', title: 'AG Trading Tools', focus: 'The Terminal module is in development; public-site calculators are hypothetical learning examples.' },
-  { path: '/investor-intelligence', title: 'AG Investor Intelligence', focus: 'In development; the Terminal module is not yet available.' },
-  { path: '/performance-analytics', title: 'AG Performance Analytics', focus: 'In development; the Terminal module is not yet available.' },
+  { path: '/ai-analyst', title: 'AG AI Analyst', focus: 'The conversation interface is present, but its AI service returns no response in the reviewed implementation.' },
+  { path: '/market-radar', title: 'AG Market Radar', focus: 'The Market Intelligence workspace has no connected live-data or research provider.' },
+  { path: '/risk-intelligence', title: 'AG Risk Intelligence', focus: 'The Terminal marks this module unavailable; the public page explains risk concepts.' },
+  { path: '/trading-tools', title: 'AG Trading Tools', focus: 'The Terminal marks this module unavailable; public calculators are hypothetical demonstrations.' },
+  { path: '/investor-intelligence', title: 'AG Investor Intelligence', focus: 'The Terminal marks this module unavailable; no portfolio data is connected.' },
+  { path: '/performance-analytics', title: 'AG Performance Analytics', focus: 'The Terminal marks this module unavailable; no performance reporting is provided.' },
 ]
 
 const methodology = [
@@ -31,7 +31,7 @@ export function HomePage() {
             <div className="eyebrow"><span></span>The platform</div>
             <h2 id="home-platform-heading">A platform with distinct purposes.</h2>
           </div>
-          <p>Operated by First Charter Group (Pty) Ltd, AG Markets is an evolving financial intelligence platform for traders and investors. Its modules are intended to address distinct needs—from market research to financial education—and current availability is stated below.</p>
+          <p>First Charter Group (Pty) Ltd operates AG Markets. This website provides company and product information and general financial education; the Terminal provides account access and modules that are currently available.</p>
         </div>
       </section>
 
@@ -61,7 +61,7 @@ export function HomePage() {
           <div className="home-section-heading">
             <div>
               <div className="eyebrow"><span></span>A considered approach</div>
-              <h2 id="home-methodology-heading">Good decisions start with better questions.</h2>
+              <h2 id="home-methodology-heading">Start with evidence, assumptions and downside.</h2>
             </div>
             <p>Market research is not a search for certainty. It is a way to test assumptions, understand what remains unknown and make risk visible.</p>
           </div>
@@ -82,11 +82,11 @@ export function HomePage() {
           <div>
             <div className="eyebrow"><span></span>Customer environment</div>
             <h2 id="home-terminal-heading">The AG Markets Terminal.</h2>
-            <p>The public website introduces AG Markets and its platform. The Terminal is the customer-facing environment where customers access their accounts and currently available modules.</p>
+            <p>The public website explains AG Markets. The Terminal is a separate customer environment for account access and modules available in the deployed service.</p>
             <a className="button" href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal <ArrowRight size={15} /></a>
           </div>
           <aside className="home-principles home-terminal-status" aria-label="Terminal availability">
-            <div><span>STATUS</span><div><strong>Current availability</strong><p>Some modules remain in development. Subscription checkout is not enabled by default.</p></div></div>
+            <div><span>STATUS</span><div><strong>Reviewed Terminal code</strong><p>Several modules are unavailable or in development. Checkout is environment-gated; production availability has not been independently verified.</p></div></div>
           </aside>
         </div>
       </section>
@@ -95,9 +95,9 @@ export function HomePage() {
         <div className="container home-positioning-grid">
           <div>
             <div className="eyebrow"><span></span>AG Academy</div>
-            <h2 id="home-academy-heading">Knowledge for a clearer view of the markets.</h2>
+            <h2 id="home-academy-heading">Four beginner courses are marked available.</h2>
           </div>
-          <p>Explore foundational lessons in forex, technical analysis, risk management and investing. AG Academy provides educational resources designed to help users develop their understanding of financial markets. <Link to="/academy">Explore AG Academy <ArrowRight size={14} /></Link></p>
+          <p>The reviewed Terminal implementation lists Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Confirm availability in the deployed Terminal. <Link to="/academy">Review course details <ArrowRight size={14} /></Link></p>
         </div>
       </section>
 
@@ -105,7 +105,7 @@ export function HomePage() {
         <div className="container home-membership-inner">
           <div>
             <div className="eyebrow"><span></span>Continue exploring</div>
-            <h2 id="home-final-heading">Explore AG Markets.</h2>
+            <h2 id="home-final-heading">Review the platform and its current status.</h2>
           </div>
           <div className="home-final-actions">
             <Link className="button" to="/about">Explore the Platform <ArrowRight size={15} /></Link>

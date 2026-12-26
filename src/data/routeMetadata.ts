@@ -18,7 +18,7 @@ const fixedRoutes: RouteMetadata[] = [
   {
     path: '/pricing',
     title: 'AG Markets Plans and Access',
-    description: 'Review Explorer, Pro and Elite plan information and use AG Markets Terminal for current availability and checkout terms.',
+    description: 'Review AG Markets plan listings, current entitlement limits and pricing details that require confirmation before payment.',
   },
   {
     path: '/faq',

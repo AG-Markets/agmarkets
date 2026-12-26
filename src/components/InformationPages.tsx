@@ -8,7 +8,7 @@ import { faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
 function PageIntro({ label, heading, intro }: { label: string; heading: string; intro: string }) {
   return (
     <div className="container info-page-intro">
-      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>{label}</span></nav>
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
       <div className="eyebrow"><span></span>{label}</div>
       <h1>{heading}</h1>
       <p>{intro}</p>
@@ -37,8 +37,7 @@ export function PricingPage() {
               <div className="pricing-price">
                 <span className="pricing-price-amount">{plan.priceLabel}</span>
               </div>
-              <p className="pricing-price-detail">Plan availability and terms are confirmed in the Terminal.</p>
-              <p className="pricing-entitlements">Current plan entries do not provide different module access. No plan makes preview or development modules operational.</p>
+              <p className="pricing-price-detail">{plan.name === 'Explorer' ? 'Catalogue listing; production availability is unverified.' : 'Paid amount and currency are not published pending confirmation.'}</p>
               <div className="pricing-card-footer">
                 <a
                   className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
@@ -60,7 +59,9 @@ export function PricingPage() {
           </div>
           <ul className="pricing-billing-details">
             <li>Explorer is listed as free in the Terminal plan catalogue.</li>
-            <li>Before authorizing payment, confirm the amount, currency, interval, provider, renewal and cancellation terms in the Terminal checkout.</li>
+            <li>The reviewed Terminal catalogue displays USD-denominated prices, while its checkout configuration expects ZAR amounts. Production settings are unverified; do not proceed if the catalogue and checkout differ.</li>
+            <li>Before authorizing payment, confirm the plan, amount, currency, interval, provider, renewal and cancellation terms in the Terminal checkout.</li>
+            <li>Plan access flags in the reviewed implementation are the same across Explorer, Pro and Elite; unavailable modules are not made operational by a plan.</li>
             <li>The current plan entries do not unlock modules marked as previews or in development.</li>
             <li>This informational website does not accept payment or create a Terminal subscription.</li>
           </ul>
@@ -106,10 +107,10 @@ export function ContactPage() {
         <div className="contact-card">
           <div className="eyebrow"><span></span>General enquiries</div>
           <h2>{companyDetails.legalName}</h2>
-          <p><strong>CIPC Registration No.</strong><br />{companyDetails.registrationNumber}</p>
+          <p><strong>Company registration number</strong><br />{companyDetails.registrationNumber}</p>
           <p><strong>Registered business address</strong><br />{companyDetails.registeredAddress}</p>
           <p><strong>General company enquiries</strong><br /><a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
-          <p className="contact-unavailable">For privacy matters or Information Officer enquiries, mark your email “Privacy request / Information Officer.”</p>
+          <p className="contact-unavailable">For a privacy request, use “Privacy request” in the subject line.</p>
         </div>
         <div className="contact-details">
           <h2>What this page can help with</h2>
@@ -129,13 +130,13 @@ export function LegalPage({ page }: { page: LegalPageContent }) {
       <PageIntro label={page.eyebrow} heading={page.heading} intro={page.intro} />
       <div className="container legal-layout">
         <aside className="legal-aside-stack">
-          <nav className="legal-nav" aria-label="AG Markets policies"><strong>AG Markets policies</strong>{legalNavigation.map((item) => <Link key={item.path} to={item.path} className={item.path === page.path ? 'legal-current' : ''}>{item.label}</Link>)}</nav>
+          <nav className="legal-nav" aria-label="AG Markets policies"><strong>AG Markets policies</strong>{legalNavigation.map((item) => <Link key={item.path} to={item.path} className={item.path === page.path ? 'legal-current' : ''} aria-current={item.path === page.path ? 'page' : undefined}>{item.label}</Link>)}</nav>
         </aside>
         <article className="legal-content">
           <p><strong>Operator:</strong> AG Markets is the financial intelligence platform operated by {companyDetails.legalName} in South Africa. This website provides information; AG Markets Terminal is the customer environment.</p>
           <div className="legal-operator-details">
             <p><strong>Legal company name:</strong> {companyDetails.legalName}</p>
-            <p><strong>CIPC Registration No.:</strong> {companyDetails.registrationNumber}</p>
+            <p><strong>Company registration number:</strong> {companyDetails.registrationNumber}</p>
             <p><strong>Registered business address:</strong> {companyDetails.registeredAddress}</p>
             <p><strong>General company enquiries:</strong> <a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a></p>
             <p><strong>Public website:</strong> <a href="https://agmarkets.co.za">agmarkets.co.za</a></p>
