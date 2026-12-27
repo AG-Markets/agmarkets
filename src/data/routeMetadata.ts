@@ -18,7 +18,7 @@ const fixedRoutes: RouteMetadata[] = [
   {
     path: '/pricing',
     title: 'Plans and Pricing | AG Markets',
-    description: 'Review AG Markets plan options and confirm current prices, billing intervals and terms before payment.',
+    description: 'Compare Explorer, Pro and Elite catalogue prices, annual billing and current plan entitlements.',
   },
   {
     path: '/faq',

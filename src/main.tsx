@@ -6,6 +6,7 @@ import '@fontsource/inter/600.css'
 import '@fontsource/inter/700.css'
 import './index.css'
 import './pages.css'
+import './showcase.css'
 import App from './App.tsx'
 
 const rootElement = document.getElementById('root')

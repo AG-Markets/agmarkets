@@ -1,9 +1,16 @@
+import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 import type { LegalPage as LegalPageContent } from '../data/sitePages'
-import { faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
+import { annualDiscountPercent, calculateAnnualPrice, faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
+
+const formatUsd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 2,
+})
 
 function PageIntro({ label, heading, intro }: { label: string; heading: string; intro: string }) {
   return (
@@ -17,15 +24,46 @@ function PageIntro({ label, heading, intro }: { label: string; heading: string; 
 }
 
 export function PricingPage() {
+  const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
+
   return (
     <main className="information-page pricing-page" id="main-content" tabIndex={-1}>
       <PageIntro
         label="Pricing"
-        heading="Plans and payment information."
-        intro="The plan catalogue lists Explorer as free and Pro and Elite as paid. Paid prices and plan differences are not listed here; review the full offer before purchase."
+        heading="Clear plans. Transparent catalogue prices."
+        intro="Compare the Terminal catalogue’s Explorer, Pro and Elite options. Current product entitlements are the same across plans; module availability is shown on each product page."
       />
+      <section className="container pricing-billing-controls" aria-label="Billing period selection">
+        <div>
+          <strong>Choose a billing period</strong>
+          <span>Catalogue prices displayed in USD</span>
+        </div>
+        <div className="pricing-period-switch" role="group" aria-label="Billing interval">
+          <button
+            aria-pressed={billingPeriod === 'monthly'}
+            className={billingPeriod === 'monthly' ? 'pricing-period-active' : ''}
+            onClick={() => setBillingPeriod('monthly')}
+            type="button"
+          >
+            Monthly
+          </button>
+          <button
+            aria-pressed={billingPeriod === 'annual'}
+            className={billingPeriod === 'annual' ? 'pricing-period-active' : ''}
+            onClick={() => setBillingPeriod('annual')}
+            type="button"
+          >
+            Annually <span>· Save {annualDiscountPercent}%</span>
+          </button>
+        </div>
+      </section>
       <section className="container pricing-detail-grid" aria-label="AG Markets subscription plans">
         {pricingPlans.map((plan, index) => {
+          const annualPrice = calculateAnnualPrice(plan.monthlyPriceUsd)
+          const annualSavings = plan.monthlyPriceUsd * 12 - annualPrice
+          const price = billingPeriod === 'annual' ? annualPrice : plan.monthlyPriceUsd
+          const isPaid = plan.monthlyPriceUsd > 0
+
           return (
             <article
               className={`pricing-detail-card${plan.name === 'Pro' ? ' pricing-detail-featured' : ''}${plan.name === 'Elite' ? ' pricing-detail-elite' : ''}`}
@@ -35,33 +73,82 @@ export function PricingPage() {
               <h2 id={`pricing-plan-${plan.name.toLowerCase()}`}>{plan.name}</h2>
               <p className="pricing-audience">{plan.audience}</p>
               <div className="pricing-price">
-                <span className="pricing-price-amount">{plan.priceLabel}</span>
+                <span className="pricing-price-amount">{isPaid ? formatUsd.format(price) : 'Free'}</span>
+                <span className="pricing-price-frequency">
+                  {isPaid ? (billingPeriod === 'annual' ? '/ year' : '/ month') : 'No payment'}
+                </span>
               </div>
-              <p className="pricing-price-detail">{plan.name === 'Explorer' ? 'Listed as a free option.' : 'Confirm the amount and terms before payment.'}</p>
+              {isPaid ? (
+                <div className="pricing-annual-details" aria-live="polite">
+                  {billingPeriod === 'annual' ? (
+                    <>
+                      <p>{formatUsd.format(price / 12)} monthly equivalent</p>
+                      <strong>Save {formatUsd.format(annualSavings)} per year ({annualDiscountPercent}%).</strong>
+                    </>
+                  ) : (
+                    <>
+                      <p>Annual catalogue price: {formatUsd.format(annualPrice)}</p>
+                      <strong>Save {formatUsd.format(annualSavings)} per year with annual billing.</strong>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <p className="pricing-price-detail">No subscription payment required.</p>
+              )}
               <div className="pricing-card-footer">
                 <a
                   className={plan.name === 'Pro' ? 'button' : 'button button-outline'}
                   href={applicationConfig.applicationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Access AG Markets Terminal"
-                >Access Terminal <ArrowRight size={15} /></a>
+                  aria-label={`Review the ${plan.name} plan in AG Markets Terminal`}
+                >Explore in Terminal <ArrowRight size={15} /></a>
               </div>
             </article>
           )
         })}
       </section>
+      <section className="container pricing-comparison" aria-labelledby="pricing-comparison-heading">
+        <div className="pricing-comparison__heading">
+          <div className="eyebrow"><span></span>Plan comparison</div>
+          <h2 id="pricing-comparison-heading">Current entitlements are consistent across tiers.</h2>
+          <p>Product status—not the subscription tier—determines which modules are currently available.</p>
+        </div>
+        <div className="pricing-comparison__table-wrap" role="region" tabIndex={0} aria-label="Scrollable plan comparison">
+          <table>
+            <caption>Comparison of current Explorer, Pro and Elite plan terms</caption>
+            <thead>
+              <tr><th scope="col">Plan detail</th><th scope="col">Explorer</th><th scope="col">Pro</th><th scope="col">Elite</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Current product entitlements</th>
+                <td>Same access</td><td>Same access</td><td>Same access</td>
+              </tr>
+              <tr>
+                <th scope="row">Billing</th>
+                <td>No payment</td><td>Monthly or annual</td><td>Monthly or annual</td>
+              </tr>
+              <tr>
+                <th scope="row">Annual reduction</th>
+                <td>Not applicable</td>
+                <td>{annualDiscountPercent}% below twelve monthly payments</td>
+                <td>{annualDiscountPercent}% below twelve monthly payments</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       <section className="pricing-note">
         <div className="container pricing-note-inner">
           <div>
-            <h2>Confirm the offer before you pay</h2>
-            <p>Review the complete transaction details in AG Markets Terminal before authorising a payment.</p>
+            <h2>Review the final amount in Terminal</h2>
+            <p>The plan catalogue displays USD prices. Checkout uses an approved ZAR amount when payment is available; confirm the final currency and total before proceeding.</p>
           </div>
           <ul className="pricing-billing-details">
-            <li>Confirm the selected plan, amount, currency, billing interval, payment provider, renewal and cancellation terms.</li>
-            <li>Do not proceed if the amount or currency shown in the offer differs from the checkout.</li>
-            <li>Plan-specific features are not outlined on this page; product availability is shown on each product page.</li>
-            <li>Any refund or cancellation terms must be reviewed with the offer before purchase.</li>
+            <li>Payment availability depends on the current checkout configuration.</li>
+            <li>Review the selected plan, amount, currency, billing interval, payment provider, renewal and cancellation terms in Terminal.</li>
+            <li>Module availability is listed on product pages; no additional plan-specific entitlements are represented here.</li>
           </ul>
         </div>
       </section>

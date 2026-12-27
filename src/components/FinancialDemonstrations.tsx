@@ -1,4 +1,7 @@
 import { useState, type ReactNode } from 'react'
+import { BrainCircuit, Database, ShieldAlert } from 'lucide-react'
+import { AIIntelligenceWorkflow } from './IntelligenceShowcases'
+import { ScrollReveal } from './ScrollReveal'
 
 type DemonstrationProps = { path: string }
 
@@ -68,7 +71,7 @@ function DemonstrationFrame({
           <h2 id="financial-demo-heading">{title}</h2>
           <p>{description}</p>
         </div>
-        <div className="financial-demo-content">{children}</div>
+        <ScrollReveal className="financial-demo-content">{children}</ScrollReveal>
         <p className="demo-disclaimer">Educational website demonstration · Hypothetical inputs only · No live data, trade execution, or financial advice.</p>
       </div>
     </section>
@@ -199,50 +202,125 @@ function IntelligenceMap() {
 }
 
 function RadarStudy() {
-  const volatility = [
-    { name: 'Foreign exchange', width: 43, note: 'Relative variation · sample' },
-    { name: 'Equity indices', width: 61, note: 'Relative variation · sample' },
-    { name: 'Commodities', width: 76, note: 'Relative variation · sample' },
-    { name: 'Crypto assets', width: 88, note: 'Relative variation · sample' },
+  const sections = [
+    {
+      label: 'Research Terminal',
+      status: 'Research sources are not connected.',
+      detail: 'No instrument data or research content is displayed.',
+    },
+    {
+      label: 'AnalysisIQ',
+      status: 'AI analysis is unavailable.',
+      detail: 'No analysis, recommendations or trading signals are generated.',
+    },
+    {
+      label: 'Assets Overview',
+      status: 'Asset data is unavailable.',
+      detail: 'No asset universe or market-data service is connected.',
+    },
+    {
+      label: 'Calendar',
+      status: 'Economic calendar is unavailable.',
+      detail: 'No verified calendar provider is connected.',
+    },
+    {
+      label: 'NewsIQ',
+      status: 'News sources are not connected.',
+      detail: 'No headlines or AI summaries are displayed.',
+    },
   ]
+  const [activeSection, setActiveSection] = useState(sections[0])
+
   return (
     <div className="demo-panel radar-study">
       <div className="demo-panel-heading">
-        <div><span className="panel-kicker">MARKET MONITORING · SCHEMATIC</span><h3>Compare conditions, not predictions</h3></div>
-        <span className="illustrative-tag">Illustrative</span>
+        <div><span className="panel-kicker">MARKET INTELLIGENCE WORKSPACE</span><h3>Market awareness with source status in view</h3></div>
+        <span className="illustrative-tag">Preview</span>
       </div>
-      <div className="radar-layout">
-        <div className="radar-category-list">
-          {[
-            ['FX', 'Currency pairs · policy and rate expectations'],
-            ['INDICES', 'Equity baskets · broad risk sentiment'],
-            ['COMMODITIES', 'Supply, inventories and contract structure'],
-            ['EQUITIES', 'Company results and sector conditions'],
-            ['CRYPTO', 'Fragmented venues and changing liquidity'],
-          ].map(([label, copy]) => (
-            <div className="radar-category" key={label}><span className="radar-category-icon">{label.slice(0, 2)}</span><div><strong>{label}</strong><small>{copy}</small></div><span className="radar-neutral-dot" /></div>
+      <div className="radar-preview">
+        <div className="radar-preview__tabs" role="group" aria-label="Market Intelligence workspace sections">
+          {sections.map((section) => (
+            <button
+              aria-pressed={activeSection.label === section.label}
+              className={activeSection.label === section.label ? 'is-active' : ''}
+              key={section.label}
+              onClick={() => setActiveSection(section)}
+              type="button"
+            >
+              {section.label}
+            </button>
           ))}
         </div>
-        <div className="volatility-panel">
-          <h4>Relative movement range</h4>
-          <p>Hypothetical comparison only; not a current volatility ranking.</p>
-          {volatility.map((item) => (
-            <div className="volatility-row" key={item.name}>
-              <div><span>{item.name}</span><small>{item.note}</small></div>
-              <div className="volatility-track"><span style={{ width: `${item.width}%` }} /></div>
-            </div>
-          ))}
-          <div className="radar-event-note"><span className="event-marker" /><p><strong>Event watch</strong>Scheduled releases can widen ranges or spreads; the direction of a reaction is uncertain.</p></div>
-          <div className="sentiment-spectrum">
-            <div><strong>Sentiment spectrum</strong><span>Concept diagram · no measured data</span></div>
-            <div className="sentiment-scale" role="img" aria-label="Conceptual sentiment scale from cautious through balanced to optimistic">
-              <span className="sentiment-marker" />
-            </div>
-            <div className="sentiment-labels"><span>Cautious</span><span>Balanced</span><span>Optimistic</span></div>
+        <div className="radar-preview__status" aria-live="polite">
+          <span className="radar-preview__status-icon"><Database size={18} aria-hidden="true" /></span>
+          <div>
+            <span className="radar-preview__eyebrow">CURRENT AVAILABILITY</span>
+            <h4>{activeSection.status}</h4>
+            <p>{activeSection.detail}</p>
           </div>
         </div>
       </div>
-      <p className="demo-caption">Volatility indicates movement size, not direction. Breakouts can continue or fail; event timing, liquidity and timeframe matter when interpreting a change.</p>
+      <p className="demo-caption">These selectable sections mirror the Terminal workspace navigation. The preview contains no live prices, news, calendar events or generated analysis.</p>
+    </div>
+  )
+}
+
+function AIAnalystPreview() {
+  return (
+    <div className="demo-panel ai-analyst-preview">
+      <div className="demo-panel-heading">
+        <div><span className="panel-kicker">AG AI ANALYST · CONVERSATION PREVIEW</span><h3>A research prompt, without a fabricated answer</h3></div>
+        <span className="illustrative-tag">AI unavailable</span>
+      </div>
+      <div className="ai-analyst-preview__workspace">
+        <div className="ai-analyst-preview__workspace-header">
+          <span className="ai-analyst-preview__mark"><BrainCircuit size={17} aria-hidden="true" /></span>
+          <div><strong>Research workspace</strong><span>Conversation service not connected</span></div>
+          <span className="ai-analyst-preview__status"><i /> Unavailable</span>
+        </div>
+        <div className="ai-analyst-preview__empty">
+          <span className="ai-analyst-preview__empty-icon"><ShieldAlert size={20} aria-hidden="true" /></span>
+          <strong>No AI response is available</strong>
+          <p>The Terminal conversation interface is present, but it does not generate model replies.</p>
+        </div>
+        <div className="ai-analyst-preview__prompt" aria-label="Illustrative prompt field; message submission is unavailable">
+          <span>Ask a focused market-research question…</span>
+          <span className="ai-analyst-preview__send">Unavailable</span>
+        </div>
+      </div>
+      <p className="demo-caption">This is an interface preview, not a live analyst. The separate local risk estimator uses only values entered by the user.</p>
+    </div>
+  )
+}
+
+function PerformanceAnalyticsPreview() {
+  return (
+    <div className="demo-panel performance-preview">
+      <div className="demo-panel-heading">
+        <div><span className="panel-kicker">PERFORMANCE ANALYTICS · PRODUCT CONCEPT</span><h3>Review methods before metrics</h3></div>
+        <span className="illustrative-tag">In development</span>
+      </div>
+      <div className="performance-preview__workspace">
+        <div className="performance-preview__summary">
+          <div className="performance-preview__status">
+            <span className="performance-preview__status-dot" />
+            No trading history connected
+          </div>
+          <p>Report values are not available in the current Terminal module.</p>
+          <dl>
+            <div><dt>Return</dt><dd>—</dd></div>
+            <div><dt>Maximum drawdown</dt><dd>—</dd></div>
+            <div><dt>Consistency</dt><dd>—</dd></div>
+          </dl>
+        </div>
+        <div className="performance-preview__chart" role="img" aria-label="Empty performance chart; no trading history is connected">
+          <span>NO ACTIVITY DATA</span>
+          <svg viewBox="0 0 480 150" aria-hidden="true">
+            <path d="M0 25H480M0 65H480M0 105H480M60 0V150M160 0V150M260 0V150M360 0V150M460 0V150" />
+          </svg>
+        </div>
+      </div>
+      <p className="demo-caption">The preview shows a possible review structure only. It displays no account data, performance figures or trading-history reports.</p>
     </div>
   )
 }
@@ -455,7 +533,7 @@ function ProductVisual({ path }: DemonstrationProps) {
     return <DemonstrationFrame eyebrow="AI-assisted research" title="Organise evidence without mistaking it for certainty." description="A conceptual workflow for turning a market question into a reviewable set of sources, observations and uncertainties."><IntelligenceMap /></DemonstrationFrame>
   }
   if (path === '/ai-analyst') {
-    return <DemonstrationFrame eyebrow="Chart reading" title="Use technical structure and fundamentals as separate lenses." description="The chart below is schematic and unpriced. Pair observable price behaviour with relevant context rather than treating an indicator or headline as a complete explanation."><CandlestickStudy /><AnalysisPrinciples /></DemonstrationFrame>
+    return <DemonstrationFrame eyebrow="AG AI Analyst" title="A research workflow designed to keep evidence and judgement distinct." description="The interface preview and workflow diagram describe product direction only. AI responses and live market data are not connected."><AIAnalystPreview /><AIIntelligenceWorkflow /><CandlestickStudy /><AnalysisPrinciples /></DemonstrationFrame>
   }
   if (path === '/market-radar') {
     return <DemonstrationFrame eyebrow="Market awareness" title="Monitor different markets with their own context." description="FX, indices, commodities, equities and crypto respond to different drivers. A watch process should distinguish volatility from direction and scheduled events from outcomes."><RadarStudy /></DemonstrationFrame>
@@ -468,6 +546,9 @@ function ProductVisual({ path }: DemonstrationProps) {
   }
   if (path === '/investor-intelligence') {
     return <DemonstrationFrame eyebrow="Portfolio education" title="Explore how asset weights make up a hypothetical portfolio." description="Adjust the sample allocation to see its composition. The display is not a recommended or suitable portfolio for any individual."><PortfolioAllocationDemo /></DemonstrationFrame>
+  }
+  if (path === '/performance-analytics') {
+    return <DemonstrationFrame eyebrow="Performance Analytics" title="A review framework, not an account report." description="The Terminal module is in development. This empty-state concept uses no trading history and displays no performance statistics."><PerformanceAnalyticsPreview /></DemonstrationFrame>
   }
   return null
 }

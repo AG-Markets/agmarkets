@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { FinancialDemonstrations } from './FinancialDemonstrations'
+import { ScrollReveal } from './ScrollReveal'
 import type { MarketingPage as MarketingPageContent } from '../data/sitePages'
 import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
@@ -53,7 +54,7 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
       </section>
 
       <section className="page-section page-features" id="page-content">
-        <div className="container">
+        <ScrollReveal className="container">
           <div className="page-section-heading">
             <div className="eyebrow"><span></span>{isAbout ? 'Company perspective' : page.label}</div>
             <h2>{page.contentHeading}</h2>
@@ -68,7 +69,7 @@ export function MarketingPage({ page }: { page: MarketingPageContent }) {
             ))}
           </ul>
           {isAbout && <p className="page-body-copy">For company and product enquiries, visit the <Link to="/contact">Contact page</Link>.</p>}
-        </div>
+        </ScrollReveal>
       </section>
 
       {!isAbout && page.path !== '/academy' && <FinancialDemonstrations path={page.path} />}

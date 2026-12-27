@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
+import { CookieConsentProvider } from './components/CookieConsent'
 import { LegalPage, NotFoundPage, PricingPage, FaqPage, ContactPage } from './components/InformationPages'
 import { MarketingPage } from './components/MarketingPage'
 import { Navbar } from './components/Navbar'
@@ -51,7 +52,7 @@ function RouteMetadata() {
   return null
 }
 
-function AppRoutes() {
+function AppRouteContent() {
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -89,10 +90,12 @@ function AppRoutes() {
   )
 }
 
+export function AppRoutes() {
+  return <CookieConsentProvider><AppRouteContent /></CookieConsentProvider>
+}
+
 export function App() {
   return <BrowserRouter><AppRoutes /></BrowserRouter>
 }
 
 export default App
-
-export { AppRoutes }

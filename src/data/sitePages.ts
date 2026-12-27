@@ -15,6 +15,7 @@ export interface LegalPage {
 }
 
 const legalPolicyUpdatedOn = '26 December 2026'
+const cookiePolicyUpdatedOn = '27 December 2026'
 
 const legalSources = {
   popia: {
@@ -292,17 +293,19 @@ export const legalPages: LegalPage[] = [
     path: '/cookie-policy',
     label: 'Cookie Policy',
     title: 'Cookie Policy | AG Markets',
-    description: 'Cookies and browser storage used by agmarkets.co.za and the AG Markets Terminal.',
+    description: 'How AG Markets uses the essential browser storage required to remember cookie preferences.',
     eyebrow: 'Cookies',
     heading: 'Cookie Policy',
-    intro: 'This policy explains the difference between cookies and browser storage used by the AG Markets public website and the Terminal customer environment.',
-    lastUpdated: legalPolicyUpdatedOn,
+    intro: 'This policy explains cookies and browser storage used by the AG Markets public website and the separate Terminal customer environment.',
+    lastUpdated: cookiePolicyUpdatedOn,
     sections: [
       {
         title: 'Public website cookies and tracking',
         paragraphs: [
           'Cookies are small text files stored by a website in a browser. Similar technologies can store or retrieve information in a browser or device.',
-          'No website code that intentionally sets or reads cookies or browser storage, or embeds analytics or advertising trackers, was identified in the reviewed public-site source. This does not establish provider-side or production behavior. Hosting and security providers may separately process connection data to deliver the site.',
+          'The public website does not set cookies or load analytics, advertising or optional preference technologies. Its consent preference centre stores a versioned choice in browser local storage under the key agmarkets:cookie-consent. The record contains the policy version and confirms that strictly necessary storage is active; it does not contain a name or contact detail. No automatic expiry is set.',
+          'Strictly necessary storage is used to remember whether you have made a choice and to avoid showing the initial consent prompt on every visit. No optional functional, analytics or marketing technologies are currently active, so those categories are not offered. Accept All, Reject Non-Essential and Save Preferences currently leave only the necessary consent record in place. If optional technologies are introduced, their categories and consent behavior must be reviewed before activation.',
+          'If browser storage is blocked, the site remains available, but the choice may not be retained and the prompt may appear again. Hosting and security providers may separately process connection data to deliver the site; their processing is outside the preference centre.',
         ],
       },
       {
@@ -337,7 +340,7 @@ export const faqItems = [
   { question: 'Does Market Radar show live prices or news?', answer: 'No live market feed, news provider or AI research service is connected. The workspace is a preview, not a source of current market information.' },
   { question: 'Which Academy courses are available?', answer: 'Introduction to Forex Trading, Candlestick Fundamentals, Introduction to Risk Management, and Introduction to Investing. Additional courses are marked coming soon.' },
   { question: 'Can I calculate position size or place a trade?', answer: 'The AI Analyst includes a local risk estimator that uses values you enter and supports a linear exposure model. It is not connected to market prices or a brokerage. AG Markets does not place or execute trades.' },
-  { question: 'How much does AG Markets cost?', answer: 'The plan catalogue lists Explorer as free and Pro and Elite as paid. Paid prices and feature differences are not listed here. Before payment, check the plan, amount, currency, interval, provider, renewal and cancellation terms; do not proceed if the offer and checkout differ.' },
+  { question: 'How much does AG Markets cost?', answer: 'The Terminal catalogue displays Explorer at no charge, Pro at USD 15 per month and Elite at USD 25 per month. Annual billing is calculated at 30% below twelve monthly payments. Current product entitlements are the same across all plans. Checkout requires approved ZAR pricing and configured payment availability; confirm the final amount, currency and terms in Terminal before authorising payment.' },
   { question: 'How do I create or recover an account?', answer: 'The Terminal includes registration, email verification, sign-in and password-recovery flows. Verify your email before accessing protected workspaces. Account access depends on the authentication service being available.' },
   { question: 'Does AG Markets provide personal financial advice?', answer: 'No. AG Markets offers general financial information and education, not advice tailored to your circumstances, portfolio management or brokerage services. Consider independent qualified advice when needed.' },
   { question: 'How can I make a privacy request?', answer: 'Email firstchartergroup@gmail.com with “Privacy request” in the subject, or write to First Charter Group at its registered business address.' },
@@ -347,20 +350,26 @@ export const faqItems = [
 export const pricingPlans = [
   {
     name: 'Explorer',
-    priceLabel: 'Listed as free',
-    audience: 'A free option in the current plan catalogue.',
+    monthlyPriceUsd: 0,
+    audience: 'No subscription payment required.',
   },
   {
     name: 'Pro',
-    priceLabel: 'Paid plan',
-    audience: 'Confirm the current price and terms before purchase.',
+    monthlyPriceUsd: 15,
+    audience: 'Current Terminal catalogue amount.',
   },
   {
     name: 'Elite',
-    priceLabel: 'Paid plan',
-    audience: 'Confirm the current price and terms before purchase.',
+    monthlyPriceUsd: 25,
+    audience: 'Current Terminal catalogue amount.',
   },
 ] as const
+
+export const annualDiscountPercent = 30
+
+export function calculateAnnualPrice(monthlyPriceUsd: number): number {
+  return Number((monthlyPriceUsd * 12 * (1 - annualDiscountPercent / 100)).toFixed(2))
+}
 
 export const productNavigation = [
   { label: 'AI Intelligence', path: '/ai-intelligence' },

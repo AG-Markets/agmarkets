@@ -2,6 +2,8 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Hero } from '../components/Hero'
 import { AGTradingAnimation } from '../components/AGTradingAnimation'
+import { AIIntelligenceWorkflow, GlobalNetworkIllustration } from '../components/IntelligenceShowcases'
+import { ScrollReveal } from '../components/ScrollReveal'
 import { applicationConfig } from '../config/application'
 
 const productSummaries = [
@@ -28,7 +30,7 @@ export function HomePage() {
       <Hero><AGTradingAnimation variant="home" size="large" /></Hero>
 
       <section className="home-products" aria-labelledby="home-products-heading">
-        <div className="container">
+        <ScrollReveal className="container">
           <div className="home-section-heading">
             <div>
               <div className="eyebrow"><span></span>The platform</div>
@@ -49,11 +51,27 @@ export function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
+      </section>
+
+      <section className="home-intelligence-vision" aria-labelledby="home-intelligence-heading">
+        <ScrollReveal className="container">
+          <div className="home-section-heading">
+            <div>
+              <div className="eyebrow"><span></span>Intelligence architecture · planned</div>
+              <h2 id="home-intelligence-heading">A connected view of market evidence and risk.</h2>
+            </div>
+            <p>AG Markets’ product direction brings market context, analytical processing and risk review into one considered intelligence workflow.</p>
+          </div>
+          <div className="home-vision-grid">
+            <AIIntelligenceWorkflow />
+            <GlobalNetworkIllustration />
+          </div>
+        </ScrollReveal>
       </section>
 
       <section className="home-positioning home-academy" aria-labelledby="home-academy-heading">
-        <div className="container home-positioning-grid">
+        <ScrollReveal className="container home-positioning-grid">
           <div>
             <div className="eyebrow"><span></span>AG Academy · Available</div>
             <h2 id="home-academy-heading">A stronger foundation for every market question.</h2>
@@ -68,11 +86,11 @@ export function HomePage() {
             </ul>
             <Link to="/academy">Explore AG Academy <ArrowRight size={14} /></Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="home-methodology" aria-labelledby="home-methodology-heading">
-        <div className="container">
+        <ScrollReveal className="container">
           <div className="home-section-heading">
             <div>
               <div className="eyebrow"><span></span>A considered approach</div>
@@ -89,11 +107,11 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="home-membership home-final-cta" aria-labelledby="home-final-heading">
-        <div className="container home-membership-inner">
+        <ScrollReveal className="container home-membership-inner">
           <div>
             <div className="eyebrow"><span></span>AG Markets Terminal</div>
             <h2 id="home-final-heading">Explore the intelligence platform.</h2>
@@ -103,7 +121,7 @@ export function HomePage() {
             <Link className="button" to="/ai-intelligence">Explore the Platform <ArrowRight size={15} /></Link>
             <a className="button button-outline" href={applicationConfig.applicationUrl} target="_blank" rel="noopener noreferrer">Access Terminal</a>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </main>
   )

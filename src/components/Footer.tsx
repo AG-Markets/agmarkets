@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 import { companyNavigation, legalNavigation, productNavigation } from '../data/sitePages'
+import { useCookieConsent } from './CookieConsentContext'
 
 const socialLinks = [
   {
@@ -33,6 +34,8 @@ const socialLinks = [
 ] as const
 
 export function Footer() {
+  const { openPreferences } = useCookieConsent()
+
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -70,6 +73,13 @@ export function Footer() {
         <div>
           <h3>Legal</h3>
           {legalNavigation.map((item) => <Link key={item.path} to={item.path}>{item.label}</Link>)}
+          <button
+            className="footer-cookie-settings"
+            type="button"
+            onClick={(event) => openPreferences(event.currentTarget)}
+          >
+            Cookie Settings
+          </button>
         </div>
         <div>
           <h3>Terminal</h3>
