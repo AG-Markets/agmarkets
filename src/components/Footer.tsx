@@ -73,6 +73,7 @@ export function Footer() {
         <div>
           <h3>Legal</h3>
           {legalNavigation.map((item) => <Link key={item.path} to={item.path}>{item.label}</Link>)}
+          <Link to="/trust">Trust Centre</Link>
           <button
             className="footer-cookie-settings"
             type="button"

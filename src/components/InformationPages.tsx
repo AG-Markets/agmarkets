@@ -5,6 +5,7 @@ import { applicationConfig } from '../config/application'
 import { companyDetails } from '../config/company'
 import type { LegalPage as LegalPageContent } from '../data/sitePages'
 import { annualDiscountPercent, calculateAnnualPrice, faqItems, legalNavigation, pricingPlans } from '../data/sitePages'
+import { useCookieConsent } from './CookieConsentContext'
 
 const formatUsd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -205,6 +206,73 @@ export function ContactPage() {
           <p className="contact-boundary">Do not send passwords, payment details or sensitive financial information by email.</p>
         </div>
       </section>
+    </main>
+  )
+}
+
+export function TrustCentrePage() {
+  const { openPreferences } = useCookieConsent()
+
+  return (
+    <main className="information-page trust-page" id="main-content" tabIndex={-1}>
+      <PageIntro
+        label="Trust Centre"
+        heading="Clear information about AG Markets."
+        intro="Learn who operates AG Markets, how the public website handles consent, what AI Analyst can and cannot do, and how to get in touch."
+      />
+      <div className="container trust-grid">
+        <section className="trust-card" aria-labelledby="trust-ownership">
+          <div className="eyebrow"><span></span>Company ownership</div>
+          <h2 id="trust-ownership">Operated by First Charter Group.</h2>
+          <p>AG Markets is owned by {companyDetails.legalName}, registration number {companyDetails.registrationNumber}.</p>
+          <nav className="trust-links" aria-label="Company information">
+            <Link to="/about">About AG Markets <ArrowRight size={15} /></Link>
+            <Link to="/contact">Contact the company <ArrowRight size={15} /></Link>
+          </nav>
+        </section>
+
+        <section className="trust-card" aria-labelledby="trust-privacy">
+          <div className="eyebrow"><span></span>Privacy and cookies</div>
+          <h2 id="trust-privacy">Your public-site consent choices.</h2>
+          <p>The public website does not set cookies or use optional analytics or advertising technologies. Its consent banner records your choice in browser local storage; Accept All, Reject Non-Essential and Save Preferences currently leave only that necessary choice record. If browser storage is unavailable, the site remains usable but may ask again.</p>
+          <nav className="trust-links" aria-label="Privacy policies">
+            <Link to="/privacy-policy">Privacy Policy <ArrowRight size={15} /></Link>
+            <Link to="/cookie-policy">Cookie Policy <ArrowRight size={15} /></Link>
+          </nav>
+          <button
+            className="button button-outline trust-settings-button"
+            type="button"
+            onClick={(event) => openPreferences(event.currentTarget)}
+          >
+            Open Cookie Settings
+          </button>
+        </section>
+
+        <section className="trust-card" aria-labelledby="trust-ai">
+          <div className="eyebrow"><span></span>Responsible AI</div>
+          <h2 id="trust-ai">An intended research aid, not advice.</h2>
+          <p><strong>Available now:</strong> The AI Analyst conversation interface is present, but its service is unavailable and it currently generates no AI responses. A separate local, input-driven risk estimator is available; it is not AI market analysis and is not connected to live prices.</p>
+          <p><strong>Product direction:</strong> AI Analyst is intended to help people explore market questions, compare interpretations and keep evidence distinct from generated analysis. These are intended capabilities, not currently available functionality. Any future output could be incomplete or wrong and should not be treated as a recommendation, trade instruction or substitute for independent judgement.</p>
+          <p>AG Markets does not provide regulated financial advice. See the <Link to="/financial-disclaimer">Financial Disclaimer</Link>.</p>
+        </section>
+
+        <section className="trust-card" aria-labelledby="trust-risk">
+          <div className="eyebrow"><span></span>Financial risk</div>
+          <h2 id="trust-risk">Understand the limits.</h2>
+          <p>Financial markets involve risk. AG Markets provides general information and education, not personalised financial advice, brokerage or trade execution.</p>
+          <nav className="trust-links" aria-label="Financial disclosures">
+            <Link to="/risk-disclosure">Risk Disclosure <ArrowRight size={15} /></Link>
+            <Link to="/financial-disclaimer">Financial Disclaimer <ArrowRight size={15} /></Link>
+          </nav>
+        </section>
+
+        <section className="trust-card trust-contact-card" aria-labelledby="trust-contact">
+          <div className="eyebrow"><span></span>Contact</div>
+          <h2 id="trust-contact">Raise a privacy or security concern.</h2>
+          <p>Contact {companyDetails.legalName} at <a href={`mailto:${companyDetails.generalEmail}`}>{companyDetails.generalEmail}</a>. For a privacy request, include “Privacy request” in the subject line. Please do not email passwords, payment details or other sensitive information.</p>
+          <Link className="button button-outline" to="/contact">Contact details <ArrowRight size={15} /></Link>
+        </section>
+      </div>
     </main>
   )
 }

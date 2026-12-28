@@ -713,6 +713,75 @@ main > section.reveal-visible {
   line-height: 1.8;
 }
 
+.trust-page {
+  background: #fbfcfb;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: 100px;
+}
+
+.trust-card {
+  padding: 28px;
+  border: 1px solid #e0e7e3;
+  background: #fff;
+}
+
+.trust-card h2 {
+  margin: 14px 0 12px;
+  color: var(--ag-navy);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.trust-card p {
+  color: #596a62;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.trust-card p a {
+  color: var(--ag-green-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+}
+
+.trust-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ag-green-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trust-links a:hover,
+.trust-card p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trust-settings-button {
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+.trust-contact-card .button {
+  margin-top: 10px;
+}
+
 .pricing-billing {
   display: flex;
   align-items: center;
@@ -1601,6 +1670,7 @@ main > section.reveal-visible {
   .pricing-note-inner,
   .faq-layout,
   .contact-layout,
+  .trust-grid,
   .legal-layout,
   .home-positioning-grid,
   .home-section-heading,
@@ -1647,6 +1717,11 @@ main > section.reveal-visible {
   .faq-layout,
   .contact-layout {
     gap: 35px;
+  }
+
+  .trust-grid {
+    gap: 14px;
+    padding-bottom: 68px;
   }
 
   .legal-layout {

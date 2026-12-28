@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { CookieConsentProvider } from './components/CookieConsent'
-import { LegalPage, NotFoundPage, PricingPage, FaqPage, ContactPage } from './components/InformationPages'
+import { LegalPage, NotFoundPage, PricingPage, FaqPage, ContactPage, TrustCentrePage } from './components/InformationPages'
 import { MarketingPage } from './components/MarketingPage'
+import { TechnologyPage } from './components/TechnologyPage'
 import { Navbar } from './components/Navbar'
 import { HomePage } from './pages/HomePage'
 import { legalPages, marketingPages } from './data/sitePages'
@@ -76,6 +77,8 @@ function AppRouteContent() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/trust" element={<TrustCentrePage />} />
+        <Route path="/technology" element={<TechnologyPage />} />
         {legalPages.map((page) => (
           <Route
             key={page.path}

@@ -30,6 +30,16 @@ const fixedRoutes: RouteMetadata[] = [
     title: 'Contact First Charter Group | AG Markets',
     description: 'Contact First Charter Group (Pty) Ltd for company, product and privacy enquiries about AG Markets.',
   },
+  {
+    path: '/trust',
+    title: 'Trust Centre | AG Markets',
+    description: 'Learn about AG Markets company ownership, website privacy and cookies, AI Analyst availability, financial risk and contact details.',
+  },
+  {
+    path: '/technology',
+    title: 'AG Markets Technology Centre | AG Markets',
+    description: 'Explore AG Markets’ planned technology architecture, AI and market intelligence development, risk analysis and current product availability.',
+  },
 ]
 
 export const publicRoutes: RouteMetadata[] = [

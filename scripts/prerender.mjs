@@ -83,8 +83,8 @@ try {
   ])
   const expectedUrls = publicRoutes.map(({ path }) => `${SITE_ORIGIN}${path}`)
 
-  if (publicRoutes.length !== 18) {
-    throw new Error(`Expected 18 public routes, found ${publicRoutes.length}.`)
+  if (publicRoutes.length !== 20) {
+    throw new Error(`Expected 20 public routes, found ${publicRoutes.length}.`)
   }
 
   validateSitemap(sitemap, expectedUrls)

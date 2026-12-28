@@ -383,6 +383,7 @@ export const productNavigation = [
 ]
 
 export const companyNavigation = [
+  { label: 'Technology Centre', path: '/technology' },
   { label: 'Pricing', path: '/pricing' },
   { label: 'About', path: '/about' },
   { label: 'FAQ', path: '/faq' },
